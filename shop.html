@@ -113,34 +113,34 @@ nav.main a.hot .icon{width:14px;height:14px}
 .xmas-card{background:linear-gradient(135deg,var(--red-dark),var(--red) 55%,#7a1626);color:#fff;border-radius:30px;padding:clamp(24px,4vw,40px);box-shadow:var(--shadow);position:relative;overflow:hidden}
 .xmas-card::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);background-size:22px 22px;opacity:.5}
 .xmas-card::after{content:"";position:absolute;right:-70px;top:-70px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(232,207,160,.45),transparent 70%)}
-.xmas-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;position:relative;z-index:2}
-.xmas h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,4vw,46px);line-height:1.05;margin-top:10px}
+.xmas-grid{display:block;position:relative;z-index:2;text-align:center;max-width:960px;margin:0 auto}
+.xmas h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(30px,4.5vw,52px);line-height:1.05;margin-top:10px}
 .xmas h2 em{color:var(--gold2)}
-.xmas .lead{color:rgba(255,255,255,.85);margin-top:12px;max-width:520px}
-.countdown{display:flex;gap:10px;margin:20px 0 6px;flex-wrap:wrap}
+.xmas .lead{color:rgba(255,255,255,.88);margin:14px auto 0;max-width:640px;font-size:clamp(15px,1.8vw,17px)}
+.countdown{display:flex;gap:10px;margin:24px 0 6px;flex-wrap:wrap;justify-content:center}
 .countdown div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:12px 14px;text-align:center;min-width:74px}
 .countdown b{font-size:26px;display:block;line-height:1;font-variant-numeric:tabular-nums}
 .countdown small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
-.count-progress{height:6px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin:12px 0 16px;max-width:420px}
+.count-progress{height:6px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin:14px auto 18px;max-width:440px}
 .count-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:999px}
-.code-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;color:rgba(255,255,255,.85)}
+.code-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:13.5px;color:rgba(255,255,255,.85)}
 .code-pill{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--red-dark);font-weight:800;letter-spacing:.1em;padding:8px 12px;border-radius:999px;border:1px dashed var(--gold);flex-wrap:wrap}
 .code-pill button{border:none;background:var(--pine);color:#fff;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;gap:5px;min-height:32px}
 .code-pill button .icon{width:12px;height:12px}
-.xmas-perks{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.xmas-perks{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:center}
 .xmas-perks span{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:9px 13px;border-radius:999px}
 .xmas-perks .icon{width:15px;height:15px;color:var(--gold2)}
-.gift-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.gift{background:#fff;color:var(--ink);border-radius:20px;padding:20px;border-top:5px solid var(--gold);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.gift-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;text-align:left}
+.gift{background:#fff;color:var(--ink);border-radius:22px;padding:26px 24px;border-top:5px solid var(--gold);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column;min-width:0}
 .gift:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(0,0,0,.22)}
 .gift:nth-child(2){border-color:var(--pine3)}.gift:nth-child(3){border-color:var(--red)}
-.gift .gift-ic{width:46px;height:46px;border-radius:14px;background:var(--ivory);display:grid;place-items:center;color:var(--red);margin-bottom:12px}
-.gift .gift-ic .icon{width:23px;height:23px}
-.gift h4{font-family:'Playfair Display',Georgia,serif;font-size:18px;color:var(--pine)}
-.gift p{font-size:13px;color:var(--muted);margin:6px 0 14px;flex:1}
-.gift .gift-link{font-weight:800;font-size:13px;color:var(--red);display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.gift .gift-ic{width:52px;height:52px;border-radius:16px;background:var(--ivory);display:grid;place-items:center;color:var(--red);margin-bottom:14px}
+.gift .gift-ic .icon{width:25px;height:25px}
+.gift h4{font-family:'Playfair Display',Georgia,serif;font-size:21px;color:var(--pine);line-height:1.2}
+.gift p{font-size:14px;color:var(--muted);margin:8px 0 16px;flex:1;line-height:1.55}
+.gift .gift-link{font-weight:800;font-size:13.5px;color:var(--red);display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .gift .gift-link .icon{width:15px;height:15px}
-.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
 .how{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;gap:16px;align-items:flex-start;box-shadow:var(--shadow-sm)}
 .how .step-ic{width:52px;height:52px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--pine),var(--pine3));color:var(--gold2);display:grid;place-items:center}
 .how .step-ic .icon{width:24px;height:24px}
