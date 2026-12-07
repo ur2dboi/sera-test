@@ -27,7 +27,8 @@ lives in `shopify-theme/` (packaged as `seraphina-christmas-theme.zip` at the re
 
 - **`seraphina-christmas-theme.zip`** — Shopify Admin → Online Store → Themes → Add theme → Upload zip
 - **`SHOPIFY-LIQUID-GUIDE.md`** — all three install paths + pre-publish checklist
-- **`shopify-theme/`** — 22 sections, 12+ templates, assets, snippets, config
+- **`shopify-theme/`** — 19 sections, 12 templates, assets, snippets, config
+  - *Not customized:* product page, cart page, cart drawer (left to the store's existing theme)
   - `sections/seraphina-christmas-edit.liquid` — the Christmas Edit section (countdown, ST50, gift cards)
   - `assets/seraphina-christmas.css` / `assets/seraphina-theme.js` — styles + scripts (incl. Shopify AJAX add-to-cart)
   - `snippets/seraphina-icons.liquid` — inline SVG icon sprite

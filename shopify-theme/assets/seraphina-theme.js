@@ -80,6 +80,4 @@ const c=document.getElementById('snow');
 if(c&&!reduceMotion){const ctx=c.getContext('2d');let W,H,flakes=[];function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;const n=W<640?35:70;flakes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.6,s:Math.random()*1+.4,o:Math.random()*.6+.3,ph:Math.random()*6.28}))}resize();addEventListener('resize',resize);(function loop(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';flakes.forEach(f=>{ctx.globalAlpha=f.o;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill();f.y+=f.s;f.x+=Math.sin((f.y+f.ph*30)/30)*.4;if(f.y>H){f.y=-5;f.x=Math.random()*W}});requestAnimationFrame(loop)})()}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-/* PDP qty + thumbs */
-document.querySelectorAll('[data-qty]').forEach(btn=>{btn.addEventListener('click',()=>{const out=document.getElementById('qtyVal');let v=parseInt(out.textContent||'1');v=btn.dataset.qty==='+'?v+1:Math.max(1,v-1);out.textContent=v})});
-document.querySelectorAll('.thumbs button').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.thumbs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const main=document.getElementById('pdpMain');if(main)main.src=b.dataset.src})});
+/* PDP qty/gallery scripts removed — product page is not customized by this theme */

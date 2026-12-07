@@ -1,8 +1,0 @@
-{
-  "sections": {
-    "hero": { "type": "seraphina-page-hero", "settings": { "eyebrow": "Your Cart", "heading": "Your Christmas Cart", "subtext": "Free gift wrapping + exclusive keepsake necklace included with every order.", "icon": "bag" } },
-    "cart": { "type": "seraphina-cart", "settings": {} },
-    "products": { "type": "seraphina-products", "settings": {} }
-  },
-  "order": ["hero","cart","products"]
-}

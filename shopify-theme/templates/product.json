@@ -1,8 +1,0 @@
-{
-  "sections": {
-    "main": { "type": "seraphina-main-product", "settings": {} },
-    "related": { "type": "seraphina-related-products", "settings": {} },
-    "trust": { "type": "seraphina-trust", "settings": {} }
-  },
-  "order": ["main","related","trust"]
-}

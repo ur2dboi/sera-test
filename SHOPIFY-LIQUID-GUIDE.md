@@ -18,10 +18,10 @@ and everything needed for each is in this repo.
 | Area | Included |
 |---|---|
 | Home | Hero + garland + snow, category circles, **Christmas Edit** (countdown, ST50 copy, gift cards, how-gifting-works, Dec 18 strip), exclusive necklace, Wear What Moves You, Gift Finder products, best sellers, trust badges, social + comparison table, Crafted to Perfection, newsletter |
-| Product | Gallery + thumbs, variants, quantity, real add-to-cart, gift-wrap property, accordions, related products |
 | Collection | Filterable gift-finder grid (reads product tags + price), pagination |
+| Product page | **Not customized** — uses your existing PDP (`templates/product.liquid` is a passthrough) |
+| Cart page / cart drawer | **Not customized** — uses your existing cart |
 | Pages | `page.christmas`, `page.about`, `page.faq`, `page.contact` templates |
-| Cart | Real cart, quantity links, discount field, checkout |
 | System | Search, 404, customer account stubs |
 
 ### After uploading (6 settings)
