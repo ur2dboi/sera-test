@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "hero": { "type": "seraphina-page-hero", "settings": { "eyebrow": "All Treasures", "heading": "Shop Seraphina", "subtext": "2026 Seraphina Collection — Treasures as Fierce as Your Glow.", "icon": "gem" } },
+    "grid": { "type": "seraphina-collection-grid", "settings": {} },
+    "trust": { "type": "seraphina-trust", "settings": {} },
+    "newsletter": { "type": "seraphina-newsletter", "settings": {} }
+  },
+  "order": ["hero","grid","trust","newsletter"]
+}

@@ -1,0 +1,46 @@
+<section class="wrap" style="padding:48px 0;max-width:820px">
+  <div class="accordion reveal">
+    {%- for block in section.blocks -%}
+      <details {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.question }} <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+        <div class="body">{{ block.settings.answer }}</div>
+      </details>
+    {%- endfor -%}
+  </div>
+  <div style="text-align:center;margin-top:28px">
+    <p style="color:var(--muted)">Still need help?</p>
+    <a class="btn btn-dark" href="{{ routes.root_url }}pages/contact" style="margin-top:12px">
+      <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Contact Us
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ accordion",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How long is shipping?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>5–14 business days fast shipping delivery. For Christmas, order by Dec 18 for guaranteed holiday delivery.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ accordion",
+      "blocks": [
+        { "type": "question", "settings": { "question": "How long is shipping?", "answer": "<p>5–14 business days fast shipping delivery. For Christmas, order by Dec 18 for guaranteed holiday delivery.</p>" } },
+        { "type": "question", "settings": { "question": "How do I track my order?", "answer": "<p>Tracking updates are sent by email once your parcel ships. Contact us with your order number if you need help.</p>" } },
+        { "type": "question", "settings": { "question": "What is the returns policy?", "answer": "<p>Easy returns — a £8 fee applies to all approved returns for processing costs. Every piece comes with a certificate of authenticity.</p>" } },
+        { "type": "question", "settings": { "question": "Is the jewelry safe for skin?", "answer": "<p>Yes — surface light without nickel release, with certificate authentication. Reinforced corrosion resistance, environmentally friendly and recyclable.</p>" } },
+        { "type": "question", "settings": { "question": "What is code ST50?", "answer": "<p>Limited Time Offer — Get 50% OFF with code ST50 at checkout.</p>" } },
+        { "type": "question", "settings": { "question": "What is included with every package?", "answer": "<p>The Seraphina Exclusive Necklace — a signature keepsake featuring the Seraphina emblem and hidden engraving: \"The real treasure is you.\"</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

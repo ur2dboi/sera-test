@@ -1,0 +1,57 @@
+<section class="section wrap">
+  <div class="section-head reveal">
+    <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Shop by Category</p>
+    <h2>{{ section.settings.heading }}</h2>
+    <div class="ornament"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div>
+  </div>
+  <div class="wear-grid">
+    {%- for block in section.blocks -%}
+      <div class="wear-card reveal" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', alt: block.settings.title }}
+        {%- endif -%}
+        <div class="overlay">
+          <h3>{{ block.settings.title }}</h3>
+          <a href="{{ block.settings.link | default: routes.all_products_collection_url }}">
+            {{ block.settings.link_text }} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wear What Moves You",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Wear What Moves You." }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Category card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Sealed in Sophistication" },
+        { "type": "text", "id": "link_text", "label": "Link text", "default": "Shop Rings" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wear What Moves You",
+      "blocks": [
+        { "type": "card", "settings": { "title": "Sealed in Sophistication", "link_text": "Shop Rings" } },
+        { "type": "card", "settings": { "title": "Echoes of Elegance", "link_text": "Shop Earrings" } },
+        { "type": "card", "settings": { "title": "Make Time Matter", "link_text": "Shop Timepieces" } },
+        { "type": "card", "settings": { "title": "Grace at Hand", "link_text": "Shop Bracelets" } },
+        { "type": "card", "settings": { "title": "The Focal Point", "link_text": "Shop Necklaces" } },
+        { "type": "card", "settings": { "title": "Refined Hold", "link_text": "Shop Hairclips" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

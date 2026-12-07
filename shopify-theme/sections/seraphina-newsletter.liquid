@@ -1,0 +1,35 @@
+<section class="wrap" style="padding-bottom:8px">
+  <div class="newsletter reveal">
+    <div class="news-ic"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg></div>
+    <p class="eyebrow" style="color:var(--gold2)">
+      <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> {{ section.settings.eyebrow }}
+    </p>
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.subtext }}</p>
+
+    {%- form 'customer', class: 'news-form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <input type="email" name="contact[email]" required placeholder="Your email address" aria-label="Email address" autocomplete="email">
+      <button type="submit" name="commit">
+        <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Submit
+      </button>
+      {%- if form.posted_successfully? -%}
+        <p class="news-msg" role="status">Welcome to Seraphina! Check your inbox for your 10% off code.</p>
+      {%- elsif form.errors -%}
+        <p class="news-msg" role="status">Please check your email address and try again.</p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Join Seraphina" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Be the first to access new collections, exclusive offers, and limited pieces." },
+    { "type": "text", "id": "subtext", "label": "Subtext", "default": "Plus get 10% off your first Christmas order when you join today." }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

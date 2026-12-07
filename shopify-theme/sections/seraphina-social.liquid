@@ -1,0 +1,74 @@
+<section class="wrap split" style="padding-bottom:56px">
+  <div class="panel dark reveal">
+    <p class="eyebrow" style="color:var(--gold2)">
+      <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg> Follow Us on Social Media
+    </p>
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.text }}</p>
+    <div class="social-btns">
+      {%- if section.settings.tiktok != blank -%}
+        <a href="{{ section.settings.tiktok }}" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-tiktok"/></svg> TikTok
+        </a>
+      {%- endif -%}
+      {%- if section.settings.instagram != blank -%}
+        <a href="{{ section.settings.instagram }}" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-insta"/></svg> Instagram
+        </a>
+      {%- endif -%}
+    </div>
+    <p style="margin-top:18px;font-size:13px;position:relative;z-index:2">{{ section.settings.tip }}</p>
+  </div>
+
+  <div class="panel reveal">
+    <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Why Choose Us</p>
+    <h2>{{ section.settings.compare_heading }}</h2>
+    <table class="vs-table">
+      <tr>
+        <th>{{ shop.name }} <span class="vs-badge">Us</span></th>
+        <th>Other Brands <span class="vs-badge red">Them</span></th>
+      </tr>
+      {%- for block in section.blocks -%}
+        <tr {{ block.shopify_attributes }}>
+          <td class="us"><svg class="icon ok" aria-hidden="true"><use href="#i-check"/></svg> {{ block.settings.us }}</td>
+          <td class="them"><svg class="icon no" aria-hidden="true"><use href="#i-x"/></svg> {{ block.settings.them }}</td>
+        </tr>
+      {%- endfor -%}
+    </table>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Social + Why choose us",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Social heading", "default": "Stay connected for daily updates, new arrivals, and styling inspiration." },
+    { "type": "textarea", "id": "text", "label": "Social text", "default": "Join our community for Christmas styling tips, early access to drops, and behind-the-scenes craftsmanship." },
+    { "type": "text", "id": "tip", "label": "Social tip", "default": "Holiday tip: tag @theseraphina.co with your Christmas glow for a chance to be featured." },
+    { "type": "url", "id": "tiktok", "label": "TikTok URL" },
+    { "type": "url", "id": "instagram", "label": "Instagram URL" },
+    { "type": "text", "id": "compare_heading", "label": "Comparison heading", "default": "Why choose Seraphina Treasures?" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Comparison row",
+      "settings": [
+        { "type": "text", "id": "us", "label": "Us", "default": "High quality materials" },
+        { "type": "text", "id": "them", "label": "Them", "default": "Inferior Materials" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social + Why choose us",
+      "blocks": [
+        { "type": "row", "settings": { "us": "High quality materials", "them": "Inferior Materials" } },
+        { "type": "row", "settings": { "us": "Reinforced corrosion resistance, environmentally friendly and recyclable", "them": "Easy to break, unsustainable" } },
+        { "type": "row", "settings": { "us": "Precision Craftsmanship — Thick plated layer for scratch resistance", "them": "Poor Quality — Easy to fade, poor adhesion" } },
+        { "type": "row", "settings": { "us": "Safe for Skin — Surface light without nickel release, certificate authentication", "them": "Harmful Metals — Contains irritating metals, sensitizing" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

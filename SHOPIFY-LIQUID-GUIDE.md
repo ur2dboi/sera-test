@@ -1,208 +1,95 @@
-# How to Apply the Christmas Design to seraphinatreasures.com (Shopify Liquid)
+# Applying the Christmas Design to seraphinatreasures.com (Shopify Liquid)
 
-Your Vercel site (`sera-test`) is **static HTML**. Shopify runs on **Liquid** — you can't upload `index.html` directly. You need to port the design into Shopify **sections + assets**. This guide shows the proper way (recommended) and a quick hack.
-
-> **Golden rule:** Never paste the whole HTML into `theme.liquid`. Port section-by-section so the merchant can edit text/images in the Theme Editor.
-
----
-
-## 1. Before you touch anything (5 min)
-
-1. Shopify Admin → **Online Store → Themes → ⋯ → Duplicate** your live theme. Work on the duplicate (unpublished).
-2. **Online Store → Themes → ⋯ → Edit code** on the duplicate.
-3. Keep this guide + your Vercel files open side-by-side.
+Your Vercel site is static HTML; Shopify runs Liquid. There are 3 ways to apply the design —
+and everything needed for each is in this repo.
 
 ---
 
-## 2. Map our HTML → Shopify files
+## Option A — Upload the complete theme (fastest, recommended)
 
-| Our Vercel HTML | Shopify file to create |
+**File:** `seraphina-christmas-theme.zip` (workspace root, 53 files, `layout/theme.liquid` at zip root)
+
+1. Shopify Admin → **Online Store → Themes**
+2. Theme library → **Add theme → Upload zip file** → pick `seraphina-christmas-theme.zip`
+3. It installs **unpublished** → click **Customize** to edit, **Preview** (desktop + mobile)
+4. Publish when happy (or keep it as a seasonal theme you switch to in November)
+
+### What you get
+| Area | Included |
 |---|---|
-| All `<style>` CSS | `assets/seraphina-christmas.css` |
-| All `<script>` JS | `assets/seraphina-christmas.js` |
-| SVG icon sprite | `snippets/seraphina-icons.liquid` |
-| Announcement bar | `sections/seraphina-announcement.liquid` |
-| Header (nav/cart) | Edit `sections/header.liquid` OR new `sections/seraphina-header.liquid` |
-| Hero + garland + snow | `sections/seraphina-hero.liquid` |
-| Categories (Necklaces/Earrings/Rings) | `sections/seraphina-categories.liquid` |
-| **Christmas Edit** (countdown, ST50, gift cards) | `sections/seraphina-christmas-edit.liquid` ⭐ |
-| Exclusive Necklace | `sections/seraphina-exclusive.liquid` |
-| Wear What Moves You | `sections/seraphina-wear.liquid` |
-| Signature Piece + Gift Finder | `sections/seraphina-products.liquid` |
-| Best Sellers | `sections/seraphina-best-sellers.liquid` |
-| Trust / Social / Why Choose / Crafted / Newsletter | `sections/seraphina-trust.liquid`, `seraphina-why.liquid`, etc. |
-| Footer | Edit `sections/footer.liquid` |
-| Mobile bottom nav + toast | `snippets/seraphina-mobile-nav.liquid` |
+| Home | Hero + garland + snow, category circles, **Christmas Edit** (countdown, ST50 copy, gift cards, how-gifting-works, Dec 18 strip), exclusive necklace, Wear What Moves You, Gift Finder products, best sellers, trust badges, social + comparison table, Crafted to Perfection, newsletter |
+| Product | Gallery + thumbs, variants, quantity, real add-to-cart, gift-wrap property, accordions, related products |
+| Collection | Filterable gift-finder grid (reads product tags + price), pagination |
+| Pages | `page.christmas`, `page.about`, `page.faq`, `page.contact` templates |
+| Cart | Real cart, quantity links, discount field, checkout |
+| System | Search, 404, customer account stubs |
 
-You don't need all of them on day 1. **Start with the Christmas Edit section** (your screenshot section) to prove the flow, then port the rest.
+### After uploading (6 settings)
+1. **Theme settings → Christmas** → promo code `ST50`, countdown date `2026-12-25`
+2. **Header** → choose your `main-menu` navigation
+3. **Footer** → add up to 4 menu columns
+4. **Hero** → pick/upload the hero image
+5. **Products + Gift Finder** → select a collection
+6. **Discounts** → create `ST50` (50% off)
 
----
+### Create the Christmas page
+Pages → Add page → Title `Christmas`, Handle `christmas` → sidebar **Theme template → page.christmas** → Save.
+Do the same with `page.about`, `page.faq`, `page.contact`, and set `page.christmas` links in the header menu.
 
-## 3. Step-by-step: port ONE section (Christmas Edit)
-
-### Step A — Extract CSS & JS to assets
-
-1. In Edit code → **Assets → Add a new asset** → name it `seraphina-christmas.css`
-2. Copy the `<style>...</style>` contents from `index.html` into it. **Remove** the outer `<style>` tags.
-3. Repeat for JS → `assets/seraphina-christmas.js` (remove `<script>` tags).
-4. In `layout/theme.liquid`, inside `<head>`, add:
-
-```liquid
-{{ 'seraphina-christmas.css' | asset_url | stylesheet_tag }}
-```
-
-And before `</body>`:
-
-```liquid
-<script src="{{ 'seraphina-christmas.js' | asset_url }}" defer></script>
-```
-
-> Tip: Our CSS already uses CSS variables (`--pine`, `--gold`…) — keep them at the top of the CSS file so you can re-theme colors in one place.
-
-### Step B — Create the section file
-
-**Sections → Add a new section** → name it `seraphina-christmas-edit`
-
-Paste the section HTML, but replace hardcoded text/links with Liquid. Example skeleton (full working version is in `shopify-liquid/sections/seraphina-christmas-edit.liquid` in this workspace):
-
-```liquid
-{{ 'seraphina-christmas.css' | asset_url | stylesheet_tag }}
-
-<section class="xmas" id="christmas">
-  <div class="wrap">
-    <div class="xmas-card">
-      <div class="xmas-grid">
-        <div>
-          <p class="eyebrow">{{ section.settings.eyebrow }}</p>
-          <h2>{{ section.settings.heading }}</h2>
-          <p class="lead">{{ section.settings.subtext }}</p>
-
-          <!-- Countdown: data attribute read by JS -->
-          <div class="countdown" data-target="{{ section.settings.countdown_date }}">
-            <div><b id="cd-d">--</b><small>Days</small></div>
-            <div><b id="cd-h">--</b><small>Hours</small></div>
-            <div><b id="cd-m">--</b><small>Mins</small></div>
-            <div><b id="cd-s">--</b><small>Secs</small></div>
-          </div>
-
-          <div class="code-row">
-            <span class="code-pill">CODE: {{ section.settings.promo_code }} — {{ section.settings.promo_text }}
-              <button type="button" id="copyCode">Copy</button>
-            </span>
-          </div>
-          <!-- ... perks, CTAs ... -->
-        </div>
-
-        <div class="gift-cards">
-          <!-- Gift cards link to real collections, NOT .html files -->
-          <a class="gift" href="{{ collections['stocking-stuffers'].url | default: routes.all_products_collection_url }}">
-            <h4>{{ section.settings.card1_title }}</h4>
-            <p>{{ section.settings.card1_text }}</p>
-          </a>
-          <!-- repeat for card 2, 3 -->
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-{% schema %}
-{
-  "name": "Seraphina Christmas Edit",
-  "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "New — Holiday Collection" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "The Christmas Edit — Gifts That Glow" },
-    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "Curated treasures for her, for Mom, and for the one who has everything." },
-    { "type": "text", "id": "promo_code", "label": "Promo code", "default": "ST50" },
-    { "type": "text", "id": "promo_text", "label": "Promo text", "default": "50% OFF" },
-    { "type": "text", "id": "countdown_date", "label": "Countdown date (YYYY-MM-DD)", "default": "2026-12-25" }
-  ],
-  "presets": [{ "name": "Seraphina Christmas Edit" }]
-}
-{% endschema %}
-```
-
-Key Liquid replacements:
-- `href="shop.html"` → `href="{{ routes.all_products_collection_url }}"`
-- `href="product.html"` → `href="{{ product.url }}"` or `href="/products/{{ product.handle }}"`
-- `href="cart.html"` → `href="{{ routes.cart_url }}"`
-- `href="christmas.html"` → `href="/pages/christmas"` (create a Page in Shopify) or `href="{{ pages.christmas.url }}"`
-- Images: upload to **Content → Files**, then `{{ 'file-name.png' | file_url }}` or use `{{ product.featured_image | image_url: width: 800 }}`
-
-### Step C — Add it to the homepage
-
-1. **Online Store → Themes → Customize** (on your duplicate theme)
-2. **Templates → Home page** → **Add section → Seraphina Christmas Edit**
-3. Drag it to the position you want (e.g. right after Hero)
-4. Edit text/code/date in the left panel — no code needed
-5. **Preview** (top-right) → check desktop + mobile
-6. **Publish** when ready
+### Product tags the Gift Finder uses
+`christmas` · `under70` · `gift-ready` (price under $70 is auto-detected too).
 
 ---
 
-## 4. Port the other sections (same pattern)
+## Option B — Copy just the Christmas section into your current theme
 
-- **Hero:** Replace `<img src="https://...cdn...">` with `{{ section.settings.hero_image | image_url: width: 1200 | image_tag }}` and add an Image Picker setting.
-- **Products / Gift Finder:** Loop real products instead of hardcoded cards:
+If you don't want to replace your live theme, use `shopify-liquid/`:
 
-```liquid
-{% for product in collection.products limit: 6 %}
-  <article class="product">
-    <a class="thumb" href="{{ product.url }}">
-      <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" loading="lazy">
-    </a>
-    <h3>{{ product.title }}</h3>
-    <span class="price">{{ product.price | money }}</span>
-    <button class="add" data-name="{{ product.title }}">Add to Cart</button>
-  </article>
-{% endfor %}
-```
+1. **Themes → ⋯ → Duplicate** your live theme, then **Edit code** on the duplicate.
+2. **Assets → Add a new asset** ×2 → upload `seraphina-christmas.css` and `seraphina-christmas.js`.
+3. **Snippets → Add a new snippet** → `seraphina-icons` → paste `seraphina-icons.liquid`.
+4. **Sections → Add a new section** → `seraphina-christmas-edit` → paste `seraphina-christmas-edit.liquid`.
+5. In `layout/theme.liquid`:
+   - in `<head>`: `{{ 'seraphina-christmas.css' | asset_url | stylesheet_tag }}`
+   - right after `<body>`: `{% render 'seraphina-icons' %}`
+   - before `</body>`: `<script src="{{ 'seraphina-christmas.js' | asset_url }}" defer></script>`
+6. **Customize → Home page → Add section → Seraphina Christmas Edit**.
+7. Edit heading, promo code, countdown date, card links, spacing in the left panel.
 
-  For the Gift Finder filter, use **Shopify Search & Discovery app** (tags like `under-70`, `christmas-pick`) + the same JS filter, or link each filter to a real collection.
-- **Countdown JS:** Change the hardcoded `new Date(year,11,25)` to read `data-target` from the section (see sample JS in `shopify-liquid/assets/`).
-- **Cart:** Don't build a custom cart page — use Shopify's built-in `{{ routes.cart_url }}` and cart drawer. Our `cart.html` is just a visual sample.
-- **Forms (newsletter/contact):** Replace `<form>` with Shopify forms:
-
-```liquid
-{% form 'contact' %} ... {% endform %}
-{% form 'customer' %} ... {% endform %}  <!-- newsletter -->
-```
+> The section's CSS is scoped by our own class names (`.xmas`, `.gift`, `.how`, …) so it won't fight your theme's styles. If something looks off, your theme's base `h2`/`p` styles may need a reset inside `.xmas-card`.
 
 ---
 
-## 5. Quick hack (not recommended, but fastest)
+## Option C — Custom Liquid block (5-minute preview only)
 
-If you just want to test the look in 10 minutes:
-
-1. Theme Editor → Home page → **Add section → Custom liquid**
-2. Paste the Christmas section HTML (with inline `<style>` kept inside)
-3. Replace `shop.html` links with `/collections/all` etc.
-4. Save → Preview
-
-**Downsides:** No Theme Editor settings, duplicated CSS on every page, worse SEO/performance, hard to maintain. Use only as a prototype — port properly with sections above.
+Theme Editor → Home page → **Add section → Custom Liquid** → paste the Christmas section HTML with its `<style>` inline.
+Good for a quick look; **not** recommended for production (no settings, duplicated CSS, slower pages).
 
 ---
 
-## 6. Checklist before publishing
+## Key HTML → Liquid conversions (already done in the theme)
 
-- [ ] Theme duplicated & tested on unpublished theme
-- [ ] CSS/JS in `assets/`, linked in `theme.liquid`
-- [ ] No `href="*.html"` or `href="https://seraphinatreasures.com/..."` left — all routes are Liquid (`routes.*`, `collections.*`, `pages.*`)
-- [ ] Images uploaded to Files (not hotlinked CDN URLs)
-- [ ] Countdown date + ST50 code editable in Theme Editor
-- [ ] Tested desktop + mobile (drawer + bottom nav)
-- [ ] Discount code `ST50` created in **Discounts** (50% off)
-- [ ] Publish duplicate theme
+| Static HTML | Liquid / Shopify |
+|---|---|
+| `href="shop.html"` | `{{ routes.all_products_collection_url }}` |
+| `href="product.html"` | `{{ product.url }}` |
+| `href="cart.html"` | `{{ routes.cart_url }}` |
+| `href="christmas.html"` | `/pages/christmas` (page template `page.christmas`) |
+| Hardcoded product cards | `{% for product in collection.products %}` + `{{ product.price \| money }}` |
+| `localStorage` demo cart | `fetch('/cart/add.js')` + `/cart.js` (in `seraphina-theme.js`) |
+| Static newsletter/contact forms | `{% form 'customer' %}` / `{% form 'contact' %}` |
+| Hotlinked CDN images | `image_url` / `image_tag` filters + Files |
+| Hardcoded countdown date | `data-target` from theme settings (`countdown_date`) |
 
 ---
 
-## Files in this workspace
+## Pre-publish checklist
 
-- `shopify-liquid/sections/seraphina-christmas-edit.liquid` — ready-to-paste section (with schema)
-- `shopify-liquid/assets/seraphina-christmas.css` — extracted CSS
-- `shopify-liquid/assets/seraphina-christmas.js` — extracted JS (countdown reads `data-target`, copy-code, toast)
-- `shopify-liquid/snippets/seraphina-icons.liquid` — SVG sprite snippet
-
-Upload them via **Edit code → Add new asset/section/snippet**, then add the section in the Theme Editor.
-
-Need me to convert the *entire* homepage (all 8 sections) to Liquid files next?
+- [ ] Uploaded/edited on an **unpublished** theme, not live
+- [ ] `ST50` discount created in Discounts
+- [ ] Header menu points to real collections/pages (no `.html` links)
+- [ ] Christmas page created with `page.christmas` template
+- [ ] Product tags (`christmas`, `under70`, `gift-ready`) applied for the Gift Finder
+- [ ] Hero + category + exclusive images uploaded (not CDN hotlinks)
+- [ ] Tested desktop, tablet and mobile (drawer + bottom nav)
+- [ ] Snow disabled if you find it distracting (Theme settings → Christmas → Enable snow)

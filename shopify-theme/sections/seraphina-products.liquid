@@ -1,0 +1,85 @@
+<section class="section wrap">
+  <div class="section-head reveal">
+    <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg> {{ section.settings.eyebrow }}</p>
+    <h2>{{ section.settings.heading }}</h2>
+    <div class="ornament"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></div>
+    <p>{{ section.settings.subtext }}</p>
+  </div>
+
+  <div class="filter-bar reveal">
+    <button class="active" data-filter="all"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> All Gifts</button>
+    <button data-filter="under70"><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg> Under $70</button>
+    <button data-filter="christmas"><svg class="icon" aria-hidden="true"><use href="#i-tree"/></svg> Christmas Picks</button>
+    <button data-filter="giftready"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg> Gift Ready</button>
+  </div>
+
+  {%- assign featured = section.settings.collection -%}
+  {%- if featured == blank -%}
+    {%- assign featured = collections['frontpage'] | default: collections.all -%}
+  {%- endif -%}
+
+  <div class="products">
+    {%- for product in featured.products limit: section.settings.product_limit -%}
+      {%- assign is_gift = false -%}
+      {%- if product.tags contains 'christmas' or product.tags contains 'gift-ready' -%}{%- assign is_gift = true -%}{%- endif -%}
+      <article class="product reveal in" data-tags="{{ product.tags | join: ' ' | downcase | escape }}" data-price="{{ product.price | divided_by: 100.0 }}">
+        <a class="thumb" href="{{ product.url }}">
+          {%- if product.featured_image != blank -%}
+            {{ product.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: product.title }}
+          {%- endif -%}
+          {%- if is_gift -%}
+            <span class="badge gold">
+              <svg class="icon" aria-hidden="true"><use href="#i-tree"/></svg> Christmas Pick
+            </span>
+          {%- elsif product.compare_at_price > product.price -%}
+            <span class="badge">On Sale</span>
+          {%- endif -%}
+        </a>
+        <div class="body">
+          <h3>{{ product.title }}</h3>
+          <p class="meta">
+            <svg class="icon" aria-hidden="true"><use href="#i-gem"/></svg>
+            {{ product.type | default: 'Signature Piece' }}
+          </p>
+          <div class="row">
+            <span class="price">
+              {{ product.price | money }}
+              {%- if product.compare_at_price > product.price -%}
+                <s style="opacity:.55;font-size:12px;margin-left:4px">{{ product.compare_at_price | money }}</s>
+              {%- endif -%}
+            </span>
+            {%- if product.available -%}
+              <button class="add" data-add-variant="{{ product.selected_or_first_available_variant.id }}" data-name="{{ product.title | escape }}">
+                <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg> Add to Cart
+              </button>
+            {%- else -%}
+              <span class="sold-out" style="font-size:12px;font-weight:800;color:var(--muted)">Sold out</span>
+            {%- endif -%}
+          </div>
+        </div>
+      </article>
+    {%- else -%}
+      <p style="color:var(--muted)">Pick a collection in the Theme Editor to show products here.</p>
+    {%- endfor -%}
+  </div>
+
+  <div style="text-align:center;margin-top:28px">
+    <a class="btn btn-dark" href="{{ featured.url | default: routes.all_products_collection_url }}">
+      View All Treasures <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Products + Gift Finder",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Signature Piece" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Discover Your Signature Piece." },
+    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "Each piece is crafted to reflect your style, presence, and personality — wear what moves you." },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "product_limit", "label": "Products to show", "min": 3, "max": 12, "step": 1, "default": 6 }
+  ],
+  "presets": [{ "name": "Products + Gift Finder" }]
+}
+{% endschema %}

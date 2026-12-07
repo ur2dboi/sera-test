@@ -1,0 +1,132 @@
+<section class="wrap">
+  <nav class="breadcrumb" style="justify-content:flex-start;padding-top:24px;color:var(--muted)">
+    <a href="{{ routes.root_url }}" style="color:var(--red)">Home</a> <span>/</span>
+    <a href="{{ routes.all_products_collection_url }}" style="color:var(--red)">Shop</a> <span>/</span>
+    <span>{{ product.title }}</span>
+  </nav>
+
+  <div class="pdp">
+    <div class="pdp-gallery reveal">
+      <div class="main-img">
+        {%- if product.featured_image != blank -%}
+          {{ product.featured_image | image_url: width: 1200 | image_tag: id: 'pdpMain', loading: 'eager', fetchpriority: 'high', alt: product.title }}
+        {%- endif -%}
+      </div>
+
+      {%- if product.images.size > 1 -%}
+        <div class="thumbs">
+          {%- for image in product.images limit: 6 -%}
+            <button class="{% if forloop.first %}active{% endif %}"
+                    data-src="{{ image | image_url: width: 1200 }}"
+                    aria-label="View image {{ forloop.index }}">
+              {{ image | image_url: width: 200 | image_tag: loading: 'lazy', alt: product.title }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="pdp-info reveal">
+      <p class="eyebrow">
+        <svg class="icon" aria-hidden="true"><use href="#i-tree"/></svg>
+        {%- if product.tags contains 'christmas' -%} Christmas Pick • {% endif -%}
+        {{ product.type | default: 'Signature Piece' }}
+      </p>
+      <h1>{{ product.title }}</h1>
+      <div style="color:var(--muted);margin-top:8px">{{ product.description | strip_html | truncate: 160 }}</div>
+
+      <p class="pdp-price">
+        {{ product.price | money }}
+        {%- if product.compare_at_price > product.price -%}
+          <s>{{ product.compare_at_price | money }}</s>
+        {%- endif -%}
+        {%- if settings.promo_code != blank -%}
+          <span style="font-size:13px;background:#fdf0f2;color:var(--red);padding:5px 10px;border-radius:999px;vertical-align:middle">
+            {{ settings.promo_code }} — 50% OFF
+          </span>
+        {%- endif -%}
+      </p>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:var(--ivory);border:1px solid var(--line);padding:8px 12px;border-radius:999px">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-badge"/></svg> Certified Authentic
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:var(--ivory);border:1px solid var(--line);padding:8px 12px;border-radius:999px">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-gift"/></svg> Free Gift Wrapping
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:var(--ivory);border:1px solid var(--line);padding:8px 12px;border-radius:999px">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-truck"/></svg> Dec 18 Cutoff
+        </span>
+      </div>
+
+      {%- form 'product', product, id: 'ProductForm', novalidate: 'novalidate' -%}
+        {%- unless product.has_only_default_variant -%}
+          <div class="variant-selects" style="display:grid;gap:10px;margin:16px 0">
+            {%- for option in product.options_with_values -%}
+              <div class="field">
+                <label for="Option-{{ section.id }}-{{ forloop.index0 }}">{{ option.name }}</label>
+                <select id="Option-{{ section.id }}-{{ forloop.index0 }}" name="options[{{ option.name | escape }}]">
+                  {%- for value in option.values -%}
+                    <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>{{ value }}</option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endunless -%}
+
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+        <div class="qty-row">
+          <div class="qty">
+            <button type="button" data-qty="-" aria-label="Decrease quantity">−</button>
+            <span id="qtyVal">1</span>
+            <button type="button" data-qty="+" aria-label="Increase quantity">+</button>
+          </div>
+          <input type="hidden" name="quantity" id="qtyInput" value="1">
+          <button type="submit" class="add" style="flex:1;justify-content:center;padding:14px" {% unless product.available %}disabled{% endunless %}>
+            <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+            {%- if product.available -%} Add to Cart {%- else -%} Sold Out {%- endif -%}
+          </button>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" name="properties[Gift wrap]" value="Yes" checked>
+          <span>
+            <strong>Free Christmas gift wrapping</strong> + handwritten note + exclusive keepsake necklace included in every package.
+          </span>
+        </label>
+      {%- endform -%}
+
+      <a class="btn btn-gold btn-block" href="{{ routes.cart_url }}" style="margin-top:12px">
+        <svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg> View Cart — Gift Wrapped
+      </a>
+
+      <div class="accordion" style="margin-top:20px">
+        <details open>
+          <summary>Details &amp; Materials <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+          <div class="body">
+            {{ product.description }}
+          </div>
+        </details>
+        <details>
+          <summary>Shipping &amp; Christmas Delivery <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+          <div class="body">5–14 business days fast shipping. Order by Dec 18 for guaranteed Christmas delivery. Use code {{ settings.promo_code | default: 'ST50' }} for 50% off at checkout.</div>
+        </details>
+        <details>
+          <summary>Returns <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+          <div class="body">Easy returns — a £8 fee applies to all approved returns for processing costs. See FAQ for details.</div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product information",
+  "settings": [
+    { "type": "checkbox", "id": "show_gift_wrap", "label": "Show gift wrap option", "default": true }
+  ]
+}
+{% endschema %}

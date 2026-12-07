@@ -1,0 +1,35 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Seraphina Christmas",
+    "theme_version": "1.0.0",
+    "theme_author": "Seraphina Treasures",
+    "theme_documentation_url": "https://github.com/ur2dboi/sera-test",
+    "theme_support_url": "https://github.com/ur2dboi/sera-test"
+  },
+  {
+    "name": "Christmas",
+    "settings": [
+      { "type": "text", "id": "promo_code", "label": "Promo code", "default": "ST50" },
+      { "type": "text", "id": "promo_label", "label": "Promo label", "default": "50% OFF" },
+      { "type": "text", "id": "countdown_date", "label": "Countdown date (YYYY-MM-DD)", "default": "2026-12-25" },
+      { "type": "text", "id": "delivery_cutoff", "label": "Delivery cutoff text", "default": "Dec 18" },
+      { "type": "checkbox", "id": "enable_snow", "label": "Enable snow effect on hero", "default": true }
+    ]
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      { "type": "text", "id": "tagline", "label": "Tagline", "default": "Treasures as Fierce as Your Glow" }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      { "type": "url", "id": "social_tiktok", "label": "TikTok" },
+      { "type": "url", "id": "social_instagram", "label": "Instagram" }
+    ]
+  }
+]

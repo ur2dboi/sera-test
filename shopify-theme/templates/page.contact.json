@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "hero": { "type": "seraphina-page-hero", "settings": { "eyebrow": "We'd Love to Hear From You", "heading": "Contact Seraphina", "subtext": "Questions about an order, a gift, or Christmas delivery? Send us a message.", "icon": "mail" } },
+    "form": { "type": "seraphina-contact-form", "settings": {} }
+  },
+  "order": ["hero","form"]
+}

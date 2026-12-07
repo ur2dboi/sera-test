@@ -1,0 +1,43 @@
+<section class="wrap cats" aria-label="Shop by category">
+  {%- for block in section.blocks -%}
+    <a class="cat" href="{{ block.settings.link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+      <div class="circle">
+        {%- if block.settings.image != blank -%}
+          {{ block.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', alt: block.settings.title }}
+        {%- endif -%}
+      </div>
+      <h3>{{ block.settings.title }}</h3>
+      <p>{{ block.settings.subtitle }}</p>
+    </a>
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "Category circles",
+  "max_blocks": 4,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Necklaces" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Layered & statement pieces" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category circles",
+      "blocks": [
+        { "type": "category", "settings": { "title": "Necklaces", "subtitle": "Layered & statement pieces" } },
+        { "type": "category", "settings": { "title": "Earrings", "subtitle": "Sculptural & elegant" } },
+        { "type": "category", "settings": { "title": "Rings", "subtitle": "Ornate gold & gemstone" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

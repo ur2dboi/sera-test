@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "hero": { "type": "seraphina-page-hero", "settings": { "eyebrow": "Collections", "heading": "Shop by Category", "subtext": "Find your next treasure.", "icon": "gem" } },
+    "categories": { "type": "seraphina-categories", "settings": {} },
+    "newsletter": { "type": "seraphina-newsletter", "settings": {} }
+  },
+  "order": ["hero","categories","newsletter"]
+}

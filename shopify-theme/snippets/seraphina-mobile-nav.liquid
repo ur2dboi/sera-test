@@ -1,0 +1,17 @@
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <div class="row">
+    <a href="{{ routes.root_url }}">
+      <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Home
+    </a>
+    <a href="{{ routes.all_products_collection_url }}">
+      <svg class="icon" aria-hidden="true"><use href="#i-gem"/></svg>Shop
+    </a>
+    <a href="{{ routes.root_url }}pages/christmas">
+      <svg class="icon" aria-hidden="true"><use href="#i-tree"/></svg>Christmas
+    </a>
+    <a href="{{ routes.cart_url }}">
+      <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>Cart
+      <span class="count" id="cartCountM">{{ cart.item_count }}</span>
+    </a>
+  </div>
+</nav>

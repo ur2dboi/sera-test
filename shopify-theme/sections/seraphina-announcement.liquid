@@ -1,0 +1,22 @@
+<div class="announce" aria-label="Promotion">
+  <div class="announce-track">
+    {%- for i in (1..4) -%}
+      <span>
+        <svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg>
+        {{ section.settings.text }}
+        {%- if section.settings.code != blank %} — Code <b>{{ section.settings.code }}</b>{% endif -%}
+        <svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg>
+      </span>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Text", "default": "Limited Time Offer — Get 50% OFF — Special Promotion — Shop & Save Today" },
+    { "type": "text", "id": "code", "label": "Discount code", "default": "ST50" }
+  ]
+}
+{% endschema %}

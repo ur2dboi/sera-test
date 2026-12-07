@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "hero": { "type": "seraphina-page-hero", "settings": {} },
+    "page": { "type": "main-page", "settings": {} },
+    "newsletter": { "type": "seraphina-newsletter", "settings": {} }
+  },
+  "order": ["hero","page","newsletter"]
+}

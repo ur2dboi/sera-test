@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "hero": { "type": "seraphina-page-hero", "settings": { "eyebrow": "404", "heading": "This Treasure Is Missing", "subtext": "The page you were looking for has moved or no longer exists.", "icon": "gift" } },
+    "products": { "type": "seraphina-products", "settings": { "eyebrow": "Instead, discover", "heading": "Our Most-Loved Treasures" } }
+  },
+  "order": ["hero","products"]
+}

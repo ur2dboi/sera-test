@@ -1,0 +1,49 @@
+<div class="wrap trust reveal">
+  {%- for block in section.blocks -%}
+    <div {{ block.shopify_attributes }}>
+      <div class="ic"><svg class="icon" aria-hidden="true"><use href="#i-{{ block.settings.icon }}"/></svg></div>
+      <h4>{{ block.settings.title }}</h4>
+      <p>{{ block.settings.text }}</p>
+    </div>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Trust badges",
+  "max_blocks": 4,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Certified" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Every piece comes with a certificate of authenticity" },
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "badge",
+          "options": [
+            { "value": "badge", "label": "Badge" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "return", "label": "Return" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "heart", "label": "Heart" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust badges",
+      "blocks": [
+        { "type": "badge", "settings": { "title": "Certified", "text": "Every piece comes with a certificate of authenticity", "icon": "badge" } },
+        { "type": "badge", "settings": { "title": "Secure", "text": "Safe and trusted shopping since day one", "icon": "shield" } },
+        { "type": "badge", "settings": { "title": "Fast Shipping", "text": "5–14 business days fast shipping delivery.", "icon": "truck" } },
+        { "type": "badge", "settings": { "title": "Easy Returns", "text": "A £8 fee applies to all approved returns for processing costs.", "icon": "return" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

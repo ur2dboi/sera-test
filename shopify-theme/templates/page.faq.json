@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "hero": { "type": "seraphina-page-hero", "settings": { "eyebrow": "Help Center", "heading": "Frequently Asked Questions", "subtext": "Shipping, returns, tracking & Christmas delivery — everything you need to know.", "icon": "shield" } },
+    "faq": { "type": "seraphina-faq", "settings": {} }
+  },
+  "order": ["hero","faq"]
+}

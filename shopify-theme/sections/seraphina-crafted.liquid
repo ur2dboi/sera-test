@@ -1,0 +1,59 @@
+<section class="wrap" style="padding:56px 0">
+  <div class="section-head reveal">
+    <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-gem"/></svg> Our Craft</p>
+    <h2>{{ section.settings.heading }}</h2>
+    <div class="ornament"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></div>
+    <p>{{ section.settings.subtext }}</p>
+  </div>
+  <div class="crafted-grid">
+    {%- for block in section.blocks -%}
+      <div class="craft reveal" {{ block.shopify_attributes }}>
+        <div class="craft-ic"><svg class="icon" aria-hidden="true"><use href="#i-{{ block.settings.icon }}"/></svg></div>
+        <h3>{{ block.settings.title }}</h3>
+        <p>{{ block.settings.text }}</p>
+        <a href="{{ block.settings.link | default: routes.root_url }}">See more <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Crafted to perfection",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Crafted to Perfection" },
+    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "A commitment to precision defines every creation. Through refined craftsmanship and meticulous attention to detail, each piece is perfected to embody elegance, durability, and timeless sophistication." }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Advanced PVD Coating" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "We use premium Physical Vapor Deposition (PVD) technology to create a dense, long-lasting finish — resistant to tarnish, fading, and everyday wear." },
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "layers",
+          "options": [
+            { "value": "layers", "label": "Layers" },
+            { "value": "gem", "label": "Gem" },
+            { "value": "sparkle", "label": "Sparkle" },
+            { "value": "badge", "label": "Badge" }
+          ]
+        },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Crafted to perfection",
+      "blocks": [
+        { "type": "feature", "settings": { "title": "Advanced PVD Coating", "icon": "layers" } },
+        { "type": "feature", "settings": { "title": "Meticulous Detail Setting", "text": "Our skilled artisans carefully place and adjust every stone and component with precision for balance, symmetry, and exceptional craftsmanship.", "icon": "gem" } },
+        { "type": "feature", "settings": { "title": "Four-Stage Precision Polishing", "text": "Every piece undergoes a minimum of four polishing stages to achieve a flawless, mirror-like shine and a refined, luxury finish.", "icon": "sparkle" } },
+        { "type": "feature", "settings": { "title": "Rigorous Quality Inspection", "text": "Before it reaches you, every piece is thoroughly inspected to meet our highest standards of quality, durability, and finish.", "icon": "badge" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

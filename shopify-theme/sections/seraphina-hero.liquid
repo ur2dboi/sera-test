@@ -1,0 +1,97 @@
+<section class="hero">
+  <div class="garland-wrap" aria-hidden="true">
+    <svg class="garland-wire" viewBox="0 0 1200 22" preserveAspectRatio="none">
+      <path d="M0 4 Q 300 22 600 8 T 1200 6" fill="none" stroke="rgba(232,207,160,.5)" stroke-width="1.5"/>
+    </svg>
+    <div class="garland">
+      {%- for i in (1..20) -%}<i></i>{%- endfor -%}
+    </div>
+  </div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" style="color:var(--gold2)">
+        <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
+        {{ section.settings.eyebrow }}
+        <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
+      </p>
+      <h1>{{ section.settings.heading }}</h1>
+      <p class="tagline">{{ section.settings.tagline }}</p>
+      <p class="lead">
+        {%- if section.settings.lead_bold != blank -%}
+          <strong style="color:#fff">{{ section.settings.lead_bold }}</strong>
+        {%- endif -%}
+        {{ section.settings.lead }}
+      </p>
+
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="{{ section.settings.cta1_url | default: routes.all_products_collection_url }}">
+          <svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg>
+          {{ section.settings.cta1_text }}
+        </a>
+        <a class="btn btn-outline" href="{{ section.settings.cta2_url | default: routes.all_products_collection_url }}">
+          {{ section.settings.cta2_text }}
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+
+      <div class="hero-badges">
+        <span><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg> Free Gift Wrapping</span>
+        <span><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg> Code {{ settings.promo_code | default: 'ST50' }} — 50% Off</span>
+        <span><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg> Certified Authentic</span>
+      </div>
+    </div>
+
+    <div class="hero-img">
+      <svg class="tree-deco" viewBox="0 0 100 120" aria-hidden="true">
+        <g fill="none" stroke="#e8cfa0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M50 8 30 38h10L24 62h52L60 38h10L50 8Z" fill="#1b4d34"/>
+          <path d="M50 62v14M38 82h24M50 76v6" stroke="#c9a86a"/>
+          <circle cx="50" cy="30" r="3" fill="#e8cfa0" stroke="none"/>
+          <circle cx="42" cy="48" r="2.5" fill="#b4233a" stroke="none"/>
+          <circle cx="58" cy="48" r="2.5" fill="#ffd166" stroke="none"/>
+          <path d="M50 2l1.5 3.5L55 7l-3.5 1.5L50 12l-1.5-3.5L45 7l3.5-1.5L50 2Z" fill="#e8cfa0" stroke="none"/>
+        </g>
+      </svg>
+
+      <div class="frame">
+        {%- if section.settings.hero_image != blank -%}
+          {{ section.settings.hero_image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', alt: section.settings.heading }}
+        {%- endif -%}
+      </div>
+
+      <div class="ribbon">
+        <div>
+          <b><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg> {{ section.settings.ribbon_title }}</b>
+          <small>{{ section.settings.ribbon_text }}</small>
+        </div>
+        <span class="price-tag">{{ section.settings.ribbon_price }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Christmas 2026" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Seraphina Treasures" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Treasures as Fierce as Your Glow" },
+    { "type": "text", "id": "lead_bold", "label": "Lead (bold)", "default": "2026 Seraphina Collection." },
+    { "type": "textarea", "id": "lead", "label": "Lead text", "default": "Step into refined elegance with the 2026 Seraphina Collection — where every piece is crafted to perfection, designed to elevate your everyday style with timeless beauty and modern sophistication." },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "cta1_text", "label": "Primary button", "default": "Shop the Christmas Edit" },
+    { "type": "url", "id": "cta1_url", "label": "Primary link" },
+    { "type": "text", "id": "cta2_text", "label": "Secondary button", "default": "Explore 2026 Collection" },
+    { "type": "url", "id": "cta2_url", "label": "Secondary link" },
+    { "type": "header", "content": "Christmas ribbon" },
+    { "type": "text", "id": "ribbon_title", "label": "Ribbon title", "default": "The Christmas Edit" },
+    { "type": "text", "id": "ribbon_text", "label": "Ribbon subtitle", "default": "Gift-ready treasures, wrapped with love" },
+    { "type": "text", "id": "ribbon_price", "label": "Ribbon price", "default": "From $59" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}
