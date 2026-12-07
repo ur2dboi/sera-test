@@ -43,12 +43,12 @@ Do the same with `page.about`, `page.faq`, `page.contact`, and set `page.christm
 
 ## Option B — Copy just the Christmas section into your current theme
 
-If you don't want to replace your live theme, use `shopify-liquid/`:
+If you don't want to replace your live theme, copy the same files out of `shopify-theme/`:
 
 1. **Themes → ⋯ → Duplicate** your live theme, then **Edit code** on the duplicate.
-2. **Assets → Add a new asset** ×2 → upload `seraphina-christmas.css` and `seraphina-christmas.js`.
-3. **Snippets → Add a new snippet** → `seraphina-icons` → paste `seraphina-icons.liquid`.
-4. **Sections → Add a new section** → `seraphina-christmas-edit` → paste `seraphina-christmas-edit.liquid`.
+2. **Assets → Add a new asset** ×2 → upload `assets/seraphina-christmas.css` and `assets/seraphina-theme.js` (rename to `seraphina-christmas.js` if you prefer).
+3. **Snippets → Add a new snippet** → `seraphina-icons` → paste `snippets/seraphina-icons.liquid`.
+4. **Sections → Add a new section** → `seraphina-christmas-edit` → paste `sections/seraphina-christmas-edit.liquid`.
 5. In `layout/theme.liquid`:
    - in `<head>`: `{{ 'seraphina-christmas.css' | asset_url | stylesheet_tag }}`
    - right after `<body>`: `{% render 'seraphina-icons' %}`

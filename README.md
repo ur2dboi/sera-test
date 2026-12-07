@@ -22,22 +22,23 @@ Import this repo into Vercel (Framework: Other, no build step). Entry point: `in
 
 ## Shopify (seraphinatreasures.com)
 
-The live store runs Liquid, so the HTML cannot be uploaded directly. Port it as sections + assets.
+The live store runs Liquid, so the HTML cannot be uploaded directly. A complete, uploadable theme
+lives in `shopify-theme/` (packaged as `seraphina-christmas-theme.zip` at the repo root).
 
-- **`SHOPIFY-LIQUID-GUIDE.md`** — step-by-step migration guide + pre-publish checklist
-- **`shopify-liquid/sections/seraphina-christmas-edit.liquid`** — ready-to-upload section with full Theme Editor schema
-- **`shopify-liquid/assets/seraphina-christmas.css`** / **`.js`** — extracted styles + scripts (countdown reads `data-target`, Shopify AJAX cart note included)
-- **`shopify-liquid/snippets/seraphina-icons.liquid`** — inline SVG icon sprite
+- **`seraphina-christmas-theme.zip`** — Shopify Admin → Online Store → Themes → Add theme → Upload zip
+- **`SHOPIFY-LIQUID-GUIDE.md`** — all three install paths + pre-publish checklist
+- **`shopify-theme/`** — 22 sections, 12+ templates, assets, snippets, config
+  - `sections/seraphina-christmas-edit.liquid` — the Christmas Edit section (countdown, ST50, gift cards)
+  - `assets/seraphina-christmas.css` / `assets/seraphina-theme.js` — styles + scripts (incl. Shopify AJAX add-to-cart)
+  - `snippets/seraphina-icons.liquid` — inline SVG icon sprite
 
 ### Quick install
 
-1. Duplicate the live theme (never edit live directly).
-2. **Edit code** → add the 2 assets, 1 snippet, 1 section from `shopify-liquid/`.
-3. In `layout/theme.liquid` `<head>`: `{{ 'seraphina-christmas.css' | asset_url | stylesheet_tag }}`
-4. Before `</body>`: `{% render 'seraphina-icons' %}` and
-   `<script src="{{ 'seraphina-christmas.js' | asset_url }}" defer></script>`
-5. Theme Editor → Home page → **Add section → Seraphina Christmas Edit** → set text, promo code, countdown date.
-6. Create the `ST50` discount in **Discounts** (50% off), preview on desktop + mobile, then publish.
+1. Shopify Admin → **Online Store → Themes → Add theme → Upload zip file** → `seraphina-christmas-theme.zip`
+2. Customize the unpublished theme → set promo code + countdown date in **Theme settings → Christmas**
+3. Header → choose `main-menu`; Footer → add menu columns; Hero → pick image; Products → pick collection
+4. Create the `ST50` discount, and a page with handle `christmas` using template **page.christmas**
+5. Preview desktop + mobile, then publish
 
 ## Notes
 
