@@ -6,10 +6,11 @@
       "type": "seraphina-festive-backdrop",
       "name": "Seraphina Festive Backdrop",
       "settings": {
-        "height": 70,
+        "height": 36,
         "background": "#6b0f1a",
-        "snow": true,
-        "snow_density": 60
+        "snow": false,
+        "snow_density": 60,
+        "show_bar": false
       }
     },
     "ticker_marquee_kGcwwJ": {

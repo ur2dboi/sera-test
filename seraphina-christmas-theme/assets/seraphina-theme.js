@@ -233,23 +233,27 @@
       btn.disabled = true;
       btn.innerHTML = 'Adding…';
 
-      var body = JSON.stringify({ items: [{ id: Number(variantId), quantity: 1 }] });
-      var config = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body };
-
-      var request = fetch('/cart/add.js', config).then(function (res) {
-        if (!res.ok) throw new Error('add-to-cart failed');
-        return res.json();
-      });
-
-      // Let the theme update its cart drawer, bubble and live region.
+      // ONE add only. Prefer the theme's own cart action so the Dwell cart
+      // drawer / bubble update; fall back to /cart/add.js if it is missing.
+      // Previously BOTH ran, so every click added two units.
       var themeActions = window.Shopify && window.Shopify.actions;
 
-      if (themeActions && typeof themeActions.updateCart === 'function') {
-        try {
-          Promise.resolve(themeActions.updateCart({ id: variantId, quantity: 1 })).catch(function () {});
-        } catch (e) {
-          /* Older theme builds: the fetch above already added the line. */
+      var request;
+      try {
+        if (themeActions && typeof themeActions.updateCart === 'function') {
+          request = Promise.resolve(themeActions.updateCart({ id: Number(variantId), quantity: 1 }));
+        } else {
+          request = fetch('/cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ items: [{ id: Number(variantId), quantity: 1 }] }),
+          }).then(function (res) {
+            if (!res.ok) throw new Error('add-to-cart failed');
+            return res.json();
+          });
         }
+      } catch (e) {
+        request = Promise.reject(e);
       }
 
       request

@@ -12,7 +12,7 @@
     position: relative;
     height: {{ section.settings.height }}px;
     overflow: hidden;
-    background: {{ section.settings.background }};
+    background: {% if section.settings.show_bar %}{{ section.settings.background }}{% else %}transparent{% endif %};
     pointer-events: none;
   }
 
@@ -105,8 +105,15 @@
   "tag": "section",
   "class": "seraphina-backdrop-section",
   "settings": [
-    { "type": "range", "id": "height", "label": "Height", "min": 40, "max": 260, "step": 10, "unit": "px", "default": 80 },
-    { "type": "color", "id": "background", "label": "Background", "default": "#6b0f1a" },
+    { "type": "range", "id": "height", "label": "Height", "min": 24, "max": 260, "step": 2, "unit": "px", "default": 36 },
+    {
+      "type": "checkbox",
+      "id": "show_bar",
+      "label": "Show solid colour bar",
+      "default": false,
+      "info": "Off = just the garland and lights, no coloured band above the header."
+    },
+    { "type": "color", "id": "background", "label": "Bar colour (when shown)", "default": "#6b0f1a" },
     { "type": "checkbox", "id": "snow", "label": "Falling snow", "default": true },
     {
       "type": "range",
