@@ -213,6 +213,12 @@
             node.renderCartBubble(cart.item_count);
           }
         });
+
+        // This store's custom header (sections/header.liquid) renders its own
+        // count badge, so keep it in sync after an add-to-cart.
+        document.querySelectorAll('.sf-header__cart-count').forEach(function (badge) {
+          badge.textContent = cart.item_count;
+        });
       })
       .catch(function () {
         /* Badge refresh is best-effort; the theme also refreshes on its own events. */
