@@ -1,0 +1,62 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "seraphina_backdrop": {
+      "type": "seraphina-festive-backdrop",
+      "name": "Seraphina Festive Backdrop",
+      "settings": {
+        "height": 70,
+        "background": "#6b0f1a",
+        "snow": true,
+        "snow_density": 60
+      }
+    },
+    "ticker_marquee_kGcwwJ": {
+      "type": "ticker-marquee",
+      "name": "Ticker Marquee",
+      "settings": {
+        "background_color": "#6b0f1a",
+        "text_color": "#ffffff",
+        "font_size": 12,
+        "speed": 30
+      }
+    },
+    "announcement_ticker_LWLcab": {
+      "type": "announcement-ticker",
+      "name": "Announcement Ticker",
+      "settings": {
+        "ticker_text_1": "Limited Time Offer",
+        "ticker_text_2": "Get 50% OFF — Code ST50",
+        "ticker_text_3": "Special Promotion",
+        "ticker_text_4": "Shop & Save Today"
+      }
+    },
+    "header_section": {
+      "type": "header",
+      "settings": {
+        "logo": "shopify://shop_images/Primary_Warm_Ivory_F8F6F2_Secondary_Taupe_Soft_Beige_D8D2C8_835b8f04-eb71-419e-9d94-420af8ab1b41.png",
+        "logo_height": 36,
+        "logo_max_width": 200,
+        "logo_offset_y": 6,
+        "logo_offset_x": 40,
+        "logo_height_mobile": 44,
+        "logo_max_width_mobile": 160,
+        "logo_offset_y_mobile": 5,
+        "logo_offset_x_mobile": -15,
+        "menu": "main-menu",
+        "collections_nav_label": "All Treasures",
+        "contact_label": "Contact",
+        "contact_link": "shopify://pages/contact",
+        "cta_label": "Shop Now",
+        "cta_link": "shopify://collections/all"
+      }
+    }
+  },
+  "order": [
+    "seraphina_backdrop",
+    "ticker_marquee_kGcwwJ",
+    "announcement_ticker_LWLcab",
+    "header_section"
+  ]
+}

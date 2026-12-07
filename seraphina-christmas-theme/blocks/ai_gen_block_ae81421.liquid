@@ -1,0 +1,526 @@
+{% doc %}
+  @prompt
+    Rings Size Guide Block
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-ring-size-guide-{{ ai_gen_id }} {
+    padding: 30px;
+    background-color: {{ block.settings.background_color }};
+    border-radius: {{ block.settings.border_radius }}px;
+    margin: 20px 0;
+  }
+
+  .ai-ring-size-guide__header-{{ ai_gen_id }} {
+    margin-bottom: 20px;
+    text-align: {{ block.settings.text_alignment }};
+  }
+
+  .ai-ring-size-guide__title-{{ ai_gen_id }} {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: {{ block.settings.title_color }};
+  }
+
+  .ai-ring-size-guide__description-{{ ai_gen_id }} {
+    color: {{ block.settings.text_color }};
+    margin-bottom: 20px;
+  }
+
+  .ai-ring-size-guide__tabs-{{ ai_gen_id }} {
+    display: flex;
+    border-bottom: 1px solid {{ block.settings.border_color }};
+    margin-bottom: 20px;
+  }
+
+  .ai-ring-size-guide__tab-{{ ai_gen_id }} {
+    padding: 10px 20px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: {{ block.settings.text_color }};
+    font-weight: 500;
+  }
+
+  .ai-ring-size-guide__tab-{{ ai_gen_id }}.active {
+    border-bottom: 3px solid {{ block.settings.accent_color }};
+    color: {{ block.settings.accent_color }};
+  }
+
+  .ai-ring-size-guide__content-{{ ai_gen_id }} {
+    display: none;}
+
+  .ai-ring-size-guide__content-{{ ai_gen_id }}.active {
+    display: block;
+  }
+
+  .ai-ring-size-guide__table-{{ ai_gen_id }} {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+  }
+
+  .ai-ring-size-guide__table-{{ ai_gen_id }} th,
+  .ai-ring-size-guide__table-{{ ai_gen_id }} td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid {{ block.settings.border_color }};
+  }
+
+  .ai-ring-size-guide__table-{{ ai_gen_id }} th {
+    background-color: {{ block.settings.table_header_bg }};
+    color: {{ block.settings.table_header_text }};
+    font-weight: bold;
+  }
+
+  .ai-ring-size-guide__table-{{ ai_gen_id }} tr:nth-child(even) {
+    background-color: {{ block.settings.table_row_alt_bg }};
+  }
+
+  .ai-ring-size-guide__table-{{ ai_gen_id }} tr:hover {
+    background-color: {{ block.settings.table_row_hover_bg }};
+  }
+
+  .ai-ring-size-guide__instructions-{{ ai_gen_id }} {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: {{ block.settings.instructions_bg }};
+    border-radius: 5px;
+  }
+
+  .ai-ring-size-guide__instruction-title-{{ ai_gen_id }} {
+    font-weight: bold;
+    margin-bottom: 10px;color: {{ block.settings.accent_color }};
+  }
+
+  .ai-ring-size-guide__instruction-step-{{ ai_gen_id }} {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .ai-ring-size-guide__step-number-{{ ai_gen_id }} {
+    background-color: {{ block.settings.accent_color }};
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+
+  .ai-ring-size-guide__visual-{{ ai_gen_id }} {
+    margin: 20px 0;
+    text-align: center;
+  }
+
+  .ai-ring-size-guide__image-container-{{ ai_gen_id }} {
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+  }
+
+  .ai-ring-size-guide__image-container-{{ ai_gen_id }} svg {
+    max-width: 100%;
+    height: auto;
+    max-height: 300px;
+  }
+
+  @media screen and (max-width: 767px) {
+    .ai-ring-size-guide__tabs-{{ ai_gen_id }} {
+      flex-direction: column;
+      border-bottom: none;
+    }
+
+    .ai-ring-size-guide__tab-{{ ai_gen_id }} {
+      border: 1px solid {{ block.settings.border_color }};
+      margin-bottom: 5px;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .ai-ring-size-guide__tab-{{ ai_gen_id }}.active {
+      background-color: {{ block.settings.accent_color }};
+      color: white;border-color: {{ block.settings.accent_color }};
+    }
+
+    .ai-ring-size-guide__table-{{ ai_gen_id }} {
+      font-size: 14px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-ring-size-guide-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-ring-size-guide__header-{{ ai_gen_id }}">
+    <h2 class="ai-ring-size-guide__title-{{ ai_gen_id }}">{{ block.settings.title }}</h2>
+    <div class="ai-ring-size-guide__description-{{ ai_gen_id }}">{{ block.settings.description }}</div>
+  </div>
+
+  <div class="ai-ring-size-guide__tabs-{{ ai_gen_id }}">
+    <button class="ai-ring-size-guide__tab-{{ ai_gen_id }} active" data-tab="size-chart">Size Chart</button>
+    <button class="ai-ring-size-guide__tab-{{ ai_gen_id }}" data-tab="how-to-measure">How to Measure</button>
+  </div>
+
+  <div class="ai-ring-size-guide__content-{{ ai_gen_id }} active" data-content="size-chart">
+    <table class="ai-ring-size-guide__table-{{ ai_gen_id }}">
+      <thead>
+        <tr>
+          <th>US Size</th>
+          <th>UK Size</th>
+          <th>EU Size</th>
+          <th>Diameter (mm)</th>
+          <th>Circumference (mm)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>3</td>
+          <td>F</td>
+          <td>44</td>
+          <td>14.1</td>
+          <td>44.2</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>H</td>
+          <td>47</td>
+          <td>14.8</td>
+          <td>46.5</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>J1/2</td>
+          <td>49</td>
+          <td>15.6</td>
+          <td>49.0</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>L 1/2</td>
+          <td>52</td>
+          <td>16.5</td>
+          <td>51.8</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>N 1/2</td>
+          <td>54</td>
+          <td>17.3</td>
+          <td>54.4</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>P 1/2</td>
+          <td>57</td>
+          <td>18.1</td>
+          <td>56.9</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>R 1/2</td>
+          <td>59</td>
+          <td>18.9</td>
+          <td>59.5</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>T 1/2</td>
+          <td>62</td>
+          <td>19.8</td>
+          <td>62.1</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td>V 1/2</td>
+          <td>64</td>
+          <td>20.6</td>
+          <td>64.6</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td>X 1/2</td>
+          <td>67</td>
+          <td>21.4</td>
+          <td>67.2</td>
+        </tr></tbody>
+    </table>
+
+    <div class="ai-ring-size-guide__visual-{{ ai_gen_id }}">
+      {% if block.settings.size_chart_image %}
+        <img 
+          src="{{ block.settings.size_chart_image | image_url: width: 600 }}" 
+          alt="Ring size chart" 
+          loading="lazy"
+          width="{{ block.settings.size_chart_image.width }}"
+          height="{{ block.settings.size_chart_image.height }}"
+          class="ai-ring-size-guide__image-{{ ai_gen_id }}"
+        >
+      {% else %}
+        <div class="ai-ring-size-guide__image-container-{{ ai_gen_id }}">
+          {{ 'image' | placeholder_svg_tag }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="ai-ring-size-guide__content-{{ ai_gen_id }}" data-content="how-to-measure">
+    <div class="ai-ring-size-guide__instructions-{{ ai_gen_id }}">
+      <div class="ai-ring-size-guide__instruction-title-{{ ai_gen_id }}">Method 1: Measure an existing ring</div>
+      <div class="ai-ring-size-guide__instruction-step-{{ ai_gen_id }}">
+        <div class="ai-ring-size-guide__step-number-{{ ai_gen_id }}">1</div>
+        <div>Find a ring that fits the finger you want to size.</div>
+      </div>
+      <div class="ai-ring-size-guide__instruction-step-{{ ai_gen_id }}">
+        <div class="ai-ring-size-guide__step-number-{{ ai_gen_id }}">2</div>
+        <div>Measure the inside diameter of the ring in millimeters.</div>
+      </div>
+      <div class="ai-ring-size-guide__instruction-step-{{ ai_gen_id }}">
+        <div class="ai-ring-size-guide__step-number-{{ ai_gen_id }}">3</div>
+        <div>Use the chart above to find your ring size based on the diameter.</div>
+      </div>
+    </div>
+
+    <div class="ai-ring-size-guide__instructions-{{ ai_gen_id }}">
+      <div class="ai-ring-size-guide__instruction-title-{{ ai_gen_id }}">Method 2: String or paper strip method</div>
+      <div class="ai-ring-size-guide__instruction-step-{{ ai_gen_id }}">
+        <div class="ai-ring-size-guide__step-number-{{ ai_gen_id }}">1</div>
+        <div>Wrap a piece of string or a strip of paper around the base of your finger.</div>
+      </div>
+      <div class="ai-ring-size-guide__instruction-step-{{ ai_gen_id }}">
+        <div class="ai-ring-size-guide__step-number-{{ ai_gen_id }}">2</div>
+        <div>Mark the point where the string or paper overlaps to form a complete circle.</div>
+      </div>
+      <div class="ai-ring-size-guide__instruction-step-{{ ai_gen_id }}">
+        <div class="ai-ring-size-guide__step-number-{{ ai_gen_id }}">3</div>
+        <div>Measure the length of the string or paper in millimeters.</div>
+      </div>
+      <div class="ai-ring-size-guide__instruction-step-{{ ai_gen_id }}">
+        <div class="ai-ring-size-guide__step-number-{{ ai_gen_id }}">4</div>
+        <div>Find your ring size in the chart above based on the circumference.</div>
+      </div>
+    </div>
+
+    <div class="ai-ring-size-guide__visual-{{ ai_gen_id }}">
+      {% if block.settings.measurement_image %}
+        <img 
+          src="{{ block.settings.measurement_image | image_url: width: 600 }}" 
+          alt="How to measure ring size" 
+          loading="lazy"
+          width="{{ block.settings.measurement_image.width }}"
+          height="{{ block.settings.measurement_image.height }}"
+          class="ai-ring-size-guide__image-{{ ai_gen_id }}"
+        >
+      {% else %}
+        <div class="ai-ring-size-guide__image-container-{{ ai_gen_id }}">
+          {{ 'image' | placeholder_svg_tag }}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="ai-ring-size-guide__instructions-{{ ai_gen_id }}">
+      <div class="ai-ring-size-guide__instruction-title-{{ ai_gen_id }}">Tips for accurate measurement</div>
+      <div class="ai-ring-size-guide__instruction-step-{{ ai_gen_id }}">
+        <div class="ai-ring-size-guide__step-number-{{ ai_gen_id }}">•</div>
+        <div>Measure your finger at the end of the day when your fingers are at their largest.</div>
+      </div>
+      <div class="ai-ring-size-guide__instruction-step-{{ ai_gen_id }}">
+        <div class="ai-ring-size-guide__step-number-{{ ai_gen_id }}">•</div>
+        <div>Measure3-4 times to ensure accuracy.</div>
+      </div>
+      <div class="ai-ring-size-guide__instruction-step-{{ ai_gen_id }}">
+        <div class="ai-ring-size-guide__step-number-{{ ai_gen_id }}">•</div>
+        <div>If you're between sizes, we recommend choosing the larger size.</div>
+      </div>
+      <div class="ai-ring-size-guide__instruction-step-{{ ai_gen_id }}">
+        <div class="ai-ring-size-guide__step-number-{{ ai_gen_id }}">•</div>
+        <div>Wider bands tend to fit more snugly than narrow bands.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    class RingSizeGuide extends HTMLElement {
+      constructor() {
+        super();
+        this.tabs = this.querySelectorAll('.ai-ring-size-guide__tab-{{ ai_gen_id }}');
+        this.contents = this.querySelectorAll('.ai-ring-size-guide__content-{{ ai_gen_id }}');
+        
+        this.tabs.forEach(tab => {
+          tab.addEventListener('click', this.handleTabClick.bind(this));
+        });
+      }
+      
+      handleTabClick(event) {
+        const tabName = event.target.getAttribute('data-tab');
+        
+        // Update active tab
+        this.tabs.forEach(tab => {
+          if (tab.getAttribute('data-tab') === tabName) {
+            tab.classList.add('active');
+          } else {
+            tab.classList.remove('active');
+          }
+        });
+        
+        // Update active content
+        this.contents.forEach(content => {
+          if (content.getAttribute('data-content') === tabName) {
+            content.classList.add('active');
+          } else {
+            content.classList.remove('active');
+          }
+        });
+      }}
+    
+    customElements.define('ring-size-guide-{{ ai_gen_id }}', RingSizeGuide);
+    
+    // Initialize the component
+    document.querySelectorAll('.ai-ring-size-guide-{{ ai_gen_id }}').forEach(guide => {
+      new RingSizeGuide(guide);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Rings Size Guide",
+  "tag": null,
+  "class": "ring-size-guide-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Ring Size Guide"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Find your perfect ring size with our comprehensive guide. Use the size chart or follow our measurement instructions for the best fit.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "size_chart_image",
+      "label": "Size chart image"
+    },
+    {
+      "type": "image_picker",
+      "id": "measurement_image",
+      "label": "Measurement guide image"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#f9f9f9"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#000f9f"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#e6e6e6"
+    },
+    {
+      "type": "color",
+      "id": "table_header_bg",
+      "label": "Table header background",
+      "default": "#f0f0f0"
+    },
+    {
+      "type": "color",
+      "id": "table_header_text",
+      "label": "Table header text",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "table_row_alt_bg",
+      "label": "Table alternate row background",
+      "default": "#f9f9f9"
+    },
+    {
+      "type": "color",
+      "id": "table_row_hover_bg",
+      "label": "Table row hover background",
+      "default": "#f0f0f0"
+    },
+    {
+      "type": "color",
+      "id": "instructions_bg",
+      "label": "Instructions background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rings Size Guide"
+    }
+  ]
+}
+{% endschema %}

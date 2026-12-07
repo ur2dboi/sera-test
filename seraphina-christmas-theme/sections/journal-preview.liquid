@@ -1,0 +1,380 @@
+{% comment %} Journal Preview {% endcomment %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+  .mn-journal {
+    padding: {{ section.settings.padding_top }}px {{ section.settings.side_margin }}px {{ section.settings.padding_bottom }}px;
+    background: #f8f3dd;
+  }
+
+  .mn-journal__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    margin: 0 auto 48px;
+  }
+
+  .mn-journal__title {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 300;
+    color: #141414;
+    letter-spacing: -0.01em;
+    margin: 0;
+    line-height: 1.05;
+    flex: 0 0 auto;
+    max-width: 50%;
+  }
+
+  /* ── Section Description — no clamp, always full ── */
+  .mn-journal__desc {
+    font-family: var(--font-body-family);
+    font-size: clamp(13px, 1.2vw, 16px);
+    font-weight: 300;
+    color: #888;
+    margin: 0;
+    line-height: 1.7;
+    text-align: right;
+    max-width: 40%;
+  }
+
+  .mn-journal__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 0 auto 48px;
+  }
+
+  /* ── White Card ── */
+  .mn-journal__card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: {{ section.settings.card_radius }}px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    padding: 10px;
+  }
+
+  /* ── Image ── */
+  .mn-journal__card-img-wrap {
+    width: 100%;
+    height: {{ section.settings.image_height }}px;
+    overflow: hidden;
+    background: #f0ede8;
+    position: relative;
+    flex-shrink: 0;
+    border-radius: {{ section.settings.card_radius | minus: 4 }}px;
+  }
+
+  .mn-journal__card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: {{ section.settings.card_radius | minus: 4 }}px;
+  }
+
+  /* ── Card Title Badge ── */
+  .mn-journal__card-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    display: inline-block;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-radius: 30px;
+    padding: 5px 14px;
+    font-family: var(--font-body-family);
+    font-size: 12px;
+    font-weight: 400;
+    color: #333;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── Card Body ── */
+  .mn-journal__card-body {
+    padding: 14px 8px 6px;
+    background: #ffffff;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Card Description dropdown ── */
+  .mn-journal__card-desc-wrap {
+    position: relative;
+    flex: 1;
+  }
+
+  .mn-journal__card-desc {
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    font-weight: 400;
+    color: #1a1a1a;
+    margin: 0;
+    line-height: 1.6;
+    max-height: 4.8em;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    position: relative;
+  }
+
+  .mn-journal__card-desc.is-open {
+    max-height: 600px;
+  }
+
+  .mn-journal__card-desc-fade {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2em;
+    background: linear-gradient(to bottom, transparent, #ffffff);
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .mn-journal__card-desc.is-open + .mn-journal__card-desc-fade {
+    opacity: 0;
+  }
+
+  .mn-journal__card-desc-toggle {
+    display: inline-block;
+    margin-top: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body-family);
+    font-size: 11px;
+    font-weight: 500;
+    color: #888;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 0;
+  }
+
+  /* ── Button ── */
+  .mn-journal__btn-wrap {
+    text-align: center;
+  }
+
+  .mn-journal__btn {
+    display: inline-block;
+    background: #141414;
+    border-radius: 30px;
+    padding: 14px 40px;
+    font-family: var(--font-body-family);
+    font-size: 13px;
+    font-weight: 500;
+    color: #fefff5;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background 0.3s ease;
+  }
+
+  .mn-journal__btn:hover { background: #333333; }
+
+  /* ── Mobile ── */
+  @media (max-width: 767px) {
+    .mn-journal { padding: 52px 16px; }
+
+    .mn-journal__header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .mn-journal__title { max-width: 100%; }
+
+    .mn-journal__desc {
+      max-width: 100%;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .mn-journal__grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .mn-journal__card-img-wrap { height: 240px; }
+    .mn-journal__card-body { padding: 12px 8px 6px; }
+    .mn-journal__card-desc { font-size: 13px; }
+  }
+</style>
+
+<section class="mn-journal">
+  <div class="mn-journal__header">
+    <h2 class="mn-journal__title">{{ section.settings.title }}</h2>
+    {%- if section.settings.description != blank -%}
+      <p class="mn-journal__desc">{{ section.settings.description }}</p>
+    {%- endif -%}
+  </div>
+
+  <div class="mn-journal__grid">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'article' -%}
+        <div class="mn-journal__card" {{ block.shopify_attributes }}>
+          <div class="mn-journal__card-img-wrap">
+            {%- if block.settings.image != blank -%}
+              <img class="mn-journal__card-img"
+                src="{{ block.settings.image | image_url: width: 1200 }}"
+                alt="{{ block.settings.card_title }}"
+                loading="lazy">
+            {%- endif -%}
+            {%- if block.settings.card_title != blank -%}
+              <span class="mn-journal__card-badge">{{ block.settings.card_title }}</span>
+            {%- endif -%}
+          </div>
+          <div class="mn-journal__card-body">
+            {%- if block.settings.card_desc != blank -%}
+              <div class="mn-journal__card-desc-wrap">
+                <p class="mn-journal__card-desc js-card-desc">{{ block.settings.card_desc }}</p>
+                <div class="mn-journal__card-desc-fade"></div>
+                <button class="mn-journal__card-desc-toggle js-card-toggle" aria-expanded="false">
+                  See more
+                </button>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+    <div class="mn-journal__btn-wrap">
+      <a class="mn-journal__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>
+    </div>
+  {%- endif -%}
+</section>
+
+<script>
+  (function () {
+    document.querySelectorAll('.js-card-toggle').forEach(function (btn) {
+      var wrap     = btn.closest('.mn-journal__card-desc-wrap');
+      var cardDesc = wrap.querySelector('.js-card-desc');
+      var cardFade = wrap.querySelector('.mn-journal__card-desc-fade');
+
+      if (cardDesc.scrollHeight <= cardDesc.clientHeight + 2) {
+        btn.style.display = 'none';
+        if (cardFade) cardFade.style.display = 'none';
+        return;
+      }
+
+      btn.addEventListener('click', function () {
+        var open = cardDesc.classList.toggle('is-open');
+        btn.textContent = open ? 'See less' : 'See more';
+        btn.setAttribute('aria-expanded', open);
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Journal Preview",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    { "type": "text", "id": "title", "label": "Title", "default": "Style Notes & Care Guides" },
+    { "type": "text", "id": "description", "label": "Description", "default": "Tips on styling, caring for, and wearing your Serafina pieces every day." },
+    { "type": "text", "id": "button_label", "label": "Button Label", "default": "Read All" },
+    { "type": "url", "id": "button_link", "label": "Button Link" },
+    {
+      "type": "header",
+      "content": "Card Size"
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "Image Height",
+      "min": 180,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card Corner Radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Layout — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "side_margin",
+      "label": "Side Margin",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "article",
+      "name": "Article",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "card_title", "label": "Title", "default": "Care" },
+        { "type": "textarea", "id": "card_desc", "label": "Description", "default": "The Art of Caring for Gold & Silver Jewelry" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Journal Preview",
+      "blocks": [
+        { "type": "article", "settings": { "card_title": "Care", "card_desc": "The Art of Caring for Gold & Silver Jewelry" } },
+        { "type": "article", "settings": { "card_title": "Guides", "card_desc": "How to Choose the Right Necklace or Earrings for Your Features" } },
+        { "type": "article", "settings": { "card_title": "Craft", "card_desc": "Inside the Atelier — How Your Piece Is Crafted" } },
+        { "type": "article", "settings": { "card_title": "Style", "card_desc": "How to Layer Jewelry Without Overdoing It" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

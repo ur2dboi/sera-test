@@ -1,0 +1,172 @@
+{% comment %}
+  Typewriter Text Section
+  Place this file in: sections/typewriter-text.liquid
+  Add to a page via: Customize > Add section > Typewriter Text
+{% endcomment %}
+
+<style>
+  .section-typewriter {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  .typewriter-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .typewriter-section__text {
+    font-size: 52px;
+    font-weight: 300;
+    color: #001128;
+    font-family: var(--font-heading-family);
+    text-align: left;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    word-break: break-word;
+  }
+
+  @media screen and (max-width: 749px) {
+    .typewriter-section__text {
+      font-size: 22px;
+    }
+  }
+
+  .typewriter-section__cursor {
+    display: inline-block;
+    margin-left: 4px;
+    vertical-align: -0.08em;
+    background-color: #001128;
+    width: 3px;
+    height: 0.88em;
+    border-radius: 2px;
+    animation: tw-blink 520ms step-end infinite;
+  }
+
+  @keyframes tw-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+</style>
+
+<div class="page-width">
+  <div class="typewriter-section">
+    <div class="typewriter-section__text" id="tw-text-{{ section.id }}">
+      <span id="tw-typed-{{ section.id }}"></span><!--
+      --><span class="typewriter-section__cursor"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var phrases = [
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'phrase' -%}
+        {{ block.settings.phrase_text | json }}{% unless forloop.last %},{% endunless %}
+      {%- endif -%}
+    {%- endfor -%}
+  ].filter(function(p) { return p && p.trim().length > 0; });
+
+  if (!phrases.length) return;
+
+  var typedEl = document.getElementById('tw-typed-{{ section.id }}');
+  if (!typedEl) return;
+
+  var TYPE_SPD  = 65;
+  var DEL_SPD   = 30;
+  var PAUSE_IN  = 1500;
+  var PAUSE_OUT = 320;
+  var HUMANIZE  = true;
+
+  var idx   = 0;
+  var count = 0;
+  var phase = 'typing';
+  var timer = null;
+
+  function jitter(ms) {
+    if (!HUMANIZE) return ms;
+    var v = (Math.random() * 2 - 1) * 0.32;
+    return Math.max(10, Math.round(ms * (1 + v * 0.35)));
+  }
+
+  function tick() {
+    clearTimeout(timer);
+    var text = phrases[idx];
+
+    if (phase === 'typing') {
+      if (count < text.length) {
+        count++;
+        typedEl.textContent = text.slice(0, count);
+        timer = setTimeout(tick, jitter(TYPE_SPD));
+      } else {
+        phase = 'pause';
+        timer = setTimeout(tick, PAUSE_IN);
+      }
+    } else if (phase === 'pause') {
+      if (phrases.length === 1) {
+        phase = 'typing';
+        count = 0;
+        typedEl.textContent = '';
+        timer = setTimeout(tick, PAUSE_OUT);
+      } else {
+        phase = 'deleting';
+        timer = setTimeout(tick, jitter(DEL_SPD));
+      }
+    } else if (phase === 'deleting') {
+      if (count > 0) {
+        count--;
+        typedEl.textContent = text.slice(0, count);
+        timer = setTimeout(tick, jitter(DEL_SPD));
+      } else {
+        idx = (idx + 1) % phrases.length;
+        phase = 'gap';
+        timer = setTimeout(tick, PAUSE_OUT);
+      }
+    } else {
+      phase = 'typing';
+      timer = setTimeout(tick, jitter(TYPE_SPD));
+    }
+  }
+
+  tick();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Typewriter Text",
+  "tag": "section",
+  "class": "section-typewriter",
+  "limit": 1,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "phrase",
+      "name": "Phrase",
+      "limit": 10,
+      "settings": [
+        {
+          "type": "text",
+          "id": "phrase_text",
+          "label": "Phrase",
+          "default": "Wear What Moves You."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Typewriter Text",
+      "blocks": [
+        { "type": "phrase", "settings": { "phrase_text": "Wear What Moves You." } },
+        { "type": "phrase", "settings": { "phrase_text": "Handcrafted for Her." } },
+        { "type": "phrase", "settings": { "phrase_text": "Every Piece Tells a Story." } },
+        { "type": "phrase", "settings": { "phrase_text": "Jewelry That Speaks for You." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

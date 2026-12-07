@@ -1,0 +1,570 @@
+{% comment %}
+  Hover Image Gallery Section
+  sections/hover-image-gallery.liquid
+{% endcomment %}
+
+{%- assign letter_spacing = section.settings.letter_spacing | times: 1.0 | divided_by: 100 -%}
+
+<style>
+  #hig-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    padding: {{ section.settings.padding_top }}px {{ section.settings.padding_x }}px {{ section.settings.padding_bottom }}px;
+    width: 100%;
+  }
+
+  #hig-{{ section.id }} .hig__inner {
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr {{ section.settings.image_width }}px;
+    gap: {{ section.settings.gap }}px;
+    align-items: stretch;
+  }
+
+  /* Desktop: text left (order 1), image right (order 2) */
+  #hig-{{ section.id }} .hig__left  { order: 1; }
+  #hig-{{ section.id }} .hig__right { order: 2; }
+
+  /* ── Left column ── */
+  #hig-{{ section.id }} .hig__left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #hig-{{ section.id }} .hig__heading {
+    font-family: var(--font-heading-family);
+    font-size: clamp(24px, 3vw, {{ section.settings.heading_size }}px);
+    font-weight: 700;
+    color: {{ section.settings.heading_color }};
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin: 0 0 {{ section.settings.heading_gap }}px;
+  }
+
+  #hig-{{ section.id }} .hig__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #hig-{{ section.id }} .hig__item {}
+
+  #hig-{{ section.id }} .hig__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: {{ section.settings.item_padding }}px 0;
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  #hig-{{ section.id }} .hig__label {
+    font-family: var(--font-heading-family);
+    font-size: clamp({{ section.settings.font_size_min }}px, {{ section.settings.font_size_vw }}vw, {{ section.settings.font_size_max }}px);
+    font-weight: {{ section.settings.font_weight }};
+    letter-spacing: {{ letter_spacing }}em;
+    text-transform: {{ section.settings.text_transform }};
+    line-height: 1.05;
+    margin: 0;
+    color: {{ section.settings.text_color }};
+    transition: color 0.25s ease, transform 0.3s cubic-bezier(.4,0,.2,1);
+    font-style: normal;
+  }
+
+  #hig-{{ section.id }} .hig__link:hover .hig__label,
+  #hig-{{ section.id }} .hig__link.is-active .hig__label {
+    color: {{ section.settings.text_hover_color }};
+    transform: translateX(10px);
+  }
+
+  #hig-{{ section.id }} .hig__arrow {
+    flex-shrink: 0;
+    color: {{ section.settings.text_hover_color }};
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.2s ease, transform 0.25s ease;
+  }
+
+  #hig-{{ section.id }} .hig__link:hover .hig__arrow,
+  #hig-{{ section.id }} .hig__link.is-active .hig__arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  #hig-{{ section.id }} .hig__arrow svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+  }
+
+  /* ── Right column: image panel ── */
+  #hig-{{ section.id }} .hig__right {
+    position: sticky;
+    top: 100px;
+    width: {{ section.settings.image_width }}px;
+    height: 100%;
+    min-height: 300px;
+    border-radius: {{ section.settings.image_radius }}px;
+    overflow: hidden;
+    background: transparent;
+    align-self: stretch;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.12), 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  #hig-{{ section.id }} .hig__img-wrap {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.45s cubic-bezier(.4,0,.2,1);
+  }
+
+  #hig-{{ section.id }} .hig__img-wrap.is-active {
+    opacity: 1;
+  }
+
+  #hig-{{ section.id }} .hig__img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.06);
+    transition: transform 0.6s cubic-bezier(.4,0,.2,1);
+  }
+
+  #hig-{{ section.id }} .hig__img-wrap.is-active img {
+    transform: scale(1);
+  }
+
+  /* ── Mobile: stacked layout ── */
+  @media (max-width: 767px) {
+    #hig-{{ section.id }} .hig__left  { order: 2; }
+    #hig-{{ section.id }} .hig__right { order: 1; }
+
+    #hig-{{ section.id }} .hig__inner {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    #hig-{{ section.id }} .hig__right {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      width: 100%;
+      height: 260px;
+      min-height: unset;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    #hig-{{ section.id }} .hig__inner {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    #hig-{{ section.id }} .hig__left {
+      padding-top: 24px;
+    }
+
+    #hig-{{ section.id }} .hig__link:hover .hig__label,
+    #hig-{{ section.id }} .hig__link.is-active .hig__label {
+      transform: none;
+    }
+
+    #hig-{{ section.id }} .hig__arrow {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<section id="hig-{{ section.id }}">
+  <div class="hig__inner">
+
+    <!-- Right: image panel (on mobile renders first = top) -->
+    <div class="hig__right">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'item' -%}
+          <div
+            class="hig__img-wrap{% if forloop.first %} is-active{% endif %}"
+            data-index="{{ forloop.index0 }}">
+            {%- if block.settings.image != blank -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 900 }}"
+                alt="{{ block.settings.label }}"
+                loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- Left: heading + list -->
+    <div class="hig__left">
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="hig__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      <ul class="hig__list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'item' -%}
+            <li class="hig__item" {{ block.shopify_attributes }}>
+              <a
+                class="hig__link{% if forloop.first %} is-active{% endif %}"
+                href="{{ block.settings.url | default: '#' }}"
+                {% if block.settings.new_tab %}target="_blank" rel="noopener"{% endif %}
+                data-index="{{ forloop.index0 }}">
+                <span class="hig__label">{{ block.settings.label }}</span>
+                <span class="hig__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function () {
+  var section  = document.getElementById('hig-{{ section.id }}');
+  var links    = section.querySelectorAll('.hig__link');
+  var imgWraps = section.querySelectorAll('.hig__img-wrap');
+  var isMobile = window.matchMedia('(max-width: 767px)');
+
+  function activate(index) {
+    links.forEach(function (l) { l.classList.remove('is-active'); });
+    imgWraps.forEach(function (w) { w.classList.remove('is-active'); });
+
+    var activeLink = section.querySelector('.hig__link[data-index="' + index + '"]');
+    var activeImg  = section.querySelector('.hig__img-wrap[data-index="' + index + '"]');
+
+    if (activeLink) activeLink.classList.add('is-active');
+    if (activeImg)  activeImg.classList.add('is-active');
+  }
+
+  links.forEach(function (link) {
+    var idx = link.getAttribute('data-index');
+    var url = link.getAttribute('href');
+
+    /* Desktop: hover to switch image */
+    link.addEventListener('mouseenter', function () {
+      if (!isMobile.matches) activate(idx);
+    });
+
+    /* Mobile: tap once to activate/switch image, tap again to navigate */
+    link.addEventListener('click', function (e) {
+      if (!isMobile.matches) return;
+
+      /* If item is not yet active, switch image and prevent navigation */
+      if (!link.classList.contains('is-active')) {
+        e.preventDefault();
+        activate(idx);
+
+        /* Scroll image into view */
+        var imgPanel = section.querySelector('.hig__right');
+        if (imgPanel) {
+          imgPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+      /* If already active and has a real URL, allow navigation (default behavior) */
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Hover Image Gallery",
+  "tag": "section",
+  "class": "hover-image-gallery-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Style Showcase"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Size (max)",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "heading_gap",
+      "label": "Heading Gap Below",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "List Text"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Default Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "text_hover_color",
+      "label": "Hover / Active Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "font_size_min",
+      "label": "Font Size Min",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "font_size_vw",
+      "label": "Font Size Fluid (vw)",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "vw",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "font_size_max",
+      "label": "Font Size Max",
+      "min": 40,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "Font Weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extrabold" }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "select",
+      "id": "text_transform",
+      "label": "Text Case",
+      "options": [
+        { "value": "none", "label": "As Typed" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "letter_spacing",
+      "label": "Letter Spacing",
+      "min": -5,
+      "max": 10,
+      "step": 1,
+      "default": -2,
+      "info": "Divided by 100 = em"
+    },
+    {
+      "type": "range",
+      "id": "item_padding",
+      "label": "Item Padding",
+      "min": 8,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider Color",
+      "default": "#2a2a2a"
+    },
+    {
+      "type": "header",
+      "content": "Image Panel"
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "Image Panel Width",
+      "min": 200,
+      "max": 700,
+      "step": 10,
+      "unit": "px",
+      "default": 420
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image Aspect Ratio",
+      "options": [
+        { "value": "3/4", "label": "Portrait 3:4" },
+        { "value": "4/5", "label": "Portrait 4:5" },
+        { "value": "1/1", "label": "Square" },
+        { "value": "4/3", "label": "Landscape 4:3" },
+        { "value": "16/9", "label": "Landscape 16:9" }
+      ],
+      "default": "3/4"
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Image Border Radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "img_placeholder_color",
+      "label": "Image Placeholder Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max Width",
+      "min": 800,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap Between Columns",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_x",
+      "label": "Side Padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Gallery Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Collection Name"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link URL"
+        },
+        {
+          "type": "checkbox",
+          "id": "new_tab",
+          "label": "Open in new tab",
+          "default": false
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hover Image Gallery",
+      "blocks": [
+        { "type": "item", "settings": { "label": "Trend Vault" } },
+        { "type": "item", "settings": { "label": "Chic Collection" } },
+        { "type": "item", "settings": { "label": "Glam Gallery" } },
+        { "type": "item", "settings": { "label": "Couture Corner" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

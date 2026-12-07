@@ -1,0 +1,116 @@
+# Seraphina Christmas — your theme with the Christmas design applied
+
+This is **your own theme** (Dwell 4.1.5 from the Drive folder), with the Seraphina
+Christmas design added on top. Nothing was rebuilt from scratch and nothing that
+already worked was removed — product page, cart page and cart drawer are your
+existing ones, untouched.
+
+Upload the zip → Shopify Admin → **Online Store → Themes → Add theme → Upload zip file**.
+
+> The zip contains `layout/`, `assets/`, `config/`, `sections/`, `blocks/`,
+> `snippets/`, `templates/`, `locales/` at the root. Upload it as-is.
+
+---
+
+## What was added
+
+### New sections (4)
+| Section | Where it shows | What it does |
+|---|---|---|
+| **Seraphina Christmas Edit** | Homepage (after hero), `/pages/christmas` | Countdown to Dec 25, copy-to-clipboard `ST50` pill, gift-guide cards, 3-step "how gifting works", Dec 18 delivery strip |
+| **Seraphina Gift Finder** | Homepage (after the product ticker), `/pages/christmas` | Filterable product grid from a real collection — filters by tag (`christmas`, `under70`, `gift-ready`) and by price |
+| **Seraphina Guarantees** | Homepage (before newsletter), `/pages/christmas` | Four trust badges on a pine/gold band |
+| **Seraphina Festive Backdrop** | Header group (top of every page) | Garland with twinkling lights + optional falling snow |
+
+All four are fully editable in the Theme Editor (text, colors, countdown date,
+promo code, collections, spacing) — no code needed after install.
+
+### New snippets / assets (3)
+- `snippets/seraphina-icons.liquid` — inline SVG sprite (25 icons, no icon font)
+- `snippets/seraphina-head.liquid` — fonts + scoped design tokens, rendered in `<head>`
+- `assets/seraphina-theme.js` — countdown, copy code, gift filtering, add-to-cart, snow
+
+### New template
+- `templates/page.christmas.json` — Christmas page template
+
+### Edited files (3)
+- `layout/theme.liquid` — 2 lines added: `{% render 'seraphina-head' %}` in `<head>`, and the icon sprite + deferred script before `</body>`
+- `sections/header-group.json` — backdrop section added at the top
+- `templates/index.json` — the 3 homepage sections inserted into your existing order
+
+**Your existing sections are all still there**, in their original order:
+hero-maison, custom liquid editorial, typewriter text, featured collection,
+product ticker, video carousel, mask text, hover image, 5× product lists,
+image parallax, features trust, phone mockup social, comparison, journal preview,
+newsletter.
+
+---
+
+## Why the design now behaves on desktop (your earlier complaint)
+
+The old static template put the 3 gift cards inside a **two-column hero grid**, so
+on desktop they were squeezed into ~150px each and every word wrapped.
+
+The new section is **stacked and centered**:
+- Title, countdown, code and CTAs are centered at full width
+- Gift cards sit **below** them in their own grid — `1 col` under 640px,
+  `2 cols` under 1024px, `3 equal cols` on desktop (~330px each)
+- `min-width: 0` on every card so long words can never force overflow
+- 44px minimum tap targets throughout
+
+---
+
+## Install steps (5 minutes)
+
+1. **Upload** the zip as an *unpublished* theme (never straight over your live one).
+2. **Customize → Theme settings → Seraphina Christmas Edit** — set:
+   - Countdown target date (default `2026-12-25`)
+   - Promo code (default `ST50`) and label (default `50% OFF`)
+3. **Add your collections** to the Gift Finder + gift cards:
+   - Gift Finder → *Collection*
+   - Each gift card → *Collection* (or a custom link)
+4. **Create the Christmas page**: Online Store → Pages → Add page →
+   Title `Christmas`, handle `christmas` → right sidebar **Theme template → page.christmas** → Save.
+   It goes live at `/pages/christmas`.
+5. **Create the `ST50` discount**: Discounts → Create discount → Amount off → 50%.
+6. Preview on desktop **and** mobile, then publish.
+
+### Optional: make the Gift Finder filters work
+Tag products in Shopify with any of:
+- `christmas` → appears under “Christmas Picks”
+- `under70` → appears under “Under $70”
+- `gift-ready` → appears under “Gift Ready”
+
+“Under $70” also matches by price automatically, so tagging is optional.
+
+---
+
+## How it integrates with your existing cart
+
+The Add button posts to `/cart/add.js`, then calls the theme's own
+`Shopify.actions.updateCart()`. That means **your existing cart drawer, the cart
+bubble in the header, and the screen-reader announcement all update** — the
+Seraphina sections ship no cart UI of their own and don't touch `main-cart`,
+`product.json` or `cart-drawer-section`.
+
+If `Shopify.actions` is ever unavailable the item is still added (the fetch
+already ran) and a toast confirms it.
+
+---
+
+## Notes
+
+- **No global CSS reset is shipped.** The old static template's `*{margin:0}` and
+  `body{font-family…}` rules would have broken this theme's layout, so every
+  Seraphina section carries its own `#sera-*` scoped styles instead.
+- Snow and garland animations are skipped for `prefers-reduced-motion` and the
+  snow canvas pauses when off-screen or when the tab is hidden.
+- Fonts (Playfair Display + Inter) load from Google Fonts; your theme's own
+  Poppins is untouched.
+- The theme in the Drive folder was missing 36 section files on first sync
+  (`hover-image`, `product-list`, `imageparallax`, `main-*`, etc.). All of them
+  were fetched — every section type referenced by a template now resolves.
+- One upstream bug fixed: `sections/typewriter-text.liquid` had a trailing comma
+  in its `{% schema %}` JSON, which Shopify rejects. Removed.
+- `locales/en.default.json` and `en.default.schema.json` had JS comments that make
+  them invalid JSON; cleaned (Shopify rejects commented JSON).

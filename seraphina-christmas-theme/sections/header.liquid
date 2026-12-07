@@ -1,0 +1,738 @@
+{% comment %}
+  Custom Header — Serafina Treasure
+  sections/header-serafina.liquid
+{% endcomment %}
+
+<style>
+  .sf-sticky-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    width: 100%;
+  }
+
+  .sf-header-wrapper {
+    background-color: #f8f3dd;
+    padding: 10px 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sf-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    gap: 12px;
+  }
+
+  /* ── Left: Nav ── */
+  .sf-header__nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sf-nav-item {
+    position: relative;
+  }
+
+  .sf-header__nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-family: var(--font-body-family);
+    font-size: 12px;
+    font-weight: 500;
+    color: #141414;
+    text-decoration: none;
+    background: transparent;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+  }
+
+  .sf-header__nav-link:hover,
+  .sf-header__nav-link--active {
+    background: #ededed;
+  }
+
+  .sf-nav-caret {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid #141414;
+    border-bottom: 1.5px solid #141414;
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .sf-nav-item:hover .sf-nav-caret,
+  .sf-nav-item.is-open .sf-nav-caret {
+    transform: rotate(-135deg) translateY(-2px);
+  }
+
+  .sf-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 200px;
+    background: #f8f3dd;
+    border: 1px solid #e0dbc8;
+    border-radius: 16px;
+    padding: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    z-index: 300;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sf-nav-item:hover .sf-dropdown,
+  .sf-nav-item.is-open .sf-dropdown {
+    display: flex;
+  }
+
+  .sf-dropdown__link {
+    display: block;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-family: var(--font-body-family);
+    font-size: 12px;
+    font-weight: 500;
+    color: #141414;
+    text-decoration: none;
+    transition: background 0.15s ease;
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .sf-dropdown__link:hover {
+    background: #ededed;
+  }
+
+  /* ── Center: Logo ── */
+  .sf-header__logo-wrap {
+    display: flex;
+    justify-content: center;
+  }
+
+  .sf-header__logo {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 20px;
+    border-radius: 30px;
+    background: #f8f3dd;
+    font-family: var(--font-heading-family);
+    font-size: 14px;
+    font-weight: 700;
+    color: #141414;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+    /* Desktop position */
+    transform: translateY({{ section.settings.logo_offset_y | default: 0 }}px) translateX({{ section.settings.logo_offset_x | default: 0 }}px);
+  }
+
+  .sf-header__logo img {
+    /* Desktop size */
+    max-height: {{ section.settings.logo_height | default: 28 }}px;
+    max-width: {{ section.settings.logo_max_width | default: 200 }}px;
+    width: auto;
+    height: auto;
+    display: block;
+  }
+
+  .sf-header__logo:hover { background: #ededed; }
+
+  /* ── Right: Actions ── */
+  .sf-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    justify-content: flex-end;
+  }
+
+  .sf-header__action-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-family: var(--font-body-family);
+    font-size: 12px;
+    font-weight: 500;
+    color: #141414;
+    text-decoration: none;
+    background: transparent;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .sf-header__action-link:hover { background: #ededed; }
+
+  .sf-header__action-link--cta {
+    background: #141414;
+    color: #fefff5;
+  }
+
+  .sf-header__action-link--cta:hover { background: #333333; }
+
+  .sf-header__icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: transparent;
+    color: #141414;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .sf-header__icon-btn:hover { background: #ededed; }
+
+  .sf-header__icon-btn svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    stroke: #141414;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sf-header__cart-count {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    background: #141414;
+    color: #fefff5;
+    border-radius: 50%;
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .sf-header__mobile-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    border-radius: 30px;
+    padding: 8px 10px;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sf-header__mobile-toggle span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: #141414;
+    border-radius: 2px;
+  }
+
+  .sf-mobile-menu {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background-color: #f8f3dd;
+    padding: 12px 20px 16px;
+  }
+
+  .sf-mobile-menu.is-open { display: flex; }
+
+  .sf-mobile-menu__link {
+    display: block;
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    font-weight: 500;
+    color: #141414;
+    text-decoration: none;
+    background: #fefff5;
+    transition: background 0.2s ease;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .sf-mobile-menu__link:hover { background: #ededed; }
+
+  .sf-mobile-menu__link--cta {
+    background: #141414;
+    color: #fefff5;
+    text-align: center;
+  }
+
+  .sf-mobile-menu__link--cta:hover { background: #333; }
+
+  .sf-mobile-accordion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    font-weight: 500;
+    color: #141414;
+    background: #fefff5;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    text-align: left;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: background 0.2s ease;
+  }
+
+  .sf-mobile-accordion:hover { background: #ededed; }
+
+  .sf-mobile-accordion__caret {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid #141414;
+    border-bottom: 1.5px solid #141414;
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .sf-mobile-accordion.is-open .sf-mobile-accordion__caret {
+    transform: rotate(-135deg) translateY(-2px);
+  }
+
+  .sf-mobile-sub {
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 0 4px 12px;
+  }
+
+  .sf-mobile-sub.is-open { display: flex; }
+
+  .sf-mobile-sub__link {
+    display: block;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-family: var(--font-body-family);
+    font-size: 13px;
+    font-weight: 500;
+    color: #141414;
+    text-decoration: none;
+    background: transparent;
+    transition: background 0.15s ease;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .sf-mobile-sub__link:hover { background: #ededed; }
+
+  /* ══════════════════════════════════
+     MOBILE OVERRIDES
+     All logo size + position values
+     come from mobile-specific settings
+  ══════════════════════════════════ */
+  @media (max-width: 767px) {
+    .sf-header-wrapper { padding: 10px 16px; }
+
+    .sf-header {
+      grid-template-columns: auto 1fr auto;
+    }
+
+    .sf-header__nav { display: none; }
+
+    .sf-header__logo-wrap { justify-content: flex-start; }
+
+    .sf-header__action-link { display: none; }
+
+    .sf-header__icon-btn {
+      display: inline-flex !important;
+    }
+
+    .sf-header__mobile-toggle {
+      display: flex;
+    }
+
+    .sf-mobile-menu {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    /* Mobile logo size */
+    .sf-header__logo img {
+      max-height: {{ section.settings.logo_height_mobile | default: 22 }}px;
+      max-width: {{ section.settings.logo_max_width_mobile | default: 160 }}px;
+    }
+
+    /* Mobile logo position — overrides desktop transform */
+    .sf-header__logo {
+      transform: translateY({{ section.settings.logo_offset_y_mobile | default: 0 }}px) translateX({{ section.settings.logo_offset_x_mobile | default: 0 }}px);
+    }
+  }
+</style>
+
+<div class="sf-sticky-wrap">
+
+  <div class="sf-header-wrapper">
+    <div class="sf-header">
+
+      <!-- Left: Nav (desktop) -->
+      <nav class="sf-header__nav">
+        {%- for link in linklists[section.settings.menu].links -%}
+
+          {%- assign is_collections_nav = false -%}
+          {%- if section.settings.collections_nav_label != blank -%}
+            {%- assign link_title_down = link.title | downcase -%}
+            {%- assign setting_down = section.settings.collections_nav_label | downcase -%}
+            {%- if link_title_down == setting_down -%}
+              {%- assign is_collections_nav = true -%}
+            {%- endif -%}
+          {%- endif -%}
+
+          {%- if is_collections_nav or link.links.size > 0 -%}
+            <div class="sf-nav-item">
+              <a class="sf-header__nav-link {% if link.active %}sf-header__nav-link--active{% endif %}"
+                href="{{ link.url }}">
+                {{ link.title }}
+                <span class="sf-nav-caret"></span>
+              </a>
+              <div class="sf-dropdown">
+                {%- if is_collections_nav -%}
+                  {%- for collection in collections -%}
+                    {%- assign col_title_down = collection.title | downcase -%}
+                    {%- unless col_title_down == setting_down or collection.handle == 'all' or collection.handle == 'mothers-day-treasures' -%}
+                      <a class="sf-dropdown__link" href="{{ collection.url }}">{{ collection.title }}</a>
+                    {%- endunless -%}
+                  {%- endfor -%}
+                {%- else -%}
+                  {%- for child in link.links -%}
+                    <a class="sf-dropdown__link {% if child.active %}sf-dropdown__link--active{% endif %}"
+                      href="{{ child.url }}">{{ child.title }}</a>
+                  {%- endfor -%}
+                {%- endif -%}
+              </div>
+            </div>
+          {%- else -%}
+            <a class="sf-header__nav-link {% if link.active %}sf-header__nav-link--active{% endif %}"
+              href="{{ link.url }}">{{ link.title }}</a>
+          {%- endif -%}
+
+        {%- endfor -%}
+      </nav>
+
+      <!-- Center: Logo -->
+      <div class="sf-header__logo-wrap">
+        <a class="sf-header__logo" href="{{ routes.root_url }}">
+          {%- if section.settings.logo != blank -%}
+            <img
+              src="{{ section.settings.logo | image_url: width: 400 }}"
+              alt="{{ shop.name }}"
+            >
+          {%- else -%}
+            {{ shop.name }}
+          {%- endif -%}
+        </a>
+      </div>
+
+      <!-- Right: Actions -->
+      <div class="sf-header__actions">
+
+        {%- if section.settings.contact_label != blank and section.settings.contact_link != blank -%}
+          <a class="sf-header__action-link" href="{{ section.settings.contact_link }}">{{ section.settings.contact_label }}</a>
+        {%- endif -%}
+
+        {%- if section.settings.cta_label != blank and section.settings.cta_link != blank -%}
+          <a class="sf-header__action-link sf-header__action-link--cta" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
+        {%- endif -%}
+
+        <a class="sf-header__icon-btn" href="{{ routes.search_url }}" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+        </a>
+
+        <a class="sf-header__icon-btn" href="{{ routes.cart_url }}" aria-label="Cart">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          {%- if cart.item_count > 0 -%}
+            <span class="sf-header__cart-count">{{ cart.item_count }}</span>
+          {%- endif -%}
+        </a>
+
+        <button class="sf-header__mobile-toggle" id="sf-mobile-toggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="sf-mobile-menu" id="sf-mobile-menu">
+    {%- for link in linklists[section.settings.menu].links -%}
+
+      {%- assign is_collections_nav = false -%}
+      {%- if section.settings.collections_nav_label != blank -%}
+        {%- assign link_title_down = link.title | downcase -%}
+        {%- assign setting_down = section.settings.collections_nav_label | downcase -%}
+        {%- if link_title_down == setting_down -%}
+          {%- assign is_collections_nav = true -%}
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if is_collections_nav or link.links.size > 0 -%}
+        <button class="sf-mobile-accordion" data-target="sf-sub-{{ forloop.index }}">
+          {{ link.title }}
+          <span class="sf-mobile-accordion__caret"></span>
+        </button>
+        <div class="sf-mobile-sub" id="sf-sub-{{ forloop.index }}">
+          {%- if is_collections_nav -%}
+            {%- for collection in collections -%}
+              {%- assign col_title_down = collection.title | downcase -%}
+              {%- unless col_title_down == setting_down or collection.handle == 'all' or collection.handle == 'mothers-day-treasures' -%}
+                <a class="sf-mobile-sub__link" href="{{ collection.url }}">{{ collection.title }}</a>
+              {%- endunless -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for child in link.links -%}
+              <a class="sf-mobile-sub__link" href="{{ child.url }}">{{ child.title }}</a>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+      {%- else -%}
+        <a class="sf-mobile-menu__link {% if link.active %}sf-header__nav-link--active{% endif %}"
+          href="{{ link.url }}">{{ link.title }}</a>
+      {%- endif -%}
+
+    {%- endfor -%}
+
+    {%- if section.settings.contact_label != blank and section.settings.contact_link != blank -%}
+      <a class="sf-mobile-menu__link" href="{{ section.settings.contact_link }}">{{ section.settings.contact_label }}</a>
+    {%- endif -%}
+    {%- if section.settings.cta_label != blank and section.settings.cta_link != blank -%}
+      <a class="sf-mobile-menu__link sf-mobile-menu__link--cta" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
+    {%- endif -%}
+  </div>
+
+</div>
+
+<script>
+(function() {
+  var mobileToggle = document.getElementById('sf-mobile-toggle');
+  var mobileMenu   = document.getElementById('sf-mobile-menu');
+  if (mobileToggle && mobileMenu) {
+    mobileToggle.addEventListener('click', function() {
+      mobileMenu.classList.toggle('is-open');
+    });
+  }
+
+  document.querySelectorAll('.sf-mobile-accordion').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var targetId = btn.getAttribute('data-target');
+      var sub = document.getElementById(targetId);
+      if (!sub) return;
+      btn.classList.toggle('is-open');
+      sub.classList.toggle('is-open');
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Header Serafina",
+  "tag": "section",
+  "class": "header-serafina-section",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image (optional)"
+    },
+
+    {
+      "type": "header",
+      "content": "🖥️ Desktop — Logo Size"
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "Height",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "logo_max_width",
+      "label": "Max Width",
+      "min": 60,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 200
+    },
+
+    {
+      "type": "header",
+      "content": "🖥️ Desktop — Logo Position"
+    },
+    {
+      "type": "range",
+      "id": "logo_offset_y",
+      "label": "Vertical Offset (↑ pataas / ↓ pababa)",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "info": "Negative = pataas, Positive = pababa"
+    },
+    {
+      "type": "range",
+      "id": "logo_offset_x",
+      "label": "Horizontal Offset (← kaliwa / → kanan)",
+      "min": -40,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "info": "Negative = pakaliwa, Positive = pakanan"
+    },
+
+    {
+      "type": "header",
+      "content": "📱 Mobile — Logo Size"
+    },
+    {
+      "type": "range",
+      "id": "logo_height_mobile",
+      "label": "Height",
+      "min": 14,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "logo_max_width_mobile",
+      "label": "Max Width",
+      "min": 60,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 160
+    },
+
+    {
+      "type": "header",
+      "content": "📱 Mobile — Logo Position"
+    },
+    {
+      "type": "range",
+      "id": "logo_offset_y_mobile",
+      "label": "Vertical Offset (↑ pataas / ↓ pababa)",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "info": "Negative = pataas, Positive = pababa"
+    },
+    {
+      "type": "range",
+      "id": "logo_offset_x_mobile",
+      "label": "Horizontal Offset (← kaliwa / → kanan)",
+      "min": -40,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "info": "Negative = pakaliwa, Positive = pakanan"
+    },
+
+    {
+      "type": "header",
+      "content": "Navigation Menu"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu",
+      "info": "Piliin ang menu na gusto mong gamitin"
+    },
+    {
+      "type": "text",
+      "id": "collections_nav_label",
+      "label": "Auto-Collections Nav Label",
+      "default": "All Treasures",
+      "info": "Ilagay ang exact na pangalan ng nav link na gusto mong auto-populate ng lahat ng collections. Hal: 'All Treasures'"
+    },
+
+    {
+      "type": "header",
+      "content": "Contact Button"
+    },
+    {
+      "type": "text",
+      "id": "contact_label",
+      "label": "Contact Button Label",
+      "default": "Contact"
+    },
+    {
+      "type": "url",
+      "id": "contact_link",
+      "label": "Contact Button Link"
+    },
+
+    {
+      "type": "header",
+      "content": "CTA Button"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA Button Label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA Button Link"
+    }
+  ],
+  "presets": [
+    { "name": "Header Serafina" }
+  ]
+}
+{% endschema %}

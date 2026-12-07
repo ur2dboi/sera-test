@@ -1,0 +1,415 @@
+{%- comment -%}
+  Seraphina — Christmas Gift Finder
+  Filterable product grid driven by real products from a collection.
+
+  Filters match product tags (case-insensitive): christmas, under70, gift-ready.
+  "Under $70" also auto-matches by price, so no tagging is required.
+
+  Add to cart posts to /cart/add.js, then uses the theme's own
+  Shopify.actions.updateCart so the Dwell cart drawer, cart bubble and
+  live region all update — no custom cart UI is shipped.
+{%- endcomment -%}
+
+{%- assign coll = section.settings.collection -%}
+{%- if coll == blank -%}
+  {%- assign coll = collections.all -%}
+{%- endif -%}
+
+<style>
+  #sera-finder-{{ section.id }} {
+    --red: #7a1626;
+    --pine: #1b4d34;
+    --gold: #c9a86a;
+    --ivory: #f8f3dd;
+    padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
+    background: {{ section.settings.background }};
+  }
+
+  #sera-finder-{{ section.id }} .sera-wrap {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 40px);
+  }
+
+  #sera-finder-{{ section.id }} .sera-head {
+    max-width: 720px;
+    margin: 0 auto 26px;
+    text-align: center;
+  }
+
+  #sera-finder-{{ section.id }} .sera-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9a7d42;
+  }
+
+  #sera-finder-{{ section.id }} .sera-kicker svg { width: 15px; height: 15px; }
+
+  #sera-finder-{{ section.id }} h2 {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(26px, 3.6vw, 40px);
+    line-height: 1.1;
+    color: var(--pine);
+  }
+
+  #sera-finder-{{ section.id }} .sera-sub {
+    margin: 10px 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #6b625c;
+  }
+
+  /* ---------- Filter bar ---------- */
+  #sera-finder-{{ section.id }} .sera-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  #sera-finder-{{ section.id }} .sera-filters button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid rgb(0 0 0 / 12%);
+    background: #fff;
+    color: #3b332e;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  #sera-finder-{{ section.id }} .sera-filters button svg { width: 15px; height: 15px; }
+
+  #sera-finder-{{ section.id }} .sera-filters button[aria-pressed="true"] {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: #fff;
+  }
+
+  #sera-finder-{{ section.id }} .sera-filters button[aria-pressed="true"] svg { color: #e8cfa0; }
+
+  /* ---------- Grid ---------- */
+  #sera-finder-{{ section.id }} .sera-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (min-width: 768px) {
+    #sera-finder-{{ section.id }} .sera-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  }
+
+  @media (min-width: 1100px) {
+    #sera-finder-{{ section.id }} .sera-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  #sera-finder-{{ section.id }} .sera-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid rgb(0 0 0 / 7%);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  #sera-finder-{{ section.id }} .sera-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgb(0 0 0 / 12%);
+  }
+
+  #sera-finder-{{ section.id }} .sera-card[hidden] { display: none; }
+
+  #sera-finder-{{ section.id }} .sera-card__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4;
+    background: var(--ivory);
+    overflow: hidden;
+  }
+
+  #sera-finder-{{ section.id }} .sera-card__media img,
+  #sera-finder-{{ section.id }} .sera-card__media svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  #sera-finder-{{ section.id }} .sera-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--red);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 14%);
+  }
+
+  #sera-finder-{{ section.id }} .sera-badge svg { width: 12px; height: 12px; }
+
+  #sera-finder-{{ section.id }} .sera-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px;
+    flex: 1;
+  }
+
+  #sera-finder-{{ section.id }} .sera-card__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--pine);
+  }
+
+  #sera-finder-{{ section.id }} .sera-card__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #sera-finder-{{ section.id }} .sera-card__meta {
+    margin: 0;
+    font-size: 12px;
+    color: #857a72;
+  }
+
+  #sera-finder-{{ section.id }} .sera-card__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+  }
+
+  #sera-finder-{{ section.id }} .sera-price {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--red);
+  }
+
+  #sera-finder-{{ section.id }} .sera-price s {
+    margin-left: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #a99f98;
+  }
+
+  #sera-finder-{{ section.id }} .sera-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--pine);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease, opacity 0.2s ease;
+  }
+
+  #sera-finder-{{ section.id }} .sera-add svg { width: 14px; height: 14px; }
+
+  #sera-finder-{{ section.id }} .sera-add:hover { background: #14402b; }
+  #sera-finder-{{ section.id }} .sera-add[disabled] { opacity: 0.6; cursor: wait; }
+
+  #sera-finder-{{ section.id }} .sera-empty {
+    margin: 24px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: #6b625c;
+  }
+
+  #sera-finder-{{ section.id }} .sera-foot {
+    margin-top: 28px;
+    text-align: center;
+  }
+
+  #sera-finder-{{ section.id }} .sera-viewall {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    background: var(--pine);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  #sera-finder-{{ section.id }} .sera-viewall svg { width: 16px; height: 16px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #sera-finder-{{ section.id }} * { transition: none !important; }
+  }
+</style>
+
+<section id="sera-finder-{{ section.id }}" class="sera-finder">
+  <div class="sera-wrap">
+    <div class="sera-head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="sera-kicker">
+          <svg aria-hidden="true"><use href="#i-gift"/></svg> {{ section.settings.eyebrow }}
+        </p>
+      {%- endif -%}
+      <h2>{{ section.settings.heading }}</h2>
+      {%- if section.settings.subtext != blank -%}
+        <p class="sera-sub">{{ section.settings.subtext }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_filters -%}
+      <div class="sera-filters" role="group" aria-label="Filter gifts">
+        <button type="button" data-sera-filter="all" aria-pressed="true">
+          <svg aria-hidden="true"><use href="#i-sparkle"/></svg> All Gifts
+        </button>
+        <button type="button" data-sera-filter="under70" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#i-snow"/></svg> Under $70
+        </button>
+        <button type="button" data-sera-filter="christmas" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#i-tree"/></svg> Christmas Picks
+        </button>
+        <button type="button" data-sera-filter="gift-ready" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#i-gift"/></svg> Gift Ready
+        </button>
+      </div>
+    {%- endif -%}
+
+    <div class="sera-grid" data-sera-grid>
+      {%- for product in coll.products limit: section.settings.product_limit -%}
+        {%- liquid
+          assign tags_joined = product.tags | join: ' ' | downcase
+          assign price_dollars = product.price | divided_by: 100.0
+          assign is_christmas = false
+          if tags_joined contains 'christmas'
+            assign is_christmas = true
+          endif
+        -%}
+        <article
+          class="sera-card"
+          data-sera-tags="{{ tags_joined | escape }}"
+          data-sera-price="{{ price_dollars }}"
+        >
+          <a class="sera-card__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+            {%- if product.featured_image != blank -%}
+              {{
+                product.featured_image
+                | image_url: width: 700
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '300,400,500,700',
+                  sizes: '(min-width: 1100px) 25vw, (min-width: 768px) 33vw, 50vw',
+                  alt: product.title
+              }}
+            {%- endif -%}
+            {%- if is_christmas -%}
+              <span class="sera-badge">
+                <svg aria-hidden="true"><use href="#i-tree"/></svg> Christmas Pick
+              </span>
+            {%- elsif product.compare_at_price > product.price -%}
+              <span class="sera-badge">
+                <svg aria-hidden="true"><use href="#i-snow"/></svg> On Sale
+              </span>
+            {%- endif -%}
+          </a>
+
+          <div class="sera-card__body">
+            <h3 class="sera-card__title">
+              <a href="{{ product.url }}">{{ product.title }}</a>
+            </h3>
+            <p class="sera-card__meta">{{ product.type | default: 'Signature Piece' }}</p>
+            <div class="sera-card__row">
+              <span class="sera-price">
+                {{ product.price | money }}
+                {%- if product.compare_at_price > product.price -%}
+                  <s>{{ product.compare_at_price | money }}</s>
+                {%- endif -%}
+              </span>
+              {%- if product.available -%}
+                <button
+                  type="button"
+                  class="sera-add"
+                  data-sera-add="{{ product.selected_or_first_available_variant.id }}"
+                  data-sera-name="{{ product.title | escape }}"
+                >
+                  <svg aria-hidden="true"><use href="#i-bag"/></svg> Add
+                </button>
+              {%- else -%}
+                <span class="sera-card__meta">Sold out</span>
+              {%- endif -%}
+            </div>
+          </div>
+        </article>
+      {%- else -%}
+        <p class="sera-empty">Choose a collection in the Theme Editor to show products here.</p>
+      {%- endfor -%}
+    </div>
+
+    <p class="sera-empty" data-sera-empty hidden>No gifts match that filter — try “All Gifts”.</p>
+
+    {%- if section.settings.cta_text != blank -%}
+      <div class="sera-foot">
+        <a class="sera-viewall" href="{{ coll.url | default: routes.all_products_collection_url }}">
+          {{ section.settings.cta_text }}
+          <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Seraphina Gift Finder",
+  "tag": "section",
+  "class": "seraphina-gift-finder",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Gift Finder" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find Her Perfect Gift" },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Filter by budget or occasion — all orders include free gift wrapping and the exclusive keepsake necklace."
+    },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "product_limit", "label": "Products to show", "min": 4, "max": 24, "step": 4, "default": 8 },
+    { "type": "checkbox", "id": "show_filters", "label": "Show filter buttons", "default": true },
+    { "type": "text", "id": "cta_text", "label": "Button text", "default": "View All Treasures" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#ffffff" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "presets": [{ "name": "Seraphina Gift Finder" }]
+}
+{% endschema %}

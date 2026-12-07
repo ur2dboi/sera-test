@@ -1,0 +1,689 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ── Reset & Base ── */
+  #mday-{{ section.id }} *,
+  #mday-{{ section.id }} *::before,
+  #mday-{{ section.id }} *::after {
+    box-sizing: border-box;
+  }
+
+  #mday-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+    background: {{ section.settings.bg_color }};
+    padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+    text-align: center;
+    isolation: isolate;
+  }
+
+  /* ── Radial glow layer ── */
+  #mday-{{ section.id }}::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 0%, {{ section.settings.glow_color }} 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 15% 80%, {{ section.settings.glow_color }} 0%, transparent 65%),
+      radial-gradient(ellipse 35% 25% at 85% 70%, {{ section.settings.glow_color }} 0%, transparent 65%);
+    opacity: {{ section.settings.glow_opacity | divided_by: 100.0 }};
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Grain texture overlay ── */
+  #mday-{{ section.id }}::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Top center image ── */
+  #mday-{{ section.id }} .mday-top-image {
+    position: absolute;
+    left: 50%;
+    top: {{ section.settings.top_image_offset }}px;
+    transform: translateX(-50%);
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.10));
+  }
+
+  #mday-{{ section.id }} .mday-top-image img {
+    width: {{ section.settings.top_image_width }}px;
+    height: auto;
+    display: block;
+    animation: mday-breathe-{{ section.id }} 6s ease-in-out infinite;
+  }
+
+  @keyframes mday-breathe-{{ section.id }} {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50%       { transform: translateY(-7px) scale(1.015); }
+  }
+
+  @media screen and (max-width: 749px) {
+    #mday-{{ section.id }} .mday-top-image {
+      top: {{ section.settings.top_image_offset_mobile }}px;
+    }
+    #mday-{{ section.id }} .mday-top-image img {
+      width: {{ section.settings.top_image_width_mobile }}px;
+    }
+  }
+
+  /* ── Floating petals ── */
+  #mday-{{ section.id }} .mday-petal {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform;
+    z-index: 1;
+    left: var(--p-left);
+    top: var(--p-top);
+    width: var(--p-size);
+    height: var(--p-size);
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.08));
+  }
+
+  #mday-{{ section.id }} .mday-petal img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  @keyframes mday-float-a-{{ section.id }} {
+    0%   { transform: translateY(0px) rotate(0deg) scale(1); }
+    25%  { transform: translateY(-18px) rotate(5deg) scale(1.03); }
+    75%  { transform: translateY(11px) rotate(-4deg) scale(0.97); }
+    100% { transform: translateY(0px) rotate(0deg) scale(1); }
+  }
+
+  @keyframes mday-float-b-{{ section.id }} {
+    0%   { transform: translateY(0px) rotate(0deg) scale(1); }
+    30%  { transform: translateY(14px) rotate(-6deg) scale(0.96); }
+    70%  { transform: translateY(-10px) rotate(7deg) scale(1.04); }
+    100% { transform: translateY(0px) rotate(0deg) scale(1); }
+  }
+
+  @keyframes mday-float-c-{{ section.id }} {
+    0%   { transform: translateY(0px) rotate(0deg) scale(1); }
+    40%  { transform: translateY(-22px) rotate(4deg) scale(1.05); }
+    80%  { transform: translateY(8px) rotate(-8deg) scale(0.95); }
+    100% { transform: translateY(0px) rotate(0deg) scale(1); }
+  }
+
+  @media screen and (max-width: 749px) {
+    #mday-{{ section.id }} .mday-petal {
+      left: var(--p-left-m);
+      top: var(--p-top-m);
+      width: var(--p-size-m);
+      height: var(--p-size-m);
+    }
+  }
+
+  /* ── Inner content wrapper ── */
+  #mday-{{ section.id }} .mday-inner {
+    position: relative;
+    z-index: 3;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* ── Entrance animations ── */
+  #mday-{{ section.id }} .mday-eyebrow,
+  #mday-{{ section.id }} .mday-rule,
+  #mday-{{ section.id }} .mday-headline,
+  #mday-{{ section.id }} .mday-body,
+  #mday-{{ section.id }} .mday-offer,
+  #mday-{{ section.id }} .mday-product-wrap,
+  #mday-{{ section.id }} .mday-cta-wrap {
+    opacity: 0;
+    transform: translateY(22px);
+    animation: mday-reveal-{{ section.id }} 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  #mday-{{ section.id }} .mday-eyebrow    { animation-delay: 0.05s; }
+  #mday-{{ section.id }} .mday-rule       { animation-delay: 0.15s; }
+  #mday-{{ section.id }} .mday-headline   { animation-delay: 0.25s; }
+  #mday-{{ section.id }} .mday-body       { animation-delay: 0.40s; }
+  #mday-{{ section.id }} .mday-offer      { animation-delay: 0.52s; }
+  #mday-{{ section.id }} .mday-product-wrap { animation-delay: 0.60s; }
+  #mday-{{ section.id }} .mday-cta-wrap   { animation-delay: 0.72s; }
+
+  @keyframes mday-reveal-{{ section.id }} {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Eyebrow ── */
+  #mday-{{ section.id }} .mday-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: clamp(9px, 0.9vw, 11px);
+    font-weight: 400;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin: 0 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  #mday-{{ section.id }} .mday-eyebrow::before,
+  #mday-{{ section.id }} .mday-eyebrow::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: {{ section.settings.accent_color }};
+    opacity: 0.45;
+  }
+
+  /* ── Decorative rule under eyebrow ── */
+  #mday-{{ section.id }} .mday-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 26px;
+    opacity: 0.28;
+  }
+
+  #mday-{{ section.id }} .mday-rule span {
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: {{ section.settings.text_color }};
+  }
+
+  #mday-{{ section.id }} .mday-rule svg {
+    width: 14px;
+    height: 14px;
+    fill: {{ section.settings.accent_color }};
+    opacity: 1.5;
+  }
+
+  /* ── Headline ── */
+  #mday-{{ section.id }} .mday-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 6.5vw, 80px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 30px;
+    color: {{ section.settings.text_color }};
+  }
+
+  #mday-{{ section.id }} .mday-headline .w-light {
+    font-weight: 300;
+    font-style: normal;
+    display: block;
+    opacity: 0.55;
+    font-size: 0.72em;
+    letter-spacing: 0.18em;
+    font-family: 'Jost', sans-serif;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  #mday-{{ section.id }} .mday-headline .w-serif {
+    font-weight: 400;
+    font-style: italic;
+    color: {{ section.settings.accent_color }};
+    display: block;
+    line-height: 1.05;
+    text-shadow: 0 2px 40px {{ section.settings.accent_color }}22;
+  }
+
+  #mday-{{ section.id }} .mday-headline .w-roman {
+    font-weight: 300;
+    font-style: normal;
+    display: block;
+    line-height: 1.1;
+  }
+
+  /* ── Body ── */
+  #mday-{{ section.id }} .mday-body {
+    font-family: 'Jost', sans-serif;
+    font-size: {{ section.settings.body_text_size }}px;
+    font-weight: 300;
+    color: {{ section.settings.text_color }};
+    opacity: 0.65;
+    line-height: 1.85;
+    max-width: 480px;
+    margin: 0 auto 28px;
+    letter-spacing: 0.01em;
+  }
+
+  /* ── Offer text ── */
+  #mday-{{ section.id }} .mday-offer {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: {{ section.settings.offer_text_size }}px;
+    font-style: italic;
+    font-weight: 300;
+    color: {{ section.settings.accent_color }};
+    margin: 0 0 36px;
+    letter-spacing: 0.02em;
+    padding: 12px 28px;
+    border: 1px solid {{ section.settings.accent_color }}44;
+    position: relative;
+  }
+
+  #mday-{{ section.id }} .mday-offer::before,
+  #mday-{{ section.id }} .mday-offer::after {
+    content: '';
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border: 1px solid {{ section.settings.accent_color }}66;
+  }
+
+  #mday-{{ section.id }} .mday-offer::before {
+    top: -1px; left: -1px;
+    border-right: none; border-bottom: none;
+  }
+
+  #mday-{{ section.id }} .mday-offer::after {
+    bottom: -1px; right: -1px;
+    border-left: none; border-top: none;
+  }
+
+  /* ── Product image ── */
+  #mday-{{ section.id }} .mday-product-wrap {
+    margin: 0 0 36px;
+  }
+
+  #mday-{{ section.id }} .mday-product-img-link {
+    display: inline-block;
+    position: relative;
+  }
+
+  #mday-{{ section.id }} .mday-product-img-link::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border-radius: {{ section.settings.product_image_radius | plus: 8 }}px;
+    background: radial-gradient(ellipse at 50% 100%, {{ section.settings.accent_color }}18 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  #mday-{{ section.id }} .mday-product-img-link:hover::before {
+    opacity: 1;
+  }
+
+  #mday-{{ section.id }} .mday-product-img {
+    display: block;
+    border-radius: {{ section.settings.product_image_radius }}px;
+    box-shadow:
+      0 {{ section.settings.product_image_shadow }}px {{ section.settings.product_image_shadow | times: 2 }}px rgba(0,0,0,{{ section.settings.product_image_shadow_opacity | divided_by: 100.0 }}),
+      0 2px 8px rgba(0,0,0,0.04);
+    width: {{ section.settings.product_image_width }}px;
+    height: auto;
+    max-width: 90vw;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+    animation: mday-product-float-{{ section.id }} 7s ease-in-out infinite;
+  }
+
+  @keyframes mday-product-float-{{ section.id }} {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  #mday-{{ section.id }} .mday-product-img-link:hover .mday-product-img {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow:
+      0 {{ section.settings.product_image_shadow | plus: 12 }}px {{ section.settings.product_image_shadow | times: 3 }}px rgba(0,0,0,{{ section.settings.product_image_shadow_opacity | divided_by: 100.0 }}),
+      0 4px 16px rgba(0,0,0,0.06);
+    animation: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    #mday-{{ section.id }} .mday-product-img {
+      width: {{ section.settings.product_image_width_mobile }}px;
+    }
+  }
+
+  /* ── CTA wrap ── */
+  #mday-{{ section.id }} .mday-cta-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  /* ── Primary CTA ── */
+  #mday-{{ section.id }} .mday-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: {{ section.settings.button_text_color }};
+    background: {{ section.settings.button_bg_color }};
+    padding: 16px 44px;
+    border: 1px solid {{ section.settings.button_border_color }};
+    position: relative;
+    overflow: hidden;
+    transition: color 0.35s ease, transform 0.25s ease;
+  }
+
+  #mday-{{ section.id }} .mday-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: {{ section.settings.button_text_color }};
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+    z-index: 0;
+  }
+
+  #mday-{{ section.id }} .mday-cta:hover::before {
+    transform: scaleX(1);
+  }
+
+  #mday-{{ section.id }} .mday-cta:hover {
+    color: {{ section.settings.button_bg_color }};
+    transform: translateY(-2px);
+  }
+
+  #mday-{{ section.id }} .mday-cta span {
+    position: relative;
+    z-index: 1;
+  }
+
+  #mday-{{ section.id }} .mday-cta svg {
+    position: relative;
+    z-index: 1;
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+    transition: transform 0.3s ease;
+  }
+
+  #mday-{{ section.id }} .mday-cta:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* ── Secondary link ── */
+  #mday-{{ section.id }} .mday-secondary {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: {{ section.settings.text_color }};
+    opacity: 0.5;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+    transition: opacity 0.2s ease;
+  }
+
+  #mday-{{ section.id }} .mday-secondary:hover {
+    opacity: 0.8;
+  }
+</style>
+
+<section id="mday-{{ section.id }}">
+
+  {%- comment -%}── Floating petal blocks ──{%- endcomment -%}
+  {% for block in section.blocks %}
+    {% if block.type == 'petal' and block.settings.image != blank %}
+      {% assign anim_index = forloop.index0 | modulo: 3 %}
+      {% if anim_index == 0 %}{% assign anim_name = 'mday-float-a-' | append: section.id %}
+      {% elsif anim_index == 1 %}{% assign anim_name = 'mday-float-b-' | append: section.id %}
+      {% else %}{% assign anim_name = 'mday-float-c-' | append: section.id %}
+      {% endif %}
+      <div
+        class="mday-petal"
+        style="
+          --p-left: {{ block.settings.left_desktop }}%;
+          --p-top: {{ block.settings.top_desktop }}%;
+          --p-size: {{ block.settings.size_desktop }}px;
+          --p-left-m: {{ block.settings.left_mobile }}%;
+          --p-top-m: {{ block.settings.top_mobile }}%;
+          --p-size-m: {{ block.settings.size_mobile }}px;
+          opacity: {{ block.settings.opacity | divided_by: 100.0 }};
+          transform: rotate({{ block.settings.rotation }}deg);
+          animation: {{ anim_name }} {{ block.settings.float_speed }}s ease-in-out {{ block.settings.float_delay }}s infinite;
+        "
+        {{ block.shopify_attributes }}
+      >
+        <img src="{{ block.settings.image | img_url: '150x' }}" alt="" loading="lazy">
+      </div>
+    {% endif %}
+  {% endfor %}
+
+  {%- comment -%}── Top center image ──{%- endcomment -%}
+  {% if section.settings.top_image != blank %}
+    <div class="mday-top-image">
+      <img src="{{ section.settings.top_image | img_url: '400x' }}" alt="" loading="lazy">
+    </div>
+  {% endif %}
+
+  <div class="mday-inner">
+
+    {%- comment -%}── Eyebrow ──{%- endcomment -%}
+    {% if section.settings.eyebrow != blank %}
+      <p class="mday-eyebrow">{{ section.settings.eyebrow }}</p>
+    {% endif %}
+
+    {%- comment -%}── Decorative rule ──{%- endcomment -%}
+    <div class="mday-rule" aria-hidden="true">
+      <span></span>
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C12 2 14 6 12 10C10 6 12 2 12 2Z M12 22C12 22 10 18 12 14C14 18 12 22 12 22Z M2 12C2 12 6 10 10 12C6 14 2 12 2 12Z M22 12C22 12 18 14 14 12C18 10 22 12 22 12Z M5.5 5.5C5.5 5.5 8.5 7 8.5 10C5.5 9 5.5 5.5 5.5 5.5Z M18.5 18.5C18.5 18.5 15.5 17 15.5 14C18.5 15 18.5 18.5 18.5 18.5Z M5.5 18.5C5.5 18.5 7 15.5 10 15.5C9 18.5 5.5 18.5 5.5 18.5Z M18.5 5.5C18.5 5.5 17 8.5 14 8.5C15 5.5 18.5 5.5 18.5 5.5Z"/>
+      </svg>
+      <span></span>
+    </div>
+
+    {%- comment -%}── Headline ──{%- endcomment -%}
+    <h2 class="mday-headline">
+      {% if section.settings.headline_top != blank %}
+        <span class="w-light">{{ section.settings.headline_top }}</span>
+      {% endif %}
+      {% if section.settings.headline_serif != blank %}
+        <span class="w-serif">{{ section.settings.headline_serif }}</span>
+      {% endif %}
+      {% if section.settings.headline_roman != blank %}
+        <span class="w-roman">{{ section.settings.headline_roman }}</span>
+      {% endif %}
+    </h2>
+
+    {%- comment -%}── Body text ──{%- endcomment -%}
+    {% if section.settings.body_text != blank %}
+      <p class="mday-body">{{ section.settings.body_text }}</p>
+    {% endif %}
+
+    {%- comment -%}── Offer ──{%- endcomment -%}
+    {% if section.settings.offer_text != blank %}
+      <p class="mday-offer">{{ section.settings.offer_text }}</p>
+    {% endif %}
+
+    {%- comment -%}── Product image ──{%- endcomment -%}
+    {% if section.settings.product_image != blank %}
+      <div class="mday-product-wrap">
+        {% if section.settings.product_link != blank %}
+          <a href="{{ section.settings.product_link }}" class="mday-product-img-link">
+        {% else %}
+          <div class="mday-product-img-link">
+        {% endif %}
+          <img
+            src="{{ section.settings.product_image | img_url: '500x' }}"
+            alt="{{ section.settings.product_image_alt | default: '' }}"
+            loading="lazy"
+            class="mday-product-img"
+          >
+        {% if section.settings.product_link != blank %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {%- comment -%}── CTA ──{%- endcomment -%}
+    {% if section.settings.cta_label != blank and section.settings.cta_link != blank %}
+      <div class="mday-cta-wrap">
+        <a href="{{ section.settings.cta_link }}" class="mday-cta">
+          <span>{{ section.settings.cta_label }}</span>
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        {% if section.settings.secondary_label != blank and section.settings.secondary_link != blank %}
+          <a href="{{ section.settings.secondary_link }}" class="mday-secondary">{{ section.settings.secondary_label }}</a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Mother's Day Banner",
+  "tag": "section",
+  "class": "mothers-day-wrapper",
+  "blocks": [
+    {
+      "type": "petal",
+      "name": "Floating Image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "header", "content": "Desktop Position" },
+        { "type": "range", "id": "left_desktop", "label": "Left %", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 10 },
+        { "type": "range", "id": "top_desktop", "label": "Top %", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 10 },
+        { "type": "range", "id": "size_desktop", "label": "Size", "min": 20, "max": 200, "step": 4, "unit": "px", "default": 64 },
+        { "type": "header", "content": "Mobile Position" },
+        { "type": "range", "id": "left_mobile", "label": "Left % (Mobile)", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 5 },
+        { "type": "range", "id": "top_mobile", "label": "Top % (Mobile)", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 5 },
+        { "type": "range", "id": "size_mobile", "label": "Size (Mobile)", "min": 16, "max": 120, "step": 4, "unit": "px", "default": 40 },
+        { "type": "header", "content": "Style" },
+        { "type": "range", "id": "rotation", "label": "Rotation", "min": -180, "max": 180, "step": 5, "unit": "deg", "default": 0 },
+        { "type": "range", "id": "opacity", "label": "Opacity", "min": 10, "max": 100, "step": 5, "unit": "%", "default": 75 },
+        { "type": "range", "id": "float_speed", "label": "Float Speed", "min": 3, "max": 20, "step": 1, "unit": "s", "default": 8 },
+        { "type": "range", "id": "float_delay", "label": "Float Delay", "min": 0, "max": 12, "step": 1, "unit": "s", "default": 0 }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Top Center Image"
+    },
+    { "type": "image_picker", "id": "top_image", "label": "Top Image" },
+    { "type": "range", "id": "top_image_width", "label": "Width (Desktop)", "min": 40, "max": 800, "step": 10, "unit": "px", "default": 150 },
+    { "type": "range", "id": "top_image_width_mobile", "label": "Width (Mobile)", "min": 40, "max": 400, "step": 10, "unit": "px", "default": 100 },
+    { "type": "range", "id": "top_image_offset", "label": "Vertical Position (Desktop)", "min": -200, "max": 600, "step": 8, "unit": "px", "default": 0 },
+    { "type": "range", "id": "top_image_offset_mobile", "label": "Vertical Position (Mobile)", "min": -200, "max": 600, "step": 8, "unit": "px", "default": 0 },
+    {
+      "type": "header",
+      "content": "Headline"
+    },
+    { "type": "text", "id": "headline_top", "label": "Top line (small caps)", "default": "Mother's Day" },
+    { "type": "text", "id": "headline_serif", "label": "Italic serif line", "default": "She'll Always" },
+    { "type": "text", "id": "headline_roman", "label": "Roman serif line", "default": "Remember" },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Mother's Day Special" },
+    { "type": "textarea", "id": "body_text", "label": "Body Text", "default": "This Mother's Day, celebrate her with something timeless. Every order comes with a complimentary Amoria Necklace — a piece crafted to symbolize love that lasts forever." },
+    { "type": "range", "id": "body_text_size", "label": "Body Text Size", "min": 10, "max": 32, "step": 1, "unit": "px", "default": 15 },
+    { "type": "text", "id": "offer_text", "label": "Offer Text", "default": "Free Amoria Necklace on all orders until May 10." },
+    { "type": "range", "id": "offer_text_size", "label": "Offer Text Size", "min": 12, "max": 40, "step": 1, "unit": "px", "default": 20 },
+    { "type": "text", "id": "cta_label", "label": "Button Label", "default": "Shop Now" },
+    { "type": "url", "id": "cta_link", "label": "Button Link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary Link Label", "default": "Learn more" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary Link" },
+    {
+      "type": "header",
+      "content": "Product Image"
+    },
+    { "type": "image_picker", "id": "product_image", "label": "Product Image" },
+    { "type": "text", "id": "product_image_alt", "label": "Image Alt Text", "default": "Amoria Necklace" },
+    { "type": "url", "id": "product_link", "label": "Product Link" },
+    { "type": "range", "id": "product_image_width", "label": "Width (Desktop)", "min": 60, "max": 500, "step": 10, "unit": "px", "default": 200 },
+    { "type": "range", "id": "product_image_width_mobile", "label": "Width (Mobile)", "min": 60, "max": 320, "step": 10, "unit": "px", "default": 150 },
+    { "type": "range", "id": "product_image_radius", "label": "Corner Radius", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "product_image_shadow", "label": "Shadow Size", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "product_image_shadow_opacity", "label": "Shadow Opacity", "min": 0, "max": 60, "step": 2, "unit": "%", "default": 12 },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#fdf6f0" },
+    { "type": "color", "id": "glow_color", "label": "Glow Color", "default": "#f5c6c6", "info": "Soft radial glow behind content" },
+    { "type": "range", "id": "glow_opacity", "label": "Glow Opacity", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 45 },
+    { "type": "color", "id": "text_color", "label": "Text Color", "default": "#1a1a1a" },
+    { "type": "color", "id": "accent_color", "label": "Accent Color", "default": "#9b3a3a" },
+    { "type": "color", "id": "button_bg_color", "label": "Button Background", "default": "#7a3535" },
+    { "type": "color", "id": "button_text_color", "label": "Button Text", "default": "#fdf6f0" },
+    { "type": "color", "id": "button_border_color", "label": "Button Border", "default": "#7a3535" },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    { "type": "range", "id": "padding_top", "label": "Padding Top", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding Bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 96 }
+  ],
+  "presets": [
+    {
+      "name": "Mother's Day Banner",
+      "settings": {
+        "eyebrow": "Mother's Day Special",
+        "headline_top": "Mother's Day",
+        "headline_serif": "She'll Always",
+        "headline_roman": "Remember",
+        "body_text": "This Mother's Day, celebrate her with something timeless. Every order comes with a complimentary Amoria Necklace — a piece crafted to symbolize love that lasts forever.",
+        "offer_text": "Free Amoria Necklace on all orders until May 10.",
+        "cta_label": "Shop the Collection",
+        "secondary_label": "Learn more",
+        "bg_color": "#fdf6f0",
+        "glow_color": "#f5c6c6",
+        "glow_opacity": 45,
+        "text_color": "#1a1a1a",
+        "accent_color": "#9b3a3a",
+        "button_bg_color": "#7a3535",
+        "button_text_color": "#fdf6f0",
+        "button_border_color": "#7a3535",
+        "top_image_width": 150,
+        "top_image_width_mobile": 100,
+        "top_image_offset": 0,
+        "top_image_offset_mobile": 0,
+        "product_image_width": 200,
+        "product_image_width_mobile": 150,
+        "product_image_radius": 16,
+        "product_image_shadow": 16,
+        "product_image_shadow_opacity": 12,
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": [
+        { "type": "petal", "settings": { "left_desktop": 4, "top_desktop": 6, "size_desktop": 60, "rotation": -20, "float_speed": 8, "float_delay": 0, "opacity": 70 } },
+        { "type": "petal", "settings": { "left_desktop": 16, "top_desktop": 62, "size_desktop": 48, "rotation": 20, "float_speed": 10, "float_delay": 2, "opacity": 60 } },
+        { "type": "petal", "settings": { "left_desktop": 9, "top_desktop": 35, "size_desktop": 36, "rotation": 10, "float_speed": 13, "float_delay": 5, "opacity": 50 } },
+        { "type": "petal", "settings": { "left_desktop": 77, "top_desktop": 4, "size_desktop": 68, "rotation": 10, "float_speed": 9, "float_delay": 3, "opacity": 65 } },
+        { "type": "petal", "settings": { "left_desktop": 88, "top_desktop": 50, "size_desktop": 52, "rotation": -10, "float_speed": 7, "float_delay": 1, "opacity": 70 } },
+        { "type": "petal", "settings": { "left_desktop": 82, "top_desktop": 18, "size_desktop": 40, "rotation": 35, "float_speed": 11, "float_delay": 4, "opacity": 55 } },
+        { "type": "petal", "settings": { "left_desktop": 93, "top_desktop": 78, "size_desktop": 32, "rotation": -30, "float_speed": 14, "float_delay": 6, "opacity": 45 } },
+        { "type": "petal", "settings": { "left_desktop": 2, "top_desktop": 80, "size_desktop": 44, "rotation": -5, "float_speed": 9, "float_delay": 7, "opacity": 55 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

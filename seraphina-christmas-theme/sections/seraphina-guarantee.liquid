@@ -1,0 +1,138 @@
+{%- comment -%}
+  Seraphina — Christmas guarantee strip
+  Four trust badges on a festive pine/gold band. Uses icon blocks so the
+  merchant can swap copy and icons in the Theme Editor.
+{%- endcomment -%}
+
+<style>
+  #sera-guar-{{ section.id }} {
+    --pine: #1b4d34;
+    --gold-light: #e8cfa0;
+    padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
+    background: {{ section.settings.background }};
+  }
+
+  #sera-guar-{{ section.id }} .sera-wrap {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 40px);
+  }
+
+  #sera-guar-{{ section.id }} .sera-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (min-width: 900px) {
+    #sera-guar-{{ section.id }} .sera-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  }
+
+  #sera-guar-{{ section.id }} .sera-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: clamp(18px, 2.6vw, 26px) 14px;
+    text-align: center;
+    border-radius: 18px;
+    background: rgb(255 255 255 / 8%);
+    border: 1px solid rgb(255 255 255 / 16%);
+  }
+
+  #sera-guar-{{ section.id }} .sera-cell__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    color: var(--gold-light);
+    background: rgb(255 255 255 / 10%);
+  }
+
+  #sera-guar-{{ section.id }} .sera-cell__icon svg { width: 23px; height: 23px; }
+
+  #sera-guar-{{ section.id }} h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  #sera-guar-{{ section.id }} p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: rgb(255 255 255 / 78%);
+  }
+</style>
+
+<section id="sera-guar-{{ section.id }}" class="sera-guarantee">
+  <div class="sera-wrap">
+    <div class="sera-grid">
+      {%- for block in section.blocks -%}
+        <div class="sera-cell" {{ block.shopify_attributes }}>
+          <div class="sera-cell__icon">
+            <svg aria-hidden="true"><use href="#i-{{ block.settings.icon }}"/></svg>
+          </div>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Seraphina Guarantees",
+  "tag": "section",
+  "class": "seraphina-guarantees",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "color", "id": "background", "label": "Background", "default": "#1b4d34" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "guarantee",
+      "name": "Guarantee",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "badge",
+          "options": [
+            { "value": "badge", "label": "Badge" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "return", "label": "Return" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "tree", "label": "Christmas tree" },
+            { "value": "star", "label": "Star" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Certified" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Every piece comes with a certificate of authenticity" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Seraphina Guarantees",
+      "blocks": [
+        { "type": "guarantee", "settings": { "icon": "badge", "title": "Certified", "text": "Every piece comes with a certificate of authenticity" } },
+        { "type": "guarantee", "settings": { "icon": "shield", "title": "Secure", "text": "Safe and trusted shopping since day one" } },
+        { "type": "guarantee", "settings": { "icon": "truck", "title": "Fast Shipping", "text": "5–14 business days delivery" } },
+        { "type": "guarantee", "settings": { "icon": "gift", "title": "Gift Ready", "text": "Free wrapping and keepsake necklace included" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

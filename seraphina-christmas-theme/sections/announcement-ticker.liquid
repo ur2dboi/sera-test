@@ -1,0 +1,105 @@
+{% comment %}
+  Announcement Ticker
+  sections/announcement-ticker.liquid
+{% endcomment %}
+
+<style>
+  .sf-ticker {
+    background: #6b0f1a;
+    overflow: hidden;
+    display: flex;
+    white-space: nowrap;
+    padding: 8px 0;
+    width: 100%;
+  }
+
+  .sf-ticker__track {
+    display: flex;
+    will-change: transform;
+  }
+
+  .sf-ticker__set {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .sf-ticker__set span {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 48px;
+    letter-spacing: 1.3px;
+    font-family: var(--font-body-family);
+    text-transform: uppercase;
+    color: #ffffff;
+    opacity: 0.95;
+  }
+</style>
+
+<div class="sf-ticker">
+  <div class="sf-ticker__track" id="sf-ticker-track">
+    <div class="sf-ticker__set" id="sf-ticker-original">
+      {%- if section.settings.ticker_text_1 != blank -%}
+        <span>{{ section.settings.ticker_text_1 }}</span>
+      {%- endif -%}
+      {%- if section.settings.ticker_text_2 != blank -%}
+        <span>{{ section.settings.ticker_text_2 }}</span>
+      {%- endif -%}
+      {%- if section.settings.ticker_text_3 != blank -%}
+        <span>{{ section.settings.ticker_text_3 }}</span>
+      {%- endif -%}
+      {%- if section.settings.ticker_text_4 != blank -%}
+        <span>{{ section.settings.ticker_text_4 }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var track    = document.getElementById('sf-ticker-track');
+  var original = document.getElementById('sf-ticker-original');
+  if (!track || !original) return;
+
+  function init() {
+    var setWidth = original.offsetWidth;
+    if (setWidth === 0) return;
+
+    var needed = Math.ceil((window.innerWidth * 3) / setWidth) + 1;
+    for (var i = 0; i < needed; i++) {
+      track.appendChild(original.cloneNode(true));
+    }
+
+    var x = 0;
+    function tick() {
+      x -= 1;
+      if (x <= -setWidth) x += setWidth;
+      track.style.transform = 'translate3d(' + x + 'px, 0, 0)';
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  document.readyState === 'complete' ? init() : window.addEventListener('load', init, { once: true });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Announcement Ticker",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Ticker Texts"
+    },
+    { "type": "text", "id": "ticker_text_1", "label": "Ticker Text 1", "default": "Limited Time Offer" },
+    { "type": "text", "id": "ticker_text_2", "label": "Ticker Text 2", "default": "Today's Deal" },
+    { "type": "text", "id": "ticker_text_3", "label": "Ticker Text 3", "default": "Special Promotion" },
+    { "type": "text", "id": "ticker_text_4", "label": "Ticker Text 4", "default": "Shop & Save Today" }
+  ],
+  "presets": [
+    { "name": "Announcement Ticker" }
+  ]
+}
+{% endschema %}

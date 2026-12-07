@@ -1,0 +1,150 @@
+{% comment %} Contact Section {% endcomment %}
+
+<style>
+  .mn-contact {
+    padding: 100px 20px;
+    text-align: center;
+    background: #fefff5;
+  }
+
+  .mn-contact__inner {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .mn-contact__phone {
+    font-family: var(--font-heading-family);
+    font-size: clamp(24px, 4vw, 42px);
+    font-weight: 700;
+    color: #141414;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    display: block;
+    transition: opacity 0.2s ease;
+  }
+
+  .mn-contact__phone:hover { opacity: 0.6; }
+
+  .mn-contact__email {
+    font-family: var(--font-heading-family);
+    font-size: clamp(24px, 4vw, 42px);
+    font-weight: 700;
+    color: #141414;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    display: block;
+    transition: opacity 0.2s ease;
+  }
+
+  .mn-contact__email:hover { opacity: 0.6; }
+
+  .mn-contact__socials {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mn-contact__social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.06);
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+    font-family: var(--font-body-family);
+    font-size: 12px;
+    font-weight: 500;
+    color: #141414;
+    letter-spacing: 0.05em;
+  }
+
+  .mn-contact__social-link:hover {
+    background: rgba(0,0,0,0.12);
+    transform: translateY(-3px);
+  }
+
+  .mn-contact__info {
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(20,20,20,0.65);
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  .mn-contact__hours {
+    font-family: var(--font-body-family);
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(20,20,20,0.5);
+    margin: 0;
+    letter-spacing: 0.02em;
+  }
+
+  @media (max-width: 767px) {
+    .mn-contact { padding: 70px 20px; }
+    .mn-contact__phone,
+    .mn-contact__email { font-size: clamp(20px, 6vw, 32px); }
+  }
+</style>
+
+<section class="mn-contact">
+  <div class="mn-contact__inner">
+
+    {%- if section.settings.phone != blank -%}
+      <a class="mn-contact__phone" href="tel:{{ section.settings.phone }}">{{ section.settings.phone }}</a>
+    {%- endif -%}
+
+    {%- if section.settings.email != blank -%}
+      <a class="mn-contact__email" href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
+    {%- endif -%}
+
+    <div class="mn-contact__socials">
+      {%- if section.settings.instagram_url != blank -%}
+        <a class="mn-contact__social-link" href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+      {%- endif -%}
+      {%- if section.settings.facebook_url != blank -%}
+        <a class="mn-contact__social-link" href="{{ section.settings.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+      {%- endif -%}
+      {%- if section.settings.tiktok_url != blank -%}
+        <a class="mn-contact__social-link" href="{{ section.settings.tiktok_url }}" target="_blank" rel="noopener" aria-label="TikTok">TK</a>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.address != blank -%}
+      <p class="mn-contact__info">{{ section.settings.address }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.hours != blank -%}
+      <p class="mn-contact__hours">{{ section.settings.hours }}</p>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact Maison",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "phone", "label": "Phone", "default": "+63 912 345 6789" },
+    { "type": "text", "id": "email", "label": "Email", "default": "hello@yourbrand.com" },
+    { "type": "url", "id": "instagram_url", "label": "Instagram URL" },
+    { "type": "url", "id": "facebook_url", "label": "Facebook URL" },
+    { "type": "url", "id": "tiktok_url", "label": "TikTok URL" },
+    { "type": "textarea", "id": "address", "label": "Address", "default": "Your Studio Name\nYour Street Address\nCity, Country" },
+    { "type": "text", "id": "hours", "label": "Business Hours", "default": "Mon–Fri, 10:00–18:00" }
+  ],
+  "presets": [{ "name": "Contact Maison" }]
+}
+{% endschema %}

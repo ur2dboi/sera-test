@@ -1,7 +1,0 @@
-{
-  "sections": {
-    "hero": { "type": "seraphina-page-hero", "settings": { "eyebrow": "Search", "heading": "Find Your Treasure", "subtext": "Search necklaces, rings, earrings and Christmas picks.", "icon": "sparkle" } },
-    "results": { "type": "main-search", "settings": {} }
-  },
-  "order": ["hero","results"]
-}

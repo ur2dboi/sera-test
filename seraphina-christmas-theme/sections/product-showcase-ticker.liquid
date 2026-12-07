@@ -1,0 +1,430 @@
+<section class="pst-section" id="section-{{ section.id }}">
+  <div class="pst-header">
+    <h2 class="pst-heading">Discover Your<br>Signature Piece.</h2>
+    <p class="pst-subheading">Each piece is crafted to reflect your style,<br>presence, and personality — wear what moves you.</p>
+  </div>
+
+  <div class="pst-track-wrapper">
+    <div class="pst-track" id="pst-track-{{ section.id }}">
+
+      {% for block in section.blocks %}
+        {% if block.type == 'product' %}
+          {% assign prod = block.settings.product %}
+          <a class="pst-card"
+             href="{% if prod != blank %}{{ prod.url }}{% else %}#{% endif %}"
+             {{ block.shopify_attributes }}>
+            <div class="pst-card__img-wrap">
+              {% if prod != blank and prod.featured_image %}
+                <img src="{{ prod.featured_image | img_url: '600x800', crop: 'center' }}" alt="{{ prod.title }}" loading="lazy" class="pst-card__img pst-card__img--primary">
+                {% if prod.images[1] %}
+                  <img src="{{ prod.images[1] | img_url: '600x800', crop: 'center' }}" alt="{{ prod.title }}" loading="lazy" class="pst-card__img pst-card__img--hover">
+                {% endif %}
+              {% elsif block.settings.fallback_image != blank %}
+                <img src="{{ block.settings.fallback_image | img_url: '600x800', crop: 'center' }}" alt="{{ block.settings.custom_name }}" loading="lazy" class="pst-card__img pst-card__img--primary">
+              {% else %}
+                <div class="pst-card__placeholder">
+                  <svg viewBox="0 0 200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="200" height="260" fill="#ede9e3"/>
+                    <rect x="80" y="60" width="40" height="80" rx="6" fill="#c8c0b4"/>
+                    <rect x="88" y="50" width="24" height="14" rx="3" fill="#b8b0a4"/>
+                    <ellipse cx="100" cy="148" rx="26" ry="8" fill="#b8b0a4"/>
+                  </svg>
+                </div>
+              {% endif %}
+
+              <div class="pst-card__info">
+                <p class="pst-card__name">{% if prod != blank %}{{ prod.title }}{% else %}{{ block.settings.custom_name }}{% endif %}</p>
+                <p class="pst-card__price">{% if prod != blank %}{{ prod.price_min | money }}{% elsif block.settings.custom_price != blank %}{{ block.settings.custom_price }}{% endif %}</p>
+              </div>
+            </div>
+          </a>
+        {% endif %}
+      {% endfor %}
+
+      {% for block in section.blocks %}
+        {% if block.type == 'product' %}
+          {% assign prod = block.settings.product %}
+          <a class="pst-card pst-card--clone" href="{% if prod != blank %}{{ prod.url }}{% else %}#{% endif %}" aria-hidden="true" tabindex="-1">
+            <div class="pst-card__img-wrap">
+              {% if prod != blank and prod.featured_image %}
+                <img src="{{ prod.featured_image | img_url: '600x800', crop: 'center' }}" alt="" loading="lazy" class="pst-card__img pst-card__img--primary">
+                {% if prod.images[1] %}
+                  <img src="{{ prod.images[1] | img_url: '600x800', crop: 'center' }}" alt="" loading="lazy" class="pst-card__img pst-card__img--hover">
+                {% endif %}
+              {% elsif block.settings.fallback_image != blank %}
+                <img src="{{ block.settings.fallback_image | img_url: '600x800', crop: 'center' }}" alt="" loading="lazy" class="pst-card__img pst-card__img--primary">
+              {% else %}
+                <div class="pst-card__placeholder">
+                  <svg viewBox="0 0 200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="200" height="260" fill="#ede9e3"/>
+                    <rect x="80" y="60" width="40" height="80" rx="6" fill="#c8c0b4"/>
+                    <rect x="88" y="50" width="24" height="14" rx="3" fill="#b8b0a4"/>
+                    <ellipse cx="100" cy="148" rx="26" ry="8" fill="#b8b0a4"/>
+                  </svg>
+                </div>
+              {% endif %}
+
+              <div class="pst-card__info">
+                <p class="pst-card__name">{% if prod != blank %}{{ prod.title }}{% else %}{{ block.settings.custom_name }}{% endif %}</p>
+                <p class="pst-card__price">{% if prod != blank %}{{ prod.price_min | money }}{% elsif block.settings.custom_price != blank %}{{ block.settings.custom_price }}{% endif %}</p>
+              </div>
+            </div>
+          </a>
+        {% endif %}
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+<style>
+  #section-{{ section.id }} {
+    --card-w: {{ section.settings.card_width }}px;
+    --card-h: {{ section.settings.card_height }}px;
+    --gap: 20px;
+    --count: {{ section.blocks.size }};
+    --speed: 55s;
+    --heading-color: #1a1a1a;
+    --card-radius: 20px;
+    --name-size: 16px;
+    --price-size: 13px;
+  }
+
+  #section-{{ section.id }}.pst-section {
+    background: #f8f3dd;
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  #section-{{ section.id }} .pst-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 0 {{ section.settings.header_margin_right }}px 0 {{ section.settings.header_margin_left }}px;
+    margin-bottom: {{ section.settings.header_margin_bottom }}px;
+  }
+
+  #section-{{ section.id }} .pst-heading {
+    font-family: var(--font-heading-family);
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 300;
+    color: var(--heading-color);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0;
+    flex: 0 0 auto;
+    max-width: 50%;
+  }
+
+  #section-{{ section.id }} .pst-subheading {
+    font-family: var(--font-body-family);
+    font-size: clamp(13px, 1.2vw, 16px);
+    font-weight: 300;
+    color: #888;
+    margin: 0;
+    line-height: 1.7;
+    text-align: right;
+    max-width: 40%;
+  }
+
+  #section-{{ section.id }} .pst-track-wrapper {
+    overflow: visible;
+    padding: 20px 0 40px;
+  }
+
+  #section-{{ section.id }} .pst-track {
+    display: flex;
+    gap: var(--gap);
+    width: max-content;
+    animation: pst-scroll-{{ section.id }} var(--speed) linear infinite;
+  }
+
+  #section-{{ section.id }} .pst-track:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes pst-scroll-{{ section.id }} {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(calc(-1 * (var(--card-w) + var(--gap)) * var(--count))); }
+  }
+
+  #section-{{ section.id }} .pst-card {
+    position: relative;
+    width: var(--card-w);
+    flex-shrink: 0;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: transform 0.4s cubic-bezier(.22,.68,0,1.2), box-shadow 0.4s ease;
+  }
+
+  #section-{{ section.id }} .pst-card:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    z-index: 10;
+  }
+
+  #section-{{ section.id }} .pst-card__img-wrap {
+    position: relative;
+    width: 100%;
+    height: var(--card-h);
+    overflow: hidden;
+    border-radius: var(--card-radius);
+    background: #ede9e3;
+  }
+
+  #section-{{ section.id }} .pst-card__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: opacity 0.5s ease, transform 0.6s ease;
+  }
+
+  #section-{{ section.id }} .pst-card__img--primary {
+    opacity: 1;
+    z-index: 1;
+  }
+
+  #section-{{ section.id }} .pst-card__img--hover {
+    opacity: 0;
+    transform: scale(1.04);
+    z-index: 2;
+  }
+
+  #section-{{ section.id }} .pst-card:hover .pst-card__img--primary { opacity: 0; }
+  #section-{{ section.id }} .pst-card:hover .pst-card__img--hover {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  #section-{{ section.id }} .pst-card__info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    padding: 32px 14px 14px;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.28) 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    border-radius: 0 0 var(--card-radius) var(--card-radius);
+  }
+
+  #section-{{ section.id }} .pst-card__name {
+    font-family: var(--font-body-family);
+    font-size: var(--name-size);
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.35);
+  }
+
+  #section-{{ section.id }} .pst-card__price {
+    font-family: var(--font-body-family);
+    font-size: var(--price-size);
+    font-weight: 400;
+    color: rgba(255,255,255,0.88);
+    margin: 0;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+
+  #section-{{ section.id }} .pst-card__placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #section-{{ section.id }} .pst-card__placeholder svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  #section-{{ section.id }} [class*="badge"],
+  #section-{{ section.id }} [class*="sale"] {
+    display: none !important;
+  }
+
+  @media (max-width: 767px) {
+    #section-{{ section.id }} {
+      --card-w: {{ section.settings.card_width_mobile }}px;
+      --card-h: {{ section.settings.card_height_mobile }}px;
+    }
+
+    #section-{{ section.id }}.pst-section {
+      padding: 52px 0 40px;
+    }
+
+    #section-{{ section.id }} .pst-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 0 24px;
+    }
+
+    #section-{{ section.id }} .pst-heading {
+      max-width: 100%;
+      font-size: clamp(28px, 8vw, 40px);
+    }
+
+    #section-{{ section.id }} .pst-subheading {
+      max-width: 100%;
+      text-align: left;
+      font-size: 14px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product Showcase Ticker",
+  "tag": "section",
+  "class": "product-showcase-ticker",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Header Text Margin"
+    },
+    {
+      "type": "range",
+      "id": "header_margin_left",
+      "label": "Margin Left",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "header_margin_right",
+      "label": "Margin Right",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "header_margin_bottom",
+      "label": "Space Below Header",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "header",
+      "content": "Card Size — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "label": "Card Width",
+      "min": 160,
+      "max": 420,
+      "step": 10,
+      "unit": "px",
+      "default": 250
+    },
+    {
+      "type": "range",
+      "id": "card_height",
+      "label": "Card Height",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 350
+    },
+    {
+      "type": "header",
+      "content": "Card Size — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "card_width_mobile",
+      "label": "Card Width (mobile)",
+      "min": 120,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "card_height_mobile",
+      "label": "Card Height (mobile)",
+      "min": 160,
+      "max": 420,
+      "step": 10,
+      "unit": "px",
+      "default": 280
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "image_picker", "id": "fallback_image", "label": "Fallback Image" },
+        { "type": "text", "id": "custom_name", "label": "Custom Name", "default": "Signature Piece" },
+        { "type": "text", "id": "custom_price", "label": "Custom Price", "default": "₱2,500" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Showcase Ticker",
+      "blocks": [
+        { "type": "product", "settings": { "custom_name": "Pearl Drop", "custom_price": "₱2,800" } },
+        { "type": "product", "settings": { "custom_name": "Gold Hoop", "custom_price": "₱2,800" } },
+        { "type": "product", "settings": { "custom_name": "Charm Bracelet", "custom_price": "₱2,800" } },
+        { "type": "product", "settings": { "custom_name": "Layered Necklace", "custom_price": "₱2,800" } },
+        { "type": "product", "settings": { "custom_name": "Statement Ring", "custom_price": "₱2,800" } },
+        { "type": "product", "settings": { "custom_name": "Stud Earrings", "custom_price": "₱2,800" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

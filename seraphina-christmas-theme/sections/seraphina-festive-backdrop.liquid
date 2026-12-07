@@ -1,0 +1,124 @@
+{%- comment -%}
+  Seraphina — Festive backdrop
+  A garland wire with lights across the top of the page and optional falling
+  snow. Purely decorative: aria-hidden, pointer-events:none, and the snow
+  animation is skipped entirely for prefers-reduced-motion.
+
+  Add it as the FIRST section on the home page so the garland sits above the hero.
+{%- endcomment -%}
+
+<style>
+  #sera-backdrop-{{ section.id }} {
+    position: relative;
+    height: {{ section.settings.height }}px;
+    overflow: hidden;
+    background: {{ section.settings.background }};
+    pointer-events: none;
+  }
+
+  #sera-backdrop-{{ section.id }} .sera-garland-wire {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    width: 100%;
+    height: 22px;
+  }
+
+  #sera-backdrop-{{ section.id }} .sera-garland {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    display: flex;
+    justify-content: space-around;
+    padding-inline: 2%;
+  }
+
+  #sera-backdrop-{{ section.id }} .sera-garland i {
+    display: block;
+    width: 9px;
+    height: 9px;
+    margin-top: var(--y, 14px);
+    border-radius: 50%;
+    background: var(--bulb, #ffd166);
+    box-shadow:
+      0 0 8px 2px var(--bulb, #ffd166),
+      0 0 18px 6px rgb(255 209 102 / 35%);
+    animation: sera-twinkle-{{ section.id }} 3s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  #sera-backdrop-{{ section.id }} .sera-garland i:nth-child(3n) {
+    --bulb: #ff5a5f;
+    --y: 20px;
+  }
+
+  #sera-backdrop-{{ section.id }} .sera-garland i:nth-child(3n + 1) {
+    --bulb: #ffe9b0;
+    --y: 12px;
+  }
+
+  @keyframes sera-twinkle-{{ section.id }} {
+    0%, 100% { opacity: 0.45; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+
+  #sera-backdrop-{{ section.id }} .sera-snow-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #sera-backdrop-{{ section.id }} .sera-garland i {
+      animation: none;
+      opacity: 0.9;
+    }
+    #sera-backdrop-{{ section.id }} .sera-snow-layer { display: none; }
+  }
+</style>
+
+<div id="sera-backdrop-{{ section.id }}" class="sera-backdrop" aria-hidden="true">
+  <svg class="sera-garland-wire" viewBox="0 0 1200 22" preserveAspectRatio="none">
+    <path
+      d="M0 4 Q 300 22 600 8 T 1200 6"
+      fill="none"
+      stroke="rgba(232,207,160,.5)"
+      stroke-width="1.5"
+    />
+  </svg>
+
+  <div class="sera-garland">
+    {%- for i in (1..20) -%}
+      <i style="--delay: {{ forloop.index | times: 0.15 }}s"></i>
+    {%- endfor -%}
+  </div>
+
+  {%- if section.settings.snow -%}
+    <canvas class="sera-snow-layer" data-sera-snow data-sera-density="{{ section.settings.snow_density }}"></canvas>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Seraphina Festive Backdrop",
+  "tag": "section",
+  "class": "seraphina-backdrop-section",
+  "settings": [
+    { "type": "range", "id": "height", "label": "Height", "min": 40, "max": 260, "step": 10, "unit": "px", "default": 80 },
+    { "type": "color", "id": "background", "label": "Background", "default": "#6b0f1a" },
+    { "type": "checkbox", "id": "snow", "label": "Falling snow", "default": true },
+    {
+      "type": "range",
+      "id": "snow_density",
+      "label": "Snow density",
+      "min": 20,
+      "max": 120,
+      "step": 10,
+      "default": 60,
+      "info": "Automatically halved on small screens and disabled for reduced-motion users."
+    }
+  ],
+  "presets": [{ "name": "Seraphina Festive Backdrop" }]
+}
+{% endschema %}

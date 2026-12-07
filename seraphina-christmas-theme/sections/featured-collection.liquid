@@ -1,0 +1,292 @@
+{% comment %}
+  Collection Banner Grid — Missoma Style
+  sections/collection-banner.liquid
+{% endcomment %}
+
+<style>
+  .cb-section {
+    background: #f8f3dd;
+    padding: {{ section.settings.padding_top }}px {{ section.settings.side_margin }}px {{ section.settings.padding_bottom }}px;
+  }
+
+  .cb-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+  }
+
+  .cb-card {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    overflow: hidden;
+    aspect-ratio: unset;
+    height: {{ section.settings.card_height }}px;
+    background: #e8e0d5;
+    cursor: pointer;
+    border-radius: {{ section.settings.card_radius }}px;
+  }
+
+  .cb-card__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+
+  .cb-card:hover .cb-card__img {
+    transform: scale(1.04);
+  }
+
+  .cb-card__placeholder {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #e8e0d5, #c9b8a8);
+  }
+
+  .cb-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,0) 40%,
+      rgba(0,0,0,0.45) 100%
+    );
+    z-index: 1;
+  }
+
+  .cb-card__body {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 24px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cb-card__title {
+    font-family: var(--font-heading-family);
+    font-size: clamp(22px, 3vw, 38px);
+    font-weight: 300;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .cb-card__link {
+    display: inline-block;
+    font-family: var(--font-body-family);
+    font-size: 13px;
+    font-weight: 400;
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: text-decoration 0.2s ease, opacity 0.2s ease;
+    width: fit-content;
+  }
+
+  .cb-card:hover .cb-card__link {
+    text-decoration: none;
+    opacity: 0.8;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 767px) {
+    .cb-section {
+      padding: 0;
+    }
+
+    .cb-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+
+    .cb-card {
+      height: {{ section.settings.card_height_mobile }}px;
+      border-radius: 0;
+    }
+
+    .cb-card__body {
+      padding: 16px 14px;
+    }
+
+    .cb-card__title {
+      font-size: clamp(16px, 5vw, 22px);
+    }
+
+    .cb-card__link {
+      font-size: 11px;
+    }
+  }
+</style>
+
+<section class="cb-section">
+  <div class="cb-grid">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'banner' -%}
+        {%- assign col = block.settings.collection -%}
+        <a class="cb-card"
+          href="{% if col != blank %}{{ col.url }}{% elsif block.settings.link != blank %}{{ block.settings.link }}{% else %}#{% endif %}"
+          {{ block.shopify_attributes }}>
+
+          {%- if col != blank and col.featured_image -%}
+            <img class="cb-card__img"
+              src="{{ col.featured_image | image_url: width: 1400 }}"
+              alt="{{ col.title }}"
+              loading="lazy">
+          {%- elsif block.settings.image != blank -%}
+            <img class="cb-card__img"
+              src="{{ block.settings.image | image_url: width: 1400 }}"
+              alt="{{ block.settings.title }}"
+              loading="lazy">
+          {%- else -%}
+            <div class="cb-card__placeholder"></div>
+          {%- endif -%}
+
+          <div class="cb-card__overlay"></div>
+
+          <div class="cb-card__body">
+            <h3 class="cb-card__title">
+              {{ block.settings.title | default: col.title }}
+            </h3>
+            {%- if block.settings.cta_label != blank -%}
+              <span class="cb-card__link">{{ block.settings.cta_label }}</span>
+            {%- endif -%}
+          </div>
+
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Banner Grid",
+  "tag": "section",
+  "class": "collection-banner-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "card_height",
+      "label": "Card Height (desktop)",
+      "min": 200,
+      "max": 700,
+      "step": 20,
+      "unit": "px",
+      "default": 420
+    },
+    {
+      "type": "range",
+      "id": "side_margin",
+      "label": "Side Margin (desktop)",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top (desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom (desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card Corner Radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Layout — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "card_height_mobile",
+      "label": "Card Height (mobile)",
+      "min": 120,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 220
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom Image (overrides collection image)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom Link (if no collection)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Necklaces"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Shop Link Text",
+          "default": "Shop Necklaces"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Banner Grid",
+      "blocks": [
+        { "type": "banner", "settings": { "title": "Necks Best Thing", "cta_label": "Shop Necklaces" } },
+        { "type": "banner", "settings": { "title": "Play It By Ear", "cta_label": "Shop Earrings" } },
+        { "type": "banner", "settings": { "title": "Brace Yourself", "cta_label": "Shop Bracelets" } },
+        { "type": "banner", "settings": { "title": "New Arrivals", "cta_label": "Shop New" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

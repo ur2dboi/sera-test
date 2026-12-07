@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "xmas_edit": {
+      "type": "seraphina-christmas-edit",
+      "settings": {}
+    },
+    "gift_finder": {
+      "type": "seraphina-gift-finder",
+      "settings": {
+        "eyebrow": "Christmas Picks",
+        "heading": "Gift-Ready Treasures"
+      }
+    },
+    "guarantees": {
+      "type": "seraphina-guarantee",
+      "settings": {}
+    }
+  },
+  "order": [
+    "xmas_edit",
+    "gift_finder",
+    "guarantees"
+  ]
+}

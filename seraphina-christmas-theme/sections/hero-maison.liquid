@@ -1,0 +1,628 @@
+{% comment %}
+  Hero Section - Mobile Optimized
+  sections/hero-maison.liquid
+{% endcomment %}
+
+<style>
+  .mn-hero-wrapper {
+    background-color: #f8f3dd;
+    padding: 16px {{ section.settings.hero_margin }}px;
+  }
+
+  .mn-hero {
+    position: relative;
+    width: 100%;
+    height: {{ section.settings.hero_height }}vh;
+    min-height: 500px;
+    overflow: hidden;
+    border-radius: 20px;
+  }
+
+  .mn-hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+  }
+
+  .mn-hero__bg-placeholder {
+    position: absolute;
+    inset: 0;
+    background: #4a5240;
+  }
+
+  .mn-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,{{ section.settings.contrast_top | divided_by: 100.0 }}) 0%,
+      rgba(0,0,0,0.05) 35%,
+      rgba(0,0,0,{{ section.settings.contrast_bottom | divided_by: 100.0 }}) 100%
+    );
+    z-index: 1;
+  }
+
+  /* ── Title Block ── */
+  .mn-hero__top-left {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    text-align: {{ section.settings.title_align }};
+    padding: 0 48px;
+
+    {%- if section.settings.title_position == 'top' -%}
+      top: 40px;
+    {%- elsif section.settings.title_position == 'middle' -%}
+      top: 50%;
+      transform: translateY(-50%);
+    {%- else -%}
+      bottom: 48px;
+    {%- endif -%}
+  }
+
+  .mn-hero__title {
+    font-family: var(--font-heading-family);
+    font-size: clamp(60px, 10vw, 140px);
+    font-weight: 700;
+    color: #fefff5;
+    line-height: 0.95;
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+    text-align: {{ section.settings.title_align }};
+  }
+
+  .mn-hero__subtitle {
+    font-family: var(--font-body-family);
+    font-size: clamp(11px, 1.2vw, 14px);
+    font-weight: 400;
+    color: #fefff5;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin: 0;
+    text-align: {{ section.settings.title_align }};
+    display: block;
+  }
+
+  /* ── Product Card ── */
+  .mn-hero__product-card {
+    position: absolute;
+    top: 40px;
+    right: 48px;
+    z-index: 2;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 12px;
+    width: 200px;
+    text-decoration: none;
+    display: block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .mn-hero__product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+
+  .mn-hero__product-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+  }
+
+  .mn-hero__product-img-placeholder {
+    width: 100%;
+    height: 140px;
+    background: #f0ede8;
+    border-radius: 8px;
+  }
+
+  .mn-hero__product-name {
+    font-family: var(--font-body-family);
+    font-size: 11px;
+    font-weight: 600;
+    color: #141414;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 10px 0 8px;
+  }
+
+  .mn-hero__product-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ededed;
+    border-radius: 30px;
+    padding: 5px 12px;
+    font-family: var(--font-body-family);
+    font-size: 11px;
+    font-weight: 500;
+    color: #141414;
+    letter-spacing: 0.05em;
+  }
+
+  .mn-hero__product-tag svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  /* ── Collection Info Block ── */
+  .mn-hero__bottom-left {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    text-align: {{ section.settings.collection_align }};
+    padding: 0 48px;
+
+    {%- if section.settings.collection_position == 'top' -%}
+      top: 40px;
+    {%- elsif section.settings.collection_position == 'middle' -%}
+      top: 50%;
+      transform: translateY(-50%);
+    {%- else -%}
+      bottom: 160px;
+    {%- endif -%}
+  }
+
+  .mn-hero__collection-title {
+    font-family: var(--font-heading-family);
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    color: #fefff5;
+    line-height: 1.1;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+    text-align: {{ section.settings.collection_align }};
+  }
+
+  .mn-hero__collection-desc {
+    font-family: var(--font-body-family);
+    font-size: clamp(13px, 1.2vw, 15px);
+    font-weight: 300;
+    color: rgba(254,255,245,0.85);
+    line-height: 1.6;
+    margin: 0;
+    text-align: {{ section.settings.collection_align }};
+  }
+
+  /* ── Category Cards ── */
+  .mn-hero__categories {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+    z-index: 2;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .mn-hero__cat-card {
+    position: relative;
+    width: 160px;
+    height: 120px;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    display: block;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .mn-hero__cat-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .mn-hero__cat-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .mn-hero__cat-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #3a3a3a;
+  }
+
+  .mn-hero__cat-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.1) 100%);
+  }
+
+  .mn-hero__cat-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-family: var(--font-body-family);
+    font-size: 11px;
+    font-weight: 600;
+    color: #fefff5;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  /* ════════════════════════════
+     MOBILE
+  ════════════════════════════ */
+  @media (max-width: 767px) {
+    .mn-hero-wrapper {
+      padding: 12px 12px;
+    }
+
+    .mn-hero {
+      border-radius: 14px;
+      height: 75svh;
+      min-height: 480px;
+    }
+
+    .mn-hero__top-left {
+      padding: 0 20px;
+      {%- if section.settings.title_position == 'top' -%}
+        top: 24px;
+        transform: none;
+      {%- elsif section.settings.title_position == 'middle' -%}
+        top: 50%;
+        transform: translateY(-50%);
+      {%- else -%}
+        bottom: 40px;
+        top: auto;
+        transform: none;
+      {%- endif -%}
+    }
+
+    .mn-hero__title {
+      font-size: clamp(40px, 12vw, 60px);
+      margin-bottom: 6px;
+    }
+
+    .mn-hero__subtitle {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+    }
+
+    .mn-hero__product-card {
+      display: none;
+    }
+
+    .mn-hero__bottom-left {
+      padding: 0 20px;
+      {%- if section.settings.collection_position == 'top' -%}
+        top: 24px;
+        transform: none;
+      {%- elsif section.settings.collection_position == 'middle' -%}
+        top: 50%;
+        transform: translateY(-50%);
+      {%- else -%}
+        bottom: 120px;
+        top: auto;
+        transform: none;
+      {%- endif -%}
+    }
+
+    .mn-hero__collection-title {
+      font-size: clamp(22px, 7vw, 34px);
+      margin-bottom: 8px;
+    }
+
+    .mn-hero__collection-desc {
+      font-size: 12px;
+    }
+
+    .mn-hero__categories {
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      gap: 8px;
+    }
+
+    .mn-hero__cat-card {
+      flex: 1;
+      width: auto;
+      height: 90px;
+      border-radius: 10px;
+    }
+
+    .mn-hero__cat-label {
+      top: 8px;
+      left: 8px;
+      font-size: 9px;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .mn-hero {
+      height: 70svh;
+    }
+
+    .mn-hero__title {
+      font-size: 38px;
+    }
+
+    .mn-hero__cat-card {
+      height: 80px;
+    }
+  }
+</style>
+
+<div class="mn-hero-wrapper">
+  <div class="mn-hero">
+
+    {%- if section.settings.bg_image != blank -%}
+      <img
+        class="mn-hero__bg"
+        src="{{ section.settings.bg_image | image_url: width: 2400 }}"
+        alt="{{ section.settings.bg_image.alt | default: section.settings.title }}"
+        loading="eager"
+        fetchpriority="high"
+      >
+    {%- else -%}
+      <div class="mn-hero__bg-placeholder"></div>
+    {%- endif -%}
+
+    <div class="mn-hero__overlay"></div>
+
+    <!-- Title -->
+    <div class="mn-hero__top-left">
+      <h1 class="mn-hero__title">{{ section.settings.title }}</h1>
+      <p class="mn-hero__subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+
+    <!-- Featured Product Card (desktop only) -->
+    {%- if section.settings.product_link != blank -%}
+    <a class="mn-hero__product-card" href="{{ section.settings.product_link }}">
+      {%- if section.settings.product_image != blank -%}
+        <img class="mn-hero__product-img"
+          src="{{ section.settings.product_image | image_url: width: 400 }}"
+          alt="{{ section.settings.product_name }}">
+      {%- else -%}
+        <div class="mn-hero__product-img-placeholder"></div>
+      {%- endif -%}
+      <p class="mn-hero__product-name">{{ section.settings.product_name }}</p>
+      <span class="mn-hero__product-tag">
+        {{ section.settings.product_tag }}
+        <svg viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 9L9 1M9 1H3M9 1V7" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </a>
+    {%- endif -%}
+
+    <!-- Collection Info -->
+    <div class="mn-hero__bottom-left">
+      <h3 class="mn-hero__collection-title">{{ section.settings.collection_title }}</h3>
+      <p class="mn-hero__collection-desc">{{ section.settings.collection_desc }}</p>
+    </div>
+
+    <!-- Category Cards -->
+    <div class="mn-hero__categories">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'category' -%}
+          <a class="mn-hero__cat-card" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <img class="mn-hero__cat-img"
+                src="{{ block.settings.image | image_url: width: 400 }}"
+                alt="{{ block.settings.label }}"
+                loading="lazy">
+            {%- else -%}
+              <div class="mn-hero__cat-img-placeholder"></div>
+            {%- endif -%}
+            <div class="mn-hero__cat-overlay"></div>
+            <p class="mn-hero__cat-label">{{ block.settings.label }}</p>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero Maison",
+  "tag": "section",
+  "class": "hero-maison-section",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "range",
+      "id": "contrast_top",
+      "label": "Contrast — Top",
+      "info": "Darkness of overlay sa taas ng image",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "contrast_bottom",
+      "label": "Contrast — Bottom",
+      "info": "Darkness of overlay sa baba ng image",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "hero_height",
+      "label": "Hero Height (desktop)",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "hero_margin",
+      "label": "Side Margin (desktop)",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Title"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Main Title",
+      "default": "Serafina Treasure"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Modern Jewelry House"
+    },
+    {
+      "type": "select",
+      "id": "title_position",
+      "label": "Title Position",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "middle", "label": "Middle" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "select",
+      "id": "title_align",
+      "label": "Title Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Collection Info"
+    },
+    {
+      "type": "text",
+      "id": "collection_title",
+      "label": "Collection Title",
+      "default": "2026 Serafina Collection"
+    },
+    {
+      "type": "text",
+      "id": "collection_desc",
+      "label": "Collection Description",
+      "default": "A seasonal edit shaped by fluid lines, warm palettes, and understated luxury"
+    },
+    {
+      "type": "select",
+      "id": "collection_position",
+      "label": "Collection Info Position",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "middle", "label": "Middle" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "bottom"
+    },
+    {
+      "type": "select",
+      "id": "collection_align",
+      "label": "Collection Info Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Featured Product (Desktop Only)"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product Image"
+    },
+    {
+      "type": "text",
+      "id": "product_name",
+      "label": "Product Name",
+      "default": "Rosso Pearl"
+    },
+    {
+      "type": "text",
+      "id": "product_tag",
+      "label": "Product Tag",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "product_link",
+      "label": "Product Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Card",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category Image"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Category Label",
+          "default": "Earrings"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Category Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Maison",
+      "blocks": [
+        { "type": "category", "settings": { "label": "Earrings" } },
+        { "type": "category", "settings": { "label": "Rings" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

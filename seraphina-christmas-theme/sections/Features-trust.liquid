@@ -1,0 +1,220 @@
+{% comment %}
+  Features / Trust Badges Section
+  sections/features-trust.liquid
+{% endcomment %}
+
+<style>
+  .ft-section {
+    background: #f8f3dd;
+    padding: 60px 20px;
+  }
+
+  .ft-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ft-item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 24px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .ft-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+  }
+
+  .ft-item__icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+
+  .ft-item__icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .ft-item__title {
+    font-family: var(--font-heading-family);
+    font-size: 18px;
+    font-weight: 700;
+    color: #141414;
+    margin: 0;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .ft-item__desc {
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    font-weight: 300;
+    color: #888;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 767px) {
+    .ft-section { padding: 48px 16px; }
+    .ft-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .ft-item {
+      padding: 20px 18px;
+      gap: 10px;
+    }
+    .ft-item__icon { width: 36px; height: 36px; }
+    .ft-item__title { font-size: 15px; }
+    .ft-item__desc { font-size: 13px; }
+  }
+
+  @media (max-width: 390px) {
+    .ft-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<section class="ft-section">
+  <div class="ft-grid">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'feature' -%}
+        <div class="ft-item" {{ block.shopify_attributes }}>
+
+          <div class="ft-item__icon">
+            {%- case block.settings.icon -%}
+              {%- when 'certified' -%}
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2l2.4 2.4 3.2-.8.8 3.2L21 9l-2.6 2 .6 3.2-3 1-1 3-3-1-3 1-1-3-3-1 .6-3.2L3 9l2.6-2.2.8-3.2 3.2.8L12 2z" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 12l2 2 4-4" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              {%- when 'secure' -%}
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 12l2 2 4-4" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              {%- when 'shipping' -%}
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="5.5" cy="18.5" r="2.5" stroke="#141414" stroke-width="1.5"/>
+                  <circle cx="18.5" cy="18.5" r="2.5" stroke="#141414" stroke-width="1.5"/>
+                </svg>
+              {%- when 'returns' -%}
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M3 3v5h5" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              {%- when 'heart' -%}
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              {%- when 'star' -%}
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              {%- else -%}
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12" cy="12" r="10" stroke="#141414" stroke-width="1.5"/>
+                  <path d="M12 8v4M12 16h.01" stroke="#141414" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+            {%- endcase -%}
+          </div>
+
+          <p class="ft-item__title">{{ block.settings.title }}</p>
+          <p class="ft-item__desc">{{ block.settings.description }}</p>
+
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Features Trust",
+  "tag": "section",
+  "class": "features-trust-section",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "certified", "label": "Certified ✓" },
+            { "value": "secure", "label": "Secure 🛡" },
+            { "value": "shipping", "label": "Shipping 🚚" },
+            { "value": "returns", "label": "Returns ↩" },
+            { "value": "heart", "label": "Heart ♥" },
+            { "value": "star", "label": "Star ★" }
+          ],
+          "default": "certified"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Certified"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Available certificates of authenticity"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Features Trust",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "certified",
+            "title": "Certified",
+            "description": "Every piece comes with a certificate of authenticity"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "secure",
+            "title": "Secure",
+            "description": "Safe and trusted shopping since day one"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "shipping",
+            "title": "Free Shipping",
+            "description": "Complimentary nationwide delivery on all orders"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "returns",
+            "title": "Easy Returns",
+            "description": "Hassle-free return policy within 30 days"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

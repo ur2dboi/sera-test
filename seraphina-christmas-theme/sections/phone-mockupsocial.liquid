@@ -1,0 +1,411 @@
+{% comment %}
+  Phone Mockup Social Section
+  sections/phone-mockup-social.liquid
+{% endcomment %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+  .pm-section-wrapper {
+    background: #f8f3dd;
+  }
+
+  .pm-section {
+    padding: {{ section.settings.padding_top }}px 40px {{ section.settings.padding_bottom }}px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .pm-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .pm-headline {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 300;
+    color: #141414;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  .pm-body {
+    font-family: var(--font-body-family);
+    font-size: clamp(14px, 1.2vw, 17px);
+    font-weight: 300;
+    color: #888;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .pm-socials {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pm-social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    background: transparent;
+    border: 1px solid #e0e0e0;
+    color: #141414;
+    text-decoration: none;
+    font-family: var(--font-body-family);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: background 0.2s ease, transform 0.2s ease;
+    width: fit-content;
+  }
+
+  .pm-social-link:hover {
+    background: #f0ede8;
+    transform: translateY(-2px);
+  }
+
+  .pm-social-link__icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .pm-right {
+    flex: 0 0 auto;
+    width: 245px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .pm-right__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .pm-phone {
+    position: relative;
+    width: 245px;
+    height: 500px;
+  }
+
+  .pm-phone__frame {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .pm-phone__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+  }
+
+  .pm-phone__screen {
+    position: absolute;
+    top: 1.5%;
+    left: 4.5%;
+    right: 4.5%;
+    bottom: 1.5%;
+    z-index: 1;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #111;
+  }
+
+  .pm-phone__screen img,
+  .pm-phone__screen video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 28px;
+  }
+
+  .pm-sound-btn {
+    position: absolute;
+    bottom: 22px;
+    right: 18px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+    outline: none;
+    padding: 0;
+  }
+
+  .pm-sound-btn:hover {
+    background: rgba(0, 0, 0, 0.65);
+    transform: scale(1.08);
+  }
+
+  .pm-sound-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: #ffffff;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  @media (max-width: 767px) {
+    .pm-section {
+      flex-direction: column-reverse;
+      align-items: center;
+      padding: 52px 20px;
+      gap: 40px;
+    }
+
+    .pm-left { width: 100%; }
+    .pm-right { width: 200px; }
+
+    .pm-phone {
+      width: 200px;
+      height: 410px;
+    }
+
+    .pm-headline { font-size: clamp(28px, 8vw, 40px); }
+    .pm-body { font-size: 14px; }
+
+    .pm-socials {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+</style>
+
+<div class="pm-section-wrapper">
+  <div class="pm-section">
+
+    <div class="pm-left">
+      <h2 class="pm-headline">{{ section.settings.headline }}</h2>
+      {%- if section.settings.body != blank -%}
+        <p class="pm-body">{{ section.settings.body }}</p>
+      {%- endif -%}
+
+      <div class="pm-socials">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'social' -%}
+            {%- if block.settings.url != blank -%}
+              <a class="pm-social-link"
+                href="{{ block.settings.url }}"
+                target="_blank"
+                rel="noopener"
+                aria-label="{{ block.settings.label }}"
+                {{ block.shopify_attributes }}>
+                {%- if block.settings.icon != blank -%}
+                  <img class="pm-social-link__icon"
+                    src="{{ block.settings.icon | image_url: width: 60 }}"
+                    alt="{{ block.settings.label }}"
+                    width="22"
+                    height="22">
+                {%- endif -%}
+                {{ block.settings.label }}
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="pm-right">
+      <div class="pm-right__inner">
+        <div class="pm-phone">
+
+          <div class="pm-phone__screen">
+            {%- if section.settings.screen_video != blank -%}
+              {%- assign video_el_id = 'pm-video-' | append: section.id -%}
+              {{
+                section.settings.screen_video | video_tag:
+                  autoplay: true,
+                  loop: true,
+                  muted: true,
+                  playsinline: true,
+                  id: video_el_id
+              }}
+            {%- elsif section.settings.screen_image != blank -%}
+              <img
+                src="{{ section.settings.screen_image | image_url: width: 600 }}"
+                alt="Phone screen"
+                loading="lazy">
+            {%- endif -%}
+          </div>
+
+          {%- if section.settings.screen_video != blank -%}
+            <button
+              class="pm-sound-btn"
+              id="pm-sound-btn-{{ section.id }}"
+              aria-label="Unmute video"
+              type="button">
+              <svg id="pm-icon-{{ section.id }}" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+              </svg>
+            </button>
+          {%- endif -%}
+
+          <div class="pm-phone__frame">
+            <img
+              src="https://framerusercontent.com/images/H2xOBKfRU2M06U4j9LF5WN8z6pA.png"
+              alt="iPhone frame"
+              loading="lazy">
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{%- if section.settings.screen_video != blank -%}
+<script>
+  (function () {
+    var btn  = document.getElementById('pm-sound-btn-{{ section.id }}');
+    var vid  = document.getElementById('pm-video-{{ section.id }}');
+    var icon = document.getElementById('pm-icon-{{ section.id }}');
+
+    if (!btn || !vid) return;
+
+    var mutedPath = 'M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z';
+    var soundPath = 'M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z';
+
+    btn.addEventListener('click', function () {
+      vid.muted = !vid.muted;
+      icon.querySelector('path').setAttribute('d', vid.muted ? mutedPath : soundPath);
+      btn.setAttribute('aria-label', vid.muted ? 'Unmute video' : 'Mute video');
+
+      if (!vid.muted && vid.paused) {
+        vid.play().catch(function () {
+          vid.muted = true;
+          icon.querySelector('path').setAttribute('d', mutedPath);
+        });
+      }
+    });
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Phone Mockup Social",
+  "tag": "section",
+  "class": "phone-mockup-social-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Follow Us on Social Media"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body Text",
+      "default": "Stay connected for daily updates, new arrivals, and styling inspiration."
+    },
+    {
+      "type": "header",
+      "content": "Phone Screen"
+    },
+    {
+      "type": "video",
+      "id": "screen_video",
+      "label": "Screen Video (upload)"
+    },
+    {
+      "type": "image_picker",
+      "id": "screen_image",
+      "label": "Screen Image (if no video)"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "social",
+      "name": "Social Link",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon Image"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Instagram"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Phone Mockup Social",
+      "blocks": [
+        { "type": "social", "settings": { "label": "Instagram" } },
+        { "type": "social", "settings": { "label": "TikTok" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,635 @@
+{% comment %}
+  FAQ Accordion Section — Framer-inspired style
+  sections/faq-accordion.liquid
+{% endcomment %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  .faq2-wrapper {
+    background: {{ section.settings.page_bg }};
+    width: 100%;
+    padding: {{ section.settings.padding_top }}px 20px {{ section.settings.padding_bottom }}px;
+    box-sizing: border-box;
+  }
+
+  .faq2-card {
+    position: relative;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 32px;
+    border: 1px solid #e5e7eb;
+    padding: 56px 56px 64px;
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    gap: 60px;
+    align-items: flex-start;
+  }
+
+  .faq2-watermark {
+    position: absolute;
+    bottom: 40px;
+    left: 48px;
+    font-family: 'Figtree', sans-serif;
+    font-size: clamp(120px, 18vw, 240px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    background: linear-gradient(180deg, rgba(210, 214, 219, 0) 0%, rgb(210, 214, 219) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0.63;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .faq2-left {
+    flex: 0 0 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+    padding-top: 8px;
+  }
+
+  .faq2-label {
+    font-family: 'Figtree', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    margin: 0 0 4px;
+  }
+
+  .faq2-heading {
+    font-family: 'Figtree', sans-serif;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    background: linear-gradient(180deg, #111927 0%, #6c737f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+  }
+
+  .faq2-subtext {
+    font-family: 'Figtree', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: #384250;
+    margin: 4px 0 0;
+  }
+
+  .faq2-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .faq2-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    color: #29303d;
+    text-decoration: none;
+    font-family: 'Figtree', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    width: fit-content;
+  }
+
+  .faq2-contact-link:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transform: translateY(-1px);
+  }
+
+  .faq2-contact-link svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: #6b7280;
+  }
+
+  .faq2-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+
+  .faq2-item {
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .faq2-item:first-child {
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .faq2-question {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 4px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .faq2-number {
+    font-family: 'Figtree', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #9ca3af;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    width: 24px;
+    transition: color 0.2s ease;
+  }
+
+  .faq2-question h3 {
+    font-family: 'Figtree', sans-serif;
+    font-size: {{ section.settings.question_size }}px;
+    font-weight: 600;
+    color: #111927;
+    line-height: 1.4;
+    margin: 0;
+    flex: 1;
+    transition: color 0.2s ease;
+  }
+
+  .faq2-chevron {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    color: #9ca3af;
+  }
+
+  .faq2-chevron svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
+
+  .faq2-answer-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity           0.28s ease;
+    opacity: 0;
+  }
+
+  .faq2-answer-inner {
+    overflow: hidden;
+  }
+
+  .faq2-answer {
+    padding: 0 4px 22px 40px;
+    font-family: 'Figtree', sans-serif;
+    font-size: {{ section.settings.answer_size }}px;
+    font-weight: 400;
+    color: #384250;
+    line-height: 1.7;
+  }
+
+  .faq2-answer p { margin: 0 0 0.75em; }
+  .faq2-answer p:last-child { margin-bottom: 0; }
+
+  .faq2-item.is-open .faq2-answer-wrap {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq2-item.is-open .faq2-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq2-item.is-open .faq2-question h3 {
+    color: {{ section.settings.question_active_color }};
+  }
+
+  .faq2-item.is-open .faq2-number {
+    color: {{ section.settings.question_active_color }};
+  }
+
+  @media (max-width: 767px) {
+    .faq2-wrapper {
+      padding: {{ section.settings.padding_top | times: 0.65 | round }}px 12px {{ section.settings.padding_bottom | times: 0.65 | round }}px;
+    }
+
+    .faq2-card {
+      flex-direction: column;
+      padding: 36px 24px 48px;
+      gap: 36px;
+      border-radius: 20px;
+    }
+
+    .faq2-left {
+      flex: none;
+      width: 100%;
+    }
+
+    .faq2-watermark {
+      font-size: 100px;
+      bottom: 16px;
+      left: 24px;
+    }
+
+    .faq2-answer {
+      padding-left: 32px;
+      font-size: {{ section.settings.answer_size | minus: 1 }}px;
+    }
+
+    .faq2-question h3 {
+      font-size: {{ section.settings.question_size | minus: 1 }}px;
+    }
+  }
+</style>
+
+<div class="faq2-wrapper" id="faq2-{{ section.id }}">
+  <div class="faq2-card">
+
+    <div class="faq2-watermark" aria-hidden="true">FAQ</div>
+
+    <div class="faq2-left">
+      {%- if section.settings.label != blank -%}
+        <p class="faq2-label">{{ section.settings.label }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="faq2-heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.subtext != blank -%}
+        <p class="faq2-subtext">{{ section.settings.subtext }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.contact_email != blank or section.settings.contact_phone != blank -%}
+        <div class="faq2-contacts">
+          {%- if section.settings.contact_email != blank -%}
+            <a class="faq2-contact-link" href="mailto:{{ section.settings.contact_email }}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              {{ section.settings.contact_email }}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.contact_phone != blank -%}
+            <a class="faq2-contact-link" href="tel:{{ section.settings.contact_phone }}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6.53 6.53l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              {{ section.settings.contact_phone }}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="faq2-right" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'faq_item' -%}
+          {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
+          <div
+            class="faq2-item{% if section.settings.open_first and forloop.first %} is-open{% endif %}"
+            role="listitem"
+            {{ block.shopify_attributes }}>
+
+            <div
+              class="faq2-question"
+              role="button"
+              tabindex="0"
+              aria-expanded="{% if section.settings.open_first and forloop.first %}true{% else %}false{% endif %}"
+              aria-controls="faq2-answer-{{ block.id }}">
+              <span class="faq2-number" aria-hidden="true">{{ num }}</span>
+              <h3>{{ block.settings.question }}</h3>
+              <div class="faq2-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </div>
+            </div>
+
+            <div
+              class="faq2-answer-wrap"
+              id="faq2-answer-{{ block.id }}"
+              role="region">
+              <div class="faq2-answer-inner">
+                <div class="faq2-answer">
+                  {{ block.settings.answer }}
+                </div>
+              </div>
+            </div>
+
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+{%- if section.settings.enable_schema -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'faq_item' -%}
+            {
+              "@type": "Question",
+              "name": {{ block.settings.question | json }},
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": {{ block.settings.answer | strip_html | json }}
+              }
+            }{% unless forloop.last %},{% endunless %}
+          {%- endif -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+<script>
+  (function () {
+    function initFAQ() {
+      var wrapper = document.getElementById('faq2-{{ section.id }}');
+      if (!wrapper) return;
+
+      var items = wrapper.querySelectorAll('.faq2-item');
+
+      items.forEach(function (item) {
+        var btn = item.querySelector('.faq2-question');
+        if (!btn || btn.dataset.faqInit) return;
+        btn.dataset.faqInit = '1';
+
+        function toggle() {
+          var isOpen = item.classList.contains('is-open');
+
+          items.forEach(function (other) {
+            if (other !== item && other.classList.contains('is-open')) {
+              other.classList.remove('is-open');
+              other.querySelector('.faq2-question').setAttribute('aria-expanded', 'false');
+            }
+          });
+
+          item.classList.toggle('is-open', !isOpen);
+          btn.setAttribute('aria-expanded', String(!isOpen));
+        }
+
+        btn.addEventListener('click', toggle);
+
+        btn.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initFAQ);
+    } else {
+      initFAQ();
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "FAQ Accordion",
+  "tag": "section",
+  "class": "faq-accordion-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Left Column"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Eyebrow Label",
+      "default": "Support"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Questions & Answers"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Have more questions? Don't hesitate to reach out to us anytime."
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Contact Email"
+    },
+    {
+      "type": "text",
+      "id": "contact_phone",
+      "label": "Contact Phone"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "page_bg",
+      "label": "Page Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "question_active_color",
+      "label": "Active Question Color",
+      "default": "#111927"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "question_size",
+      "label": "Question Font Size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "answer_size",
+      "label": "Answer Font Size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "header",
+      "content": "Behavior"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "Open First Item by Default",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_schema",
+      "label": "Enable FAQPage Schema (SEO)",
+      "info": "Adds structured data for Google rich results.",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Answer goes here.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordion",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "PRODUCT DETAILS",
+            "answer": "<p>Our jewelry is crafted from premium stainless steel and gold-plated for a lasting shine. Each piece is <strong>waterproof, tarnish-free, and hypoallergenic</strong>, making it safe for everyday wear.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "HYPOALLERGENIC PROMISE",
+            "answer": "<p>All our pieces are <strong>nickel-free and lead-free</strong>, ensuring safe wear for sensitive skin.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "CARE INSTRUCTIONS",
+            "answer": "<p>Our jewelry is designed to resist tarnish and water damage. However, for maximum longevity, store your pieces in a dry place and avoid harsh chemicals like perfumes or cleaning agents.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "MANUFACTURING",
+            "answer": "<p>Our products are manufactured both locally and globally. We carefully select our manufacturing partners to ensure our products are high quality and a fair value.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "SHIPPING & DELIVERY",
+            "answer": "<p>We will work quickly to ship your order as soon as possible. Once your order has shipped, you will receive an email with further information. Delivery times vary depending on your location but we will do our very best to deliver it in a timely manner.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "RETURN POLICY",
+            "answer": "<p>Our goal is for every customer to be totally satisfied with their purchase. If this isn't the case, let us know and we'll do our best to work with you to make it right.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "RETURNS & EXCHANGES",
+            "answer": "<p>We accept returns within <strong>30 days</strong> of delivery. Items must be unworn, in original packaging, and accompanied by proof of purchase.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "24/7 CUSTOMER SUPPORT",
+            "answer": "<p>We're here for you anytime! Our support team is available <strong>24 hours a day, 7 days a week</strong> to answer questions and assist with your order.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "SECURE PAYMENTS",
+            "answer": "<p>Your security matters to us. We accept all major payment methods through <strong>encrypted, secure checkout</strong>, so you can shop with confidence.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

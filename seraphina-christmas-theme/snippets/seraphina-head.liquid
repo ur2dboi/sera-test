@@ -1,0 +1,152 @@
+{%- comment -%}
+  Seraphina Christmas — theme-wide design layer
+  Rendered from layout/theme.liquid <head> on every page.
+
+  Scoped to our own class names (.xmas*, .gift*, .how*, .sera-*) so it cannot
+  disturb the existing Dwell/Horizon sections. All colors come from compact
+  CSS custom properties so the whole theme can be re-tinted in one place.
+
+  Loads after base.css so the cascade order is favourable.
+
+  NOTE: this deliberately ships NO global reset (no `*{margin:0}`, no `body{}`
+  overrides) and no global stylesheet. The previous static-template CSS reset
+  `*` and `body`, which would have broken the existing theme's layout. Every
+  Seraphina section now carries its own scoped `#sera-*` styles instead.
+{%- endcomment -%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&display=swap"
+  rel="stylesheet"
+>
+
+<style>
+  /* Palette bridge: our palette wins inside our own blocks only. */
+  :root {
+    --sera-red: #7a1626;
+    --sera-red-dark: #5e0f1c;
+    --sera-pine: #1b4d34;
+    --sera-pine-light: #2f6b4c;
+    --sera-gold: #c9a86a;
+    --sera-gold-light: #e8cfa0;
+    --sera-ivory: #f8f3dd;
+    --sera-ink: #2a2320;
+  }
+
+  /* ---------- Announcement / ticker Christmas accents ---------- */
+  .shopify-section:has(.announcement-ticker) .announcement-ticker__text,
+  .announcement-ticker {
+    letter-spacing: 0.08em;
+  }
+
+  /* ---------- Hero: festive framing ---------- */
+  .shopify-section:first-of-type .hero-maison {
+    position: relative;
+  }
+
+  /* ---------- Card + button polish shared by our sections ---------- */
+  .sera-section {
+    --sera-radius: 24px;
+    padding-inline: clamp(16px, 4vw, 40px);
+  }
+
+  .sera-section .sera-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Gift-card grid: mobile-first, no squeezing ---------- */
+  .sera-gift-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: clamp(24px, 4vw, 40px);
+    text-align: left;
+  }
+
+  @media (min-width: 640px) {
+    .sera-gift-cards { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1024px) {
+    .sera-gift-cards { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  }
+
+  .sera-gift-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;               /* stops long words forcing overflow */
+    background: #fff;
+    border-radius: 22px;
+    padding: clamp(20px, 3vw, 28px);
+    border-top: 5px solid var(--sera-gold);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 10%);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .sera-gift-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 36px rgb(0 0 0 / 22%);
+  }
+
+  .sera-gift-card:nth-child(2) { border-top-color: var(--sera-pine-light); }
+  .sera-gift-card:nth-child(3) { border-top-color: var(--sera-red); }
+
+  .sera-gift-card__icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: var(--sera-ivory);
+    color: var(--sera-red);
+    margin-bottom: 14px;
+  }
+
+  .sera-gift-card__icon svg { width: 25px; height: 25px; }
+
+  .sera-gift-card h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 21px;
+    line-height: 1.2;
+    color: var(--sera-pine);
+    margin: 0;
+  }
+
+  .sera-gift-card p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #6b625c;
+    margin: 8px 0 16px;
+    flex: 1;
+  }
+
+  .sera-gift-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--sera-red);
+    text-decoration: none;
+  }
+
+  .sera-gift-card__link svg { width: 15px; height: 15px; }
+
+  /* ---------- Accessibility: respect reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .sera-gift-card,
+    .sera-snow {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
