@@ -17,10 +17,17 @@
 
 <style>
   #sera-finder-{{ section.id }} {
-    --red: #7a1626;
-    --pine: #1b4d34;
+    /* same palette as .sera-xmas, so the section matches the Vercel demo */
+    --red: #8a1c2e;
+    --red-dark: #6e1423;
+    --pine: #0e2a1d;
+    --pine3: #1b4d34;
     --gold: #c9a86a;
-    --ivory: #f8f3dd;
+    --gold2: #e8cfa0;
+    --gold-dark: #a8843f;
+    --ivory: #f8f3e8;
+    --line: #e8ddc8;
+    --muted: #6b655c;
     padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
     background: {{ section.settings.background }};
   }
@@ -46,7 +53,7 @@
     font-weight: 800;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #9a7d42;
+    color: var(--gold-dark);
   }
 
   #sera-finder-{{ section.id }} .sera-kicker svg { width: 15px; height: 15px; }
@@ -63,7 +70,7 @@
     margin: 10px 0 0;
     font-size: 15px;
     line-height: 1.6;
-    color: #6b625c;
+    color: var(--muted);
   }
 
   /* ---------- Filter bar ---------- */
@@ -94,26 +101,25 @@
   #sera-finder-{{ section.id }} .sera-filters button svg { width: 15px; height: 15px; }
 
   #sera-finder-{{ section.id }} .sera-filters button[aria-pressed="true"] {
-    background: var(--pine);
-    border-color: var(--pine);
+    background: var(--pine3);
+    border-color: var(--pine3);
     color: #fff;
   }
 
-  #sera-finder-{{ section.id }} .sera-filters button[aria-pressed="true"] svg { color: #e8cfa0; }
+  #sera-finder-{{ section.id }} .sera-filters button[aria-pressed="true"] svg { color: var(--gold2); }
 
   /* ---------- Grid ---------- */
   #sera-finder-{{ section.id }} .sera-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    /* demo: .products { grid-template-columns: repeat(3, 1fr); gap: 22px } */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
   }
-
-  @media (min-width: 768px) {
-    #sera-finder-{{ section.id }} .sera-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 900px) {
+    #sera-finder-{{ section.id }} .sera-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-
-  @media (min-width: 1100px) {
-    #sera-finder-{{ section.id }} .sera-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 560px) {
+    #sera-finder-{{ section.id }} .sera-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   }
 
   #sera-finder-{{ section.id }} .sera-card {
@@ -194,7 +200,7 @@
   #sera-finder-{{ section.id }} .sera-card__meta {
     margin: 0;
     font-size: 12px;
-    color: #857a72;
+    color: var(--muted);
   }
 
   #sera-finder-{{ section.id }} .sera-card__row {
@@ -216,7 +222,7 @@
     margin-left: 5px;
     font-size: 12px;
     font-weight: 600;
-    color: #a99f98;
+    color: var(--muted);
   }
 
   #sera-finder-{{ section.id }} .sera-add {
@@ -228,7 +234,7 @@
     padding: 10px 14px;
     border: 0;
     border-radius: 999px;
-    background: var(--pine);
+    background: var(--pine3);
     color: #fff;
     font-size: 12.5px;
     font-weight: 800;
@@ -238,14 +244,14 @@
 
   #sera-finder-{{ section.id }} .sera-add svg { width: 14px; height: 14px; }
 
-  #sera-finder-{{ section.id }} .sera-add:hover { background: #14402b; }
+  #sera-finder-{{ section.id }} .sera-add:hover { background: var(--pine); }
   #sera-finder-{{ section.id }} .sera-add[disabled] { opacity: 0.6; cursor: wait; }
 
   #sera-finder-{{ section.id }} .sera-empty {
     margin: 24px 0 0;
     text-align: center;
     font-size: 14px;
-    color: #6b625c;
+    color: var(--muted);
   }
 
   #sera-finder-{{ section.id }} .sera-foot {
@@ -260,7 +266,7 @@
     min-height: 48px;
     padding: 14px 26px;
     border-radius: 999px;
-    background: var(--pine);
+    background: var(--pine3);
     color: #fff;
     font-size: 14px;
     font-weight: 700;

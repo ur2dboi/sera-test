@@ -6,8 +6,17 @@
 
 <style>
   #sera-guar-{{ section.id }} {
-    --pine: #1b4d34;
+    /* demo palette, so the strip reads as part of the same design */
+    --pine: #0e2a1d;
+    --pine3: #1b4d34;
+    --gold: #c9a86a;
     --gold-light: #e8cfa0;
+    --gold-dark: #a8843f;
+    --red: #8a1c2e;
+    --ivory: #f8f3e8;
+    --line: #e8ddc8;
+    --muted: #6b655c;
+    --shadow-sm: 0 10px 28px rgba(14, 42, 29, 0.1);
     padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
     background: {{ section.settings.background }};
   }
@@ -18,14 +27,18 @@
     padding-inline: clamp(16px, 4vw, 40px);
   }
 
+  /* demo: .trust { grid-template-columns: repeat(4,1fr); gap:16px } */
   #sera-guar-{{ section.id }} .sera-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
   }
 
-  @media (min-width: 900px) {
-    #sera-guar-{{ section.id }} .sera-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 900px) {
+    #sera-guar-{{ section.id }} .sera-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    #sera-guar-{{ section.id }} .sera-grid { grid-template-columns: minmax(0, 1fr); }
   }
 
   #sera-guar-{{ section.id }} .sera-cell {

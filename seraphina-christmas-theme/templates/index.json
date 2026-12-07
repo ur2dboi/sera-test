@@ -1829,8 +1829,67 @@
       "type": "seraphina-christmas-edit",
       "settings": {
         "padding_top": 64,
-        "padding_bottom": 36
-      }
+        "padding_bottom": 36,
+        "eyebrow": "New — Holiday Collection",
+        "heading": "The <em>Christmas</em> Edit<br>Gifts That Glow",
+        "subtext": "Curated treasures for her, for Mom, and for the one who has everything. Every Christmas order arrives gift-wrapped with our signature keepsake necklace included.",
+        "show_countdown": true,
+        "countdown_date": "2026-12-25",
+        "countdown_note": "Until Christmas Day — order early for guaranteed holiday delivery.",
+        "promo_code": "ST50",
+        "promo_text": "50% OFF",
+        "perk_1": "Free gift wrapping",
+        "perk_2": "Free exclusive necklace",
+        "perk_3": "Handwritten note",
+        "cta_text": "Shop Gift Picks",
+        "cta2_text": "All Treasures",
+        "step1_title": "Pick a treasure",
+        "step1_text": "Choose from the Christmas Edit — every piece is gift-ready.",
+        "step2_title": "We wrap it with love",
+        "step2_text": "Free signature wrapping + exclusive keepsake necklace in every box.",
+        "step3_title": "Delivered by Christmas",
+        "step3_text": "Order by Dec 18 for guaranteed holiday delivery (5–14 business days).",
+        "strip_title": "Christmas delivery cutoff: Dec 18",
+        "strip_text": "Order before Dec 18 to arrive by Christmas Day. Code ST50 applied at checkout.",
+        "strip_cta": "Order Now"
+      },
+      "blocks": {
+        "gift_card_stockings": {
+          "type": "gift_card",
+          "settings": {
+            "icon": "snow",
+            "eyebrow": "Under $70",
+            "title": "Stocking Stuffers",
+            "text": "Amunet, Acantha & more — small treasures, big glow.",
+            "link_text": "Shop now"
+          }
+        },
+        "gift_card_mom": {
+          "type": "gift_card",
+          "settings": {
+            "icon": "heart",
+            "eyebrow": "For Mom",
+            "title": "The Mother's Edit",
+            "text": "Timeless pieces she'll wear every day — and treasure forever.",
+            "link_text": "Shop now"
+          }
+        },
+        "gift_card_gifted": {
+          "type": "gift_card",
+          "settings": {
+            "icon": "star",
+            "eyebrow": "Best Sellers",
+            "title": "Most Gifted",
+            "text": "Neith, Zephoria & Asterienne — loved, worn, gifted with love.",
+            "link_text": "Shop now"
+          }
+        }
+      },
+      "block_order": [
+        "gift_card_stockings",
+        "gift_card_mom",
+        "gift_card_gifted"
+      ]
     },
     "seraphina_gift_finder": {
       "type": "seraphina-gift-finder",

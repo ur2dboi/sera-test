@@ -1,566 +1,167 @@
 {%- comment -%}
   Seraphina — The Christmas Edit
-  Countdown + promo code + gift-guide cards + how-gifting-works + delivery cutoff.
+  Markup + styling match https://sera-test-nine.vercel.app/ 1:1.
 
-  Mobile-first: 1 column < 640px, 2 columns < 1024px, 3 columns on desktop.
-  Add via Theme Editor → Add section → "Seraphina Christmas Edit".
+  Structure is identical to the approved demo:
+    red card  -> eyebrow, h2, lead, countdown, progress bar, code pill,
+                 perks, CTAs, then the 3 gift cards on their own full-width row
+    below     -> 3-step "how gifting works" grid
+    below     -> pine delivery-cutoff strip
+
+  Layout notes
+  * Intro block is centred with max-width 960px; gift cards sit underneath in a
+    3-column grid (1 column under 900px, per the demo's breakpoint). This is what
+    keeps the cards full-width on desktop instead of squeezed into a half column.
+  * All styles live in assets/seraphina-christmas-edit.css, scoped to .sera-xmas.
 {%- endcomment -%}
 
-<style>
-  #sera-xmas-{{ section.id }} {
-    --red: #7a1626;
-    --red-dark: #5e0f1c;
-    --pine: #1b4d34;
-    --pine-light: #2f6b4c;
-    --gold: #c9a86a;
-    --gold-light: #e8cfa0;
-    --ivory: #f8f3dd;
-    background: linear-gradient(180deg, #fff 0%, #fff7e8 100%);
-    padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
-  }
+{{ 'seraphina-christmas-edit.css' | asset_url | stylesheet_tag }}
 
-  #sera-xmas-{{ section.id }} .sera-wrap {
-    max-width: 1200px;
-    margin-inline: auto;
-    padding-inline: clamp(16px, 4vw, 40px);
-  }
+{%- liquid
+  assign promo = section.settings.promo_code | default: 'ST50'
+  assign promo_label = section.settings.promo_text | default: '50% OFF'
+  assign cta_url = section.settings.cta_url | default: routes.all_products_collection_url
+  assign cta2_url = section.settings.cta2_url | default: routes.all_products_collection_url
+-%}
 
-  /* ---------- Red card ---------- */
-  #sera-xmas-{{ section.id }} .sera-card {
-    position: relative;
-    overflow: hidden;
-    border-radius: clamp(20px, 3vw, 30px);
-    padding: clamp(24px, 4vw, 48px);
-    color: #fff;
-    background: linear-gradient(135deg, var(--red-dark), var(--red) 55%, #7a1626);
-    box-shadow: 0 18px 50px rgb(122 22 38 / 22%);
-    text-align: center;
-  }
+<section
+  id="sera-xmas-{{ section.id }}"
+  class="sera-xmas"
+  aria-labelledby="sera-xmas-h-{{ section.id }}"
+  style="padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;"
+>
+  <div class="sera-xmas__wrap">
 
-  #sera-xmas-{{ section.id }} .sera-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgb(255 255 255 / 14%) 1px, transparent 1px);
-    background-size: 22px 22px;
-    opacity: 0.5;
-    pointer-events: none;
-  }
+    <div class="xmas-card">
+      <div class="xmas-grid">
 
-  #sera-xmas-{{ section.id }} .sera-card::after {
-    content: "";
-    position: absolute;
-    right: -70px;
-    top: -70px;
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgb(232 207 160 / 45%), transparent 70%);
-    pointer-events: none;
-  }
+        <p class="sera-eyebrow" style="color: var(--gold2)">
+          <svg class="sera-icon" aria-hidden="true"><use href="#i-tree"/></svg>
+          {{ section.settings.eyebrow }}
+        </p>
 
-  #sera-xmas-{{ section.id }} .sera-card > * { position: relative; z-index: 2; }
+        <h2 id="sera-xmas-h-{{ section.id }}">{{ section.settings.heading }}</h2>
 
-  #sera-xmas-{{ section.id }} .sera-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold-light);
-  }
+        <p class="lead">{{ section.settings.subtext }}</p>
 
-  #sera-xmas-{{ section.id }} .sera-kicker svg { width: 15px; height: 15px; }
-
-  #sera-xmas-{{ section.id }} h2 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(30px, 4.5vw, 52px);
-    line-height: 1.05;
-    margin: 10px auto 0;
-    max-width: 20ch;
-    color: #fff;
-  }
-
-  #sera-xmas-{{ section.id }} h2 em { color: var(--gold-light); font-style: italic; }
-
-  #sera-xmas-{{ section.id }} .sera-lead {
-    margin: 14px auto 0;
-    max-width: 62ch;
-    font-size: clamp(15px, 1.8vw, 17px);
-    line-height: 1.6;
-    color: rgb(255 255 255 / 88%);
-  }
-
-  /* ---------- Countdown ---------- */
-  #sera-xmas-{{ section.id }} .sera-countdown {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin: 24px 0 6px;
-  }
-
-  #sera-xmas-{{ section.id }} .sera-countdown > div {
-    min-width: 74px;
-    padding: 12px 14px;
-    text-align: center;
-    border-radius: 16px;
-    background: rgb(255 255 255 / 12%);
-    border: 1px solid rgb(255 255 255 / 25%);
-  }
-
-  #sera-xmas-{{ section.id }} .sera-countdown b {
-    display: block;
-    font-size: 26px;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-
-  #sera-xmas-{{ section.id }} .sera-countdown small {
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    opacity: 0.85;
-  }
-
-  #sera-xmas-{{ section.id }} .sera-progress {
-    max-width: 440px;
-    height: 6px;
-    margin: 14px auto 18px;
-    border-radius: 999px;
-    background: rgb(255 255 255 / 18%);
-    overflow: hidden;
-  }
-
-  #sera-xmas-{{ section.id }} .sera-progress i {
-    display: block;
-    height: 100%;
-    width: 40%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--gold-light), var(--gold));
-  }
-
-  /* ---------- Promo code ---------- */
-  #sera-xmas-{{ section.id }} .sera-code-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 10px;
-    font-size: 13.5px;
-    color: rgb(255 255 255 / 85%);
-  }
-
-  #sera-xmas-{{ section.id }} .sera-code-pill {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    border-radius: 999px;
-    border: 1px dashed var(--gold);
-    background: #fff;
-    color: var(--red-dark);
-    font-weight: 800;
-    letter-spacing: 0.1em;
-  }
-
-  #sera-xmas-{{ section.id }} .sera-code-pill button {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    min-height: 32px;
-    padding: 6px 11px;
-    border: 0;
-    border-radius: 999px;
-    background: var(--pine);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
-  #sera-xmas-{{ section.id }} .sera-code-pill button svg { width: 12px; height: 12px; }
-
-  /* ---------- Perks ---------- */
-  #sera-xmas-{{ section.id }} .sera-perks {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 18px;
-  }
-
-  #sera-xmas-{{ section.id }} .sera-perks span {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 13px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 700;
-    background: rgb(255 255 255 / 14%);
-    border: 1px solid rgb(255 255 255 / 25%);
-  }
-
-  #sera-xmas-{{ section.id }} .sera-perks svg { width: 15px; height: 15px; color: var(--gold-light); }
-
-  /* ---------- Buttons ---------- */
-  #sera-xmas-{{ section.id }} .sera-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 26px;
-  }
-
-  #sera-xmas-{{ section.id }} .sera-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 48px;
-    padding: 14px 26px;
-    border-radius: 999px;
-    border: 1px solid transparent;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  #sera-xmas-{{ section.id }} .sera-btn svg { width: 17px; height: 17px; }
-  #sera-xmas-{{ section.id }} .sera-btn:hover { transform: translateY(-2px); }
-
-  #sera-xmas-{{ section.id }} .sera-btn--gold {
-    background: linear-gradient(135deg, var(--gold-light), var(--gold));
-    color: var(--red-dark);
-    box-shadow: 0 10px 24px rgb(0 0 0 / 18%);
-  }
-
-  #sera-xmas-{{ section.id }} .sera-btn--outline {
-    background: transparent;
-    border-color: rgb(255 255 255 / 55%);
-    color: #fff;
-  }
-
-  /* ---------- Gift cards ---------- */
-  #sera-xmas-{{ section.id }} .sera-gift-cards {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: clamp(24px, 4vw, 40px);
-    text-align: left;
-  }
-
-  @media (min-width: 640px) {
-    #sera-xmas-{{ section.id }} .sera-gift-cards { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  @media (min-width: 1024px) {
-    #sera-xmas-{{ section.id }} .sera-gift-cards { grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  }
-
-  #sera-xmas-{{ section.id }} .sera-gift {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    padding: clamp(20px, 3vw, 26px);
-    border-radius: 22px;
-    border-top: 5px solid var(--gold);
-    background: #fff;
-    color: var(--ink, #2a2320);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  #sera-xmas-{{ section.id }} .sera-gift:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 18px 36px rgb(0 0 0 / 22%);
-  }
-
-  #sera-xmas-{{ section.id }} .sera-gift:nth-child(2) { border-top-color: var(--pine-light); }
-  #sera-xmas-{{ section.id }} .sera-gift:nth-child(3) { border-top-color: var(--red); }
-
-  #sera-xmas-{{ section.id }} .sera-gift__icon {
-    display: grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    margin-bottom: 14px;
-    border-radius: 16px;
-    background: var(--ivory);
-    color: var(--red);
-  }
-
-  #sera-xmas-{{ section.id }} .sera-gift__icon svg { width: 25px; height: 25px; }
-
-  #sera-xmas-{{ section.id }} .sera-gift__eyebrow {
-    margin: 0;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--gold);
-  }
-
-  #sera-xmas-{{ section.id }} .sera-gift h4 {
-    margin: 6px 0 0;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 21px;
-    line-height: 1.2;
-    color: var(--pine);
-  }
-
-  #sera-xmas-{{ section.id }} .sera-gift p.sera-gift__text {
-    flex: 1;
-    margin: 8px 0 16px;
-    font-size: 14px;
-    line-height: 1.55;
-    color: #6b625c;
-  }
-
-  #sera-xmas-{{ section.id }} .sera-gift__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--red);
-    text-decoration: none;
-  }
-
-  #sera-xmas-{{ section.id }} .sera-gift__link svg { width: 15px; height: 15px; }
-
-  /* ---------- How gifting works ---------- */
-  #sera-xmas-{{ section.id }} .sera-how-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
-    margin-top: 22px;
-  }
-
-  @media (min-width: 768px) {
-    #sera-xmas-{{ section.id }} .sera-how-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  }
-
-  #sera-xmas-{{ section.id }} .sera-how {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 20px;
-    border-radius: 20px;
-    background: #fff;
-    border: 1px solid rgb(0 0 0 / 8%);
-    box-shadow: 0 4px 14px rgb(0 0 0 / 5%);
-  }
-
-  #sera-xmas-{{ section.id }} .sera-how__icon {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    color: var(--gold-light);
-    background: linear-gradient(135deg, var(--pine), var(--pine-light));
-  }
-
-  #sera-xmas-{{ section.id }} .sera-how__icon svg { width: 24px; height: 24px; }
-
-  #sera-xmas-{{ section.id }} .sera-how__step {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #9a7d42;
-  }
-
-  #sera-xmas-{{ section.id }} .sera-how h4 {
-    margin: 2px 0 4px;
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--pine);
-  }
-
-  #sera-xmas-{{ section.id }} .sera-how p {
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.5;
-    color: #6b625c;
-  }
-
-  /* ---------- Delivery cutoff strip ---------- */
-  #sera-xmas-{{ section.id }} .sera-strip {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
-    margin-top: 18px;
-    padding: 20px 22px;
-    border-radius: 20px;
-    background: var(--pine);
-    color: #fff;
-  }
-
-  #sera-xmas-{{ section.id }} .sera-strip > svg {
-    flex: none;
-    width: 34px;
-    height: 34px;
-    color: var(--gold-light);
-  }
-
-  #sera-xmas-{{ section.id }} .sera-strip b {
-    display: block;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 18px;
-  }
-
-  #sera-xmas-{{ section.id }} .sera-strip p {
-    margin: 2px 0 0;
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: rgb(255 255 255 / 80%);
-  }
-
-  #sera-xmas-{{ section.id }} .sera-strip .sera-spacer { flex: 1 1 24px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    #sera-xmas-{{ section.id }} * { transition: none !important; animation: none !important; }
-  }
-</style>
-
-<section id="sera-xmas-{{ section.id }}" class="sera-xmas" aria-labelledby="sera-xmas-heading-{{ section.id }}">
-  <div class="sera-wrap">
-    <div class="sera-card">
-      <p class="sera-kicker">
-        <svg aria-hidden="true"><use href="#i-tree"/></svg>
-        {{ section.settings.eyebrow }}
-      </p>
-
-      <h2 id="sera-xmas-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
-      <p class="sera-lead">{{ section.settings.subtext }}</p>
-
-      {%- if section.settings.show_countdown -%}
-        <div
-          class="sera-countdown"
-          data-sera-countdown="{{ section.settings.countdown_date }}"
-          aria-label="Countdown to Christmas"
-          role="timer"
-        >
-          <div><b data-cd="d">--</b><small>Days</small></div>
-          <div><b data-cd="h">--</b><small>Hours</small></div>
-          <div><b data-cd="m">--</b><small>Mins</small></div>
-          <div><b data-cd="s">--</b><small>Secs</small></div>
-        </div>
-        <div class="sera-progress" aria-hidden="true"><i data-cd="bar"></i></div>
-      {%- endif -%}
-
-      {%- if section.settings.promo_code != blank -%}
-        <div class="sera-code-row">
-          <span class="sera-code-pill">
-            CODE: {{ section.settings.promo_code }} — {{ section.settings.promo_text }}
-            <button
-              type="button"
-              data-sera-copy="{{ section.settings.promo_code }}"
-              aria-label="Copy discount code {{ section.settings.promo_code }}"
-            >
-              <svg aria-hidden="true"><use href="#i-copy"/></svg> Copy
-            </button>
-          </span>
-        </div>
-      {%- endif -%}
-
-      <div class="sera-perks">
-        {%- if section.settings.perk_1 != blank -%}
-          <span><svg aria-hidden="true"><use href="#i-gift"/></svg> {{ section.settings.perk_1 }}</span>
-        {%- endif -%}
-        {%- if section.settings.perk_2 != blank -%}
-          <span><svg aria-hidden="true"><use href="#i-heart"/></svg> {{ section.settings.perk_2 }}</span>
-        {%- endif -%}
-        {%- if section.settings.perk_3 != blank -%}
-          <span><svg aria-hidden="true"><use href="#i-pen"/></svg> {{ section.settings.perk_3 }}</span>
-        {%- endif -%}
-      </div>
-
-      <div class="sera-actions">
-        {%- if section.settings.cta_text != blank -%}
-          <a
-            class="sera-btn sera-btn--gold"
-            href="{{ section.settings.cta_url | default: routes.all_products_collection_url }}"
+        {%- if section.settings.show_countdown -%}
+          <div
+            class="countdown"
+            data-sera-countdown="{{ section.settings.countdown_date }}"
+            role="timer"
+            aria-label="Countdown to Christmas"
           >
-            <svg aria-hidden="true"><use href="#i-gift"/></svg> {{ section.settings.cta_text }}
-          </a>
+            <div><b data-cd="d">--</b><small>Days</small></div>
+            <div><b data-cd="h">--</b><small>Hours</small></div>
+            <div><b data-cd="m">--</b><small>Mins</small></div>
+            <div><b data-cd="s">--</b><small>Secs</small></div>
+          </div>
+          <div class="count-progress" aria-hidden="true"><i data-cd="bar" style="width:40%"></i></div>
         {%- endif -%}
-        {%- if section.settings.cta2_text != blank -%}
-          <a
-            class="sera-btn sera-btn--outline"
-            href="{{ section.settings.cta2_url | default: routes.all_products_collection_url }}"
-          >
-            {{ section.settings.cta2_text }}
-            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-          </a>
+        {%- if section.settings.countdown_note != blank -%}
+          <div class="code-row"><span>{{ section.settings.countdown_note }}</span></div>
         {%- endif -%}
-      </div>
 
-      <div class="sera-gift-cards">
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'gift_card' -%}
-            {%- liquid
-              assign icon = block.settings.icon
-              assign card_url = block.settings.url
-              if card_url == blank
-                assign card_url = routes.all_products_collection_url
-              endif
-              if block.settings.collection != blank
-                assign card_url = block.settings.collection.url
-              endif
-            -%}
-            <div class="sera-gift" {{ block.shopify_attributes }}>
-              <div class="sera-gift__icon">
-                <svg aria-hidden="true"><use href="#i-{{ icon }}"/></svg>
-              </div>
-              {%- if block.settings.eyebrow != blank -%}
-                <p class="sera-gift__eyebrow">{{ block.settings.eyebrow }}</p>
-              {%- endif -%}
-              <h4>{{ block.settings.title }}</h4>
-              <p class="sera-gift__text">{{ block.settings.text }}</p>
-              <a class="sera-gift__link" href="{{ card_url }}">
-                {{ block.settings.link_text }}
-                <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-              </a>
-            </div>
+        {%- if promo != blank -%}
+          <div class="code-row">
+            <span class="code-pill">
+              CODE: {{ promo }} — {{ promo_label }}
+              <button
+                type="button"
+                data-sera-copy="{{ promo }}"
+                aria-label="Copy discount code {{ promo }}"
+              >
+                <svg class="sera-icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy
+              </button>
+            </span>
+          </div>
+        {%- endif -%}
+
+        <div class="xmas-perks">
+          {%- if section.settings.perk_1 != blank -%}
+            <span><svg class="sera-icon" aria-hidden="true"><use href="#i-gift"/></svg> {{ section.settings.perk_1 }}</span>
           {%- endif -%}
-        {%- endfor -%}
+          {%- if section.settings.perk_2 != blank -%}
+            <span><svg class="sera-icon" aria-hidden="true"><use href="#i-heart"/></svg> {{ section.settings.perk_2 }}</span>
+          {%- endif -%}
+          {%- if section.settings.perk_3 != blank -%}
+            <span><svg class="sera-icon" aria-hidden="true"><use href="#i-pen"/></svg> {{ section.settings.perk_3 }}</span>
+          {%- endif -%}
+        </div>
+
+        <div class="xmas-ctas">
+          {%- if section.settings.cta_text != blank -%}
+            <a class="btn btn-gold" href="{{ cta_url }}">
+              <svg class="sera-icon" aria-hidden="true"><use href="#i-gift"/></svg>
+              {{ section.settings.cta_text }}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.cta2_text != blank -%}
+            <a class="btn btn-outline" href="{{ cta2_url }}">
+              {{ section.settings.cta2_text }}
+              <svg class="sera-icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          {%- endif -%}
+        </div>
+
+        {%- if section.blocks.size > 0 -%}
+          <div class="gift-cards">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'gift_card' -%}
+                {%- liquid
+                  assign card_url = block.settings.url
+                  if block.settings.collection != blank
+                    assign card_url = block.settings.collection.url
+                  endif
+                  if card_url == blank
+                    assign card_url = routes.all_products_collection_url
+                  endif
+                  assign card_icon = block.settings.icon | default: 'snow'
+                -%}
+                <div class="gift" {{ block.shopify_attributes }}>
+                  <div class="gift-ic">
+                    <svg class="sera-icon" aria-hidden="true"><use href="#i-{{ card_icon }}"/></svg>
+                  </div>
+                  {%- if block.settings.eyebrow != blank -%}
+                    <p class="sera-eyebrow">{{ block.settings.eyebrow }}</p>
+                  {%- endif -%}
+                  <h4>{{ block.settings.title }}</h4>
+                  <p>{{ block.settings.text }}</p>
+                  <a class="gift-link" href="{{ card_url }}">
+                    {{ block.settings.link_text | default: 'Shop now' }}
+                    <svg class="sera-icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                  </a>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
       </div>
     </div>
 
     {%- if section.settings.show_steps -%}
-      <div class="sera-how-grid">
-        <div class="sera-how">
-          <div class="sera-how__icon"><svg aria-hidden="true"><use href="#i-gift"/></svg></div>
+      <div class="how-grid">
+        <div class="how">
+          <div class="step-ic"><svg class="sera-icon" aria-hidden="true"><use href="#i-gift"/></svg></div>
           <div>
-            <span class="sera-how__step">Step 01</span>
+            <span class="step-no">Step 01</span>
             <h4>{{ section.settings.step1_title }}</h4>
             <p>{{ section.settings.step1_text }}</p>
           </div>
         </div>
-        <div class="sera-how">
-          <div class="sera-how__icon"><svg aria-hidden="true"><use href="#i-package"/></svg></div>
+        <div class="how">
+          <div class="step-ic"><svg class="sera-icon" aria-hidden="true"><use href="#i-package"/></svg></div>
           <div>
-            <span class="sera-how__step">Step 02</span>
+            <span class="step-no">Step 02</span>
             <h4>{{ section.settings.step2_title }}</h4>
             <p>{{ section.settings.step2_text }}</p>
           </div>
         </div>
-        <div class="sera-how">
-          <div class="sera-how__icon"><svg aria-hidden="true"><use href="#i-truck"/></svg></div>
+        <div class="how">
+          <div class="step-ic"><svg class="sera-icon" aria-hidden="true"><use href="#i-truck"/></svg></div>
           <div>
-            <span class="sera-how__step">Step 03</span>
+            <span class="step-no">Step 03</span>
             <h4>{{ section.settings.step3_title }}</h4>
             <p>{{ section.settings.step3_text }}</p>
           </div>
@@ -569,23 +170,22 @@
     {%- endif -%}
 
     {%- if section.settings.show_strip -%}
-      <div class="sera-strip">
-        <svg aria-hidden="true"><use href="#i-bell"/></svg>
+      <div class="delivery-strip">
+        <svg class="sera-icon sera-icon--lg" aria-hidden="true"><use href="#i-bell"/></svg>
         <div>
           <b>{{ section.settings.strip_title }}</b>
           <p>{{ section.settings.strip_text }}</p>
         </div>
-        <span class="sera-spacer"></span>
+        <span class="spacer"></span>
         {%- if section.settings.strip_cta != blank -%}
-          <a
-            class="sera-btn sera-btn--gold"
-            href="{{ section.settings.strip_cta_url | default: routes.all_products_collection_url }}"
-          >
-            <svg aria-hidden="true"><use href="#i-clock"/></svg> {{ section.settings.strip_cta }}
+          <a class="btn btn-gold" href="{{ section.settings.strip_cta_url | default: routes.all_products_collection_url }}">
+            <svg class="sera-icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            {{ section.settings.strip_cta }}
           </a>
         {%- endif -%}
       </div>
     {%- endif -%}
+
   </div>
 </section>
 
@@ -594,11 +194,11 @@
   "name": "Seraphina Christmas Edit",
   "tag": "section",
   "class": "seraphina-christmas-edit",
-  "max_blocks": 4,
+  "max_blocks": 3,
   "settings": [
     { "type": "header", "content": "Content" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "New — Holiday Collection" },
-    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "The <em>Christmas</em> Edit — Gifts That Glow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading (italic = gold)", "default": "The <em>Christmas</em> Edit<br>Gifts That Glow" },
     {
       "type": "textarea",
       "id": "subtext",
@@ -612,7 +212,13 @@
       "id": "countdown_date",
       "label": "Countdown target date",
       "default": "2026-12-25",
-      "info": "Format YYYY-MM-DD. The countdown restarts for next year once this date passes."
+      "info": "YYYY-MM-DD. Rolls forward to next year automatically once it passes."
+    },
+    {
+      "type": "text",
+      "id": "countdown_note",
+      "label": "Caption under the countdown",
+      "default": "Until Christmas Day — order early for guaranteed holiday delivery."
     },
     { "type": "header", "content": "Promo code" },
     { "type": "text", "id": "promo_code", "label": "Discount code", "default": "ST50" },
@@ -631,13 +237,13 @@
     { "type": "text", "id": "step1_title", "label": "Step 1 title", "default": "Pick a treasure" },
     { "type": "text", "id": "step1_text", "label": "Step 1 text", "default": "Choose from the Christmas Edit — every piece is gift-ready." },
     { "type": "text", "id": "step2_title", "label": "Step 2 title", "default": "We wrap it with love" },
-    { "type": "text", "id": "step2_text", "label": "Step 2 text", "default": "Free signature wrapping plus the exclusive keepsake necklace in every box." },
+    { "type": "text", "id": "step2_text", "label": "Step 2 text", "default": "Free signature wrapping + exclusive keepsake necklace in every box." },
     { "type": "text", "id": "step3_title", "label": "Step 3 title", "default": "Delivered by Christmas" },
     { "type": "text", "id": "step3_text", "label": "Step 3 text", "default": "Order by Dec 18 for guaranteed holiday delivery (5–14 business days)." },
     { "type": "header", "content": "Delivery strip" },
     { "type": "checkbox", "id": "show_strip", "label": "Show delivery strip", "default": true },
     { "type": "text", "id": "strip_title", "label": "Strip title", "default": "Christmas delivery cutoff: Dec 18" },
-    { "type": "text", "id": "strip_text", "label": "Strip text", "default": "Order before Dec 18 to arrive by Christmas Day. Use code ST50 at checkout." },
+    { "type": "text", "id": "strip_text", "label": "Strip text", "default": "Order before Dec 18 to arrive by Christmas Day. Code ST50 applied at checkout." },
     { "type": "text", "id": "strip_cta", "label": "Strip button", "default": "Order Now" },
     { "type": "url", "id": "strip_cta_url", "label": "Strip button link" },
     { "type": "header", "content": "Spacing" },
@@ -648,6 +254,7 @@
     {
       "type": "gift_card",
       "name": "Gift guide card",
+      "limit": 3,
       "settings": [
         {
           "type": "select",
@@ -667,7 +274,7 @@
         { "type": "text", "id": "title", "label": "Title", "default": "Stocking Stuffers" },
         { "type": "textarea", "id": "text", "label": "Text", "default": "Amunet, Acantha & more — small treasures, big glow." },
         { "type": "text", "id": "link_text", "label": "Link text", "default": "Shop now" },
-        { "type": "collection", "id": "collection", "label": "Collection (overrides link)" },
+        { "type": "collection", "id": "collection", "label": "Collection (overrides URL)" },
         { "type": "url", "id": "url", "label": "Or custom link" }
       ]
     }

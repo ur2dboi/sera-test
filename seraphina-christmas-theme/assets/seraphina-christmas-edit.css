@@ -1,0 +1,454 @@
+/* ==========================================================================
+   Seraphina — The Christmas Edit
+   Ported 1:1 from https://sera-test-nine.vercel.app/ so the Shopify section
+   matches the approved Vercel design pixel-for-pixel.
+
+   Every selector is scoped under .sera-xmas so nothing here can leak into the
+   theme's existing sections (no global reset, no body/html rules).
+
+   Desktop layout: centred intro (title, countdown, code, perks, CTAs) with the
+   three gift cards on their own full-width row underneath — this is what fixed
+   the squeezed-column problem on desktop.
+   ========================================================================== */
+
+.sera-xmas {
+  /* palette — identical to the demo's :root */
+  --pine: #0e2a1d;
+  --pine2: #143d2a;
+  --pine3: #1b4d34;
+  --red: #8a1c2e;
+  --red2: #b4233a;
+  --red-dark: #6e1423;
+  --gold: #c9a86a;
+  --gold2: #e8cfa0;
+  --gold-dark: #a8843f;
+  --cream: #fffaf0;
+  --ivory: #f8f3e8;
+  --ink: #1a1a18;
+  --muted: #6b655c;
+  --line: #e8ddc8;
+  --shadow: 0 20px 50px rgba(14, 42, 29, 0.14);
+  --shadow-sm: 0 10px 28px rgba(14, 42, 29, 0.1);
+
+  background: linear-gradient(180deg, #fff 0%, #fff7e8 100%);
+  padding-block: 64px 36px;
+}
+
+/* The demo relies on a global `* { box-sizing: border-box }`. Dwell already sets
+   it on some elements but not all, so re-assert it — scoped, never global. */
+.sera-xmas,
+.sera-xmas *,
+.sera-xmas *::before,
+.sera-xmas *::after {
+  box-sizing: border-box;
+}
+
+/* Same effect as the demo's global `* { margin: 0; padding: 0 }`, but confined
+   to this section. Every rule below re-declares its own padding. */
+.sera-xmas * {
+  margin: 0;
+  padding: 0;
+}
+
+/* Match the demo's type stack rather than inheriting Dwell's, and let buttons
+   inherit it the way the demo's global `button { font-family: inherit }` does. */
+.sera-xmas {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+}
+.sera-xmas button { font-family: inherit; cursor: pointer; }
+
+.sera-xmas__wrap {
+  width: min(1200px, 100% - 48px);
+  margin: 0 auto;
+}
+
+/* shared icon sizing */
+.sera-xmas .sera-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+}
+.sera-xmas .sera-icon--lg { width: 26px; height: 26px; }
+.sera-xmas .sera-icon--sm { width: 16px; height: 16px; }
+
+.sera-xmas .sera-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--gold-dark);
+}
+.sera-xmas .sera-eyebrow .sera-icon { width: 15px; height: 15px; }
+
+/* ---------------------------------------------------------------- red card */
+.sera-xmas .xmas-card {
+  background: linear-gradient(135deg, var(--red-dark), var(--red) 55%, #7a1626);
+  color: #fff;
+  border-radius: 30px;
+  padding: clamp(24px, 4vw, 40px);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.sera-xmas .xmas-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.sera-xmas .xmas-card::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  top: -70px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 207, 160, 0.45), transparent 70%);
+  pointer-events: none;
+}
+
+.sera-xmas .xmas-grid {
+  display: block;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.sera-xmas h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(30px, 4.5vw, 52px);
+  line-height: 1.05;
+  margin: 10px 0 0;
+  color: #fff;
+}
+.sera-xmas h2 em {
+  color: var(--gold2);
+  font-style: italic;
+}
+
+.sera-xmas .lead {
+  color: rgba(255, 255, 255, 0.88);
+  margin: 14px auto 0;
+  max-width: 640px;
+  font-size: clamp(15px, 1.8vw, 17px);
+  line-height: 1.6;
+}
+
+/* -------------------------------------------------------------- countdown */
+.sera-xmas .countdown {
+  display: flex;
+  gap: 10px;
+  margin: 24px 0 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.sera-xmas .countdown div {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  padding: 12px 14px;
+  text-align: center;
+  min-width: 74px;
+}
+.sera-xmas .countdown b {
+  font-size: 26px;
+  display: block;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.sera-xmas .countdown small {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.sera-xmas .count-progress {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 14px auto 18px;
+  max-width: 440px;
+}
+.sera-xmas .count-progress i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold2), var(--gold));
+  border-radius: 999px;
+}
+
+/* ------------------------------------------------------------- promo code */
+.sera-xmas .code-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.sera-xmas .code-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: var(--red-dark);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px dashed var(--gold);
+  flex-wrap: wrap;
+}
+.sera-xmas .code-pill button {
+  border: none;
+  background: var(--pine);
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.sera-xmas .code-pill button .sera-icon { width: 12px; height: 12px; }
+
+/* ------------------------------------------------------------------ perks */
+.sera-xmas .xmas-perks {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  justify-content: center;
+}
+.sera-xmas .xmas-perks span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 9px 13px;
+  border-radius: 999px;
+}
+.sera-xmas .xmas-perks .sera-icon { width: 15px; height: 15px; color: var(--gold2); }
+
+/* ---------------------------------------------------------------- buttons */
+.sera-xmas .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  border: 1px solid transparent;
+  transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+  min-height: 48px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sera-xmas .btn .sera-icon { width: 17px; height: 17px; }
+
+.sera-xmas .btn-gold {
+  background: linear-gradient(135deg, var(--gold2), var(--gold) 55%, var(--gold-dark));
+  color: #231a08;
+  box-shadow: 0 10px 24px rgba(201, 168, 106, 0.35);
+}
+.sera-xmas .btn-gold:hover { transform: translateY(-2px); }
+
+.sera-xmas .btn-outline {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.sera-xmas .btn-outline:hover { background: #fff; color: var(--pine); }
+
+.sera-xmas .xmas-ctas {
+  margin-top: 26px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* -------------------------------------------------------------- gift cards */
+.sera-xmas .gift-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 36px;
+  text-align: left;
+}
+
+.sera-xmas .gift {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 22px;
+  padding: 26px 24px;
+  border-top: 5px solid var(--gold);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sera-xmas .gift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
+}
+.sera-xmas .gift:nth-child(2) { border-color: var(--pine3); }
+.sera-xmas .gift:nth-child(3) { border-color: var(--red); }
+
+.sera-xmas .gift .gift-ic {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--ivory);
+  display: grid;
+  place-items: center;
+  color: var(--red);
+  margin-bottom: 14px;
+}
+.sera-xmas .gift .gift-ic .sera-icon { width: 25px; height: 25px; }
+
+.sera-xmas .gift h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 21px;
+  color: var(--pine);
+  line-height: 1.2;
+  margin: 0;
+}
+.sera-xmas .gift p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 8px 0 16px;
+  flex: 1;
+  line-height: 1.55;
+}
+.sera-xmas .gift .gift-link {
+  font-weight: 800;
+  font-size: 13.5px;
+  color: var(--red);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  text-decoration: none;
+}
+.sera-xmas .gift .gift-link .sera-icon { width: 15px; height: 15px; }
+
+/* ------------------------------------------------------- how gifting works */
+.sera-xmas .how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.sera-xmas .how {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  box-shadow: var(--shadow-sm);
+}
+
+.sera-xmas .how .step-ic {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pine), var(--pine3));
+  color: var(--gold2);
+  display: grid;
+  place-items: center;
+}
+.sera-xmas .how .step-ic .sera-icon { width: 24px; height: 24px; }
+
+.sera-xmas .how h4 {
+  font-size: 15px;
+  color: var(--pine);
+}
+.sera-xmas .how p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.sera-xmas .how .step-no {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+/* --------------------------------------------------------- delivery strip */
+.sera-xmas .delivery-strip {
+  margin-top: 16px;
+  background: var(--pine);
+  color: #fff;
+  border-radius: 20px;
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+.sera-xmas .delivery-strip .sera-icon--lg { color: var(--gold2); }
+.sera-xmas .delivery-strip b {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+}
+.sera-xmas .delivery-strip p {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 2px 0 0;
+}
+.sera-xmas .delivery-strip .spacer { flex: 1; }
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 900px) {
+  .sera-xmas .gift-cards,
+  .sera-xmas .how-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .sera-xmas { padding-block: 48px 28px; }
+  .sera-xmas__wrap { width: calc(100% - 32px); }
+  .sera-xmas .countdown div { min-width: 64px; padding: 10px; }
+  .sera-xmas .xmas-card { padding: 24px; }
+}
+
+/* ------------------------------------------------------------ a11y */
+@media (prefers-reduced-motion: reduce) {
+  .sera-xmas * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

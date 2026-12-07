@@ -25,9 +25,10 @@ Upload the zip → Shopify Admin → **Online Store → Themes → Add theme →
 All four are fully editable in the Theme Editor (text, colors, countdown date,
 promo code, collections, spacing) — no code needed after install.
 
-### New snippets / assets (3)
-- `snippets/seraphina-icons.liquid` — inline SVG sprite (25 icons, no icon font)
+### New snippets / assets (4)
+- `snippets/seraphina-icons.liquid` — inline SVG sprite (27 icons, no icon font)
 - `snippets/seraphina-head.liquid` — fonts + scoped design tokens, rendered in `<head>`
+- `assets/seraphina-christmas-edit.css` — **the Christmas Edit stylesheet**, a 1:1 port of the approved design
 - `assets/seraphina-theme.js` — countdown, copy code, gift filtering, add-to-cart, snow
 
 ### New template
@@ -46,19 +47,32 @@ newsletter.
 
 ---
 
-## Why the design now behaves on desktop (your earlier complaint)
+## Design fidelity — matches the approved demo
 
-The old static template put the 3 gift cards inside a **two-column hero grid**, so
-on desktop they were squeezed into ~150px each and every word wrapped.
+The Christmas Edit is a **1:1 port** of `https://sera-test-nine.vercel.app/`.
+The stylesheet is a straight copy of the demo's rules, only re-scoped so it cannot
+affect the rest of your theme:
 
-The new section is **stacked and centered**:
-- Title, countdown, code and CTAs are centered at full width
-- Gift cards sit **below** them in their own grid — `1 col` under 640px,
-  `2 cols` under 1024px, `3 equal cols` on desktop (~330px each)
-- `min-width: 0` on every card so long words can never force overflow
-- 44px minimum tap targets throughout
+| Demo | Theme |
+|---|---|
+| `:root { --pine: … }` | variables moved onto `.sera-xmas` (never `:root` — they would collide with Dwell) |
+| `.xmas`, `.xmas-card`, `.gift-cards`, `.how-grid`, `.delivery-strip` | same rules under `.sera-xmas …` |
+| `.icon`, `.btn`, `.eyebrow` | `.sera-icon`, `.sera-btn`… namespaced inside `.sera-xmas` |
+| `* { margin:0; padding:0; box-sizing:border-box }` | re-asserted **scoped** to `.sera-xmas *` — no global reset |
+| `@media (max-width: 900px)` / `(max-width: 560px)` | identical breakpoints |
 
----
+Verified by rendering the section in a headless browser at 1280 / 820 / 390 px and
+diffing computed styles against the live demo: card, heading, countdown, code pill,
+buttons, gift cards, step grid and delivery strip all report **identical** widths,
+heights, colours, fonts and radii at desktop. The only intentional difference is
+that block content is editable in the Theme Editor instead of hard-coded.
+
+Layout notes that keep it from breaking:
+- The gift cards sit on their **own full-width row** below the centred intro
+  (`max-width: 960px`), so they never get squeezed into a half column.
+- `min-width: 0` on cards so long words cannot force overflow.
+- 44px minimum tap targets; countdown tiles tighten to 64px under 560px.
+- `prefers-reduced-motion` disables the hover transitions and snow.
 
 ## Install steps (5 minutes)
 
