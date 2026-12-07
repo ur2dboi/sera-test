@@ -74,6 +74,37 @@ Layout notes that keep it from breaking:
 - 44px minimum tap targets; countdown tiles tighten to 64px under 560px.
 - `prefers-reduced-motion` disables the hover transitions and snow.
 
+## Data grounding — no new collections, tags or discounts needed
+
+Everything the Christmas sections claim is taken from what the store already has.
+
+**Gift Finder filters** run on data Shopify always provides, so nothing needs tagging
+(zero of your 249 products currently carry a tag or product type):
+
+| Filter | How it decides |
+|---|---|
+| All Gifts | everything in the collection |
+| Under ₱5,000 | `product.price` under an **editable** threshold (`budget_max`, default 5000) |
+| On Sale | `compare_at_price > price` |
+| New Arrivals | `created_at` within the last 30 days |
+
+**Promo code** is `ST50 / 50% OFF` — the same code your live announcement ticker
+already advertises. Nothing new was created.
+
+**Collections** are your existing ones (`all`, `frontpage`, `mothers-day-treasures`,
+`rings`, `necklace`, `earrings`, `anklets`, `hair-clip`, `timepieces`). The gift cards
+fall back to `/collections/all`; pick a different collection per card in the editor.
+
+**Copy was corrected to match your real policies and catalog:**
+- Shipping says dispatch 2–3 business days + the real 1–2 / 1–3 / 2–4 week windows
+  (was an invented "guaranteed by Dec 18").
+- Removed "free gift wrapping" — that service does not appear anywhere on the store.
+- Kept the keepsake necklace and certificate of authenticity — both are real, from
+  your homepage.
+- Product names checked against the live catalog: replaced `Acantha` and `Aegle`
+  (not in the store) with `Nerionyx` and `Talystria` (both real, ₱3,800).
+- "Under $70" corrected to ₱5,000 — your catalog is priced ₱3,800–₱11,800.
+
 ## Install steps (5 minutes)
 
 1. **Upload** the zip as an *unpublished* theme (never straight over your live one).
@@ -89,13 +120,14 @@ Layout notes that keep it from breaking:
 5. **Create the `ST50` discount**: Discounts → Create discount → Amount off → 50%.
 6. Preview on desktop **and** mobile, then publish.
 
-### Optional: make the Gift Finder filters work
-Tag products in Shopify with any of:
-- `christmas` → appears under “Christmas Picks”
-- `under70` → appears under “Under $70”
-- `gift-ready` → appears under “Gift Ready”
+### Gift Finder filters — nothing to set up
+The filters work immediately with no tagging, no new collection and no new
+discount. They read price, compare-at price and creation date, which Shopify
+provides for every product.
 
-“Under $70” also matches by price automatically, so tagging is optional.
+To change the budget threshold, open the Gift Finder in the Theme Editor and edit
+**“Under” price threshold** (whole units of your store currency, default 5000).
+Change the collection in the same panel — leave it blank to use all products.
 
 ---
 

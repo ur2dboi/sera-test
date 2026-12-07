@@ -82,10 +82,10 @@
             <span><svg class="sera-icon" aria-hidden="true"><use href="#i-gift"/></svg> {{ section.settings.perk_1 }}</span>
           {%- endif -%}
           {%- if section.settings.perk_2 != blank -%}
-            <span><svg class="sera-icon" aria-hidden="true"><use href="#i-heart"/></svg> {{ section.settings.perk_2 }}</span>
+            <span><svg class="sera-icon" aria-hidden="true"><use href="#i-shield"/></svg> {{ section.settings.perk_2 }}</span>
           {%- endif -%}
           {%- if section.settings.perk_3 != blank -%}
-            <span><svg class="sera-icon" aria-hidden="true"><use href="#i-pen"/></svg> {{ section.settings.perk_3 }}</span>
+            <span><svg class="sera-icon" aria-hidden="true"><use href="#i-tree"/></svg> {{ section.settings.perk_3 }}</span>
           {%- endif -%}
         </div>
 
@@ -203,7 +203,7 @@
       "type": "textarea",
       "id": "subtext",
       "label": "Subtext",
-      "default": "Curated treasures for her, for Mom, and for the one who has everything. Every Christmas order arrives gift-wrapped with our signature keepsake necklace included."
+      "default": "Curated treasures for her, for Mom, and for the one who has everything. Every order includes the Seraphina exclusive keepsake necklace and a certificate of authenticity."
     },
     { "type": "header", "content": "Countdown" },
     { "type": "checkbox", "id": "show_countdown", "label": "Show countdown", "default": true },
@@ -218,15 +218,15 @@
       "type": "text",
       "id": "countdown_note",
       "label": "Caption under the countdown",
-      "default": "Until Christmas Day — order early for guaranteed holiday delivery."
+      "default": "Until Christmas Day — order early for the best chance of holiday delivery."
     },
     { "type": "header", "content": "Promo code" },
     { "type": "text", "id": "promo_code", "label": "Discount code", "default": "ST50" },
     { "type": "text", "id": "promo_text", "label": "Discount label", "default": "50% OFF" },
     { "type": "header", "content": "Perks" },
-    { "type": "text", "id": "perk_1", "label": "Perk 1", "default": "Free gift wrapping" },
-    { "type": "text", "id": "perk_2", "label": "Perk 2", "default": "Free exclusive necklace" },
-    { "type": "text", "id": "perk_3", "label": "Perk 3", "default": "Handwritten note" },
+    { "type": "text", "id": "perk_1", "label": "Perk 1", "default": "Exclusive keepsake necklace included" },
+    { "type": "text", "id": "perk_2", "label": "Perk 2", "default": "Certificate of authenticity" },
+    { "type": "text", "id": "perk_3", "label": "Perk 3", "default": "50% off with code ST50" },
     { "type": "header", "content": "Buttons" },
     { "type": "text", "id": "cta_text", "label": "Primary button", "default": "Shop Gift Picks" },
     { "type": "url", "id": "cta_url", "label": "Primary link" },
@@ -236,14 +236,14 @@
     { "type": "checkbox", "id": "show_steps", "label": "Show 3-step strip", "default": true },
     { "type": "text", "id": "step1_title", "label": "Step 1 title", "default": "Pick a treasure" },
     { "type": "text", "id": "step1_text", "label": "Step 1 text", "default": "Choose from the Christmas Edit — every piece is gift-ready." },
-    { "type": "text", "id": "step2_title", "label": "Step 2 title", "default": "We wrap it with love" },
-    { "type": "text", "id": "step2_text", "label": "Step 2 text", "default": "Free signature wrapping + exclusive keepsake necklace in every box." },
-    { "type": "text", "id": "step3_title", "label": "Step 3 title", "default": "Delivered by Christmas" },
-    { "type": "text", "id": "step3_text", "label": "Step 3 text", "default": "Order by Dec 18 for guaranteed holiday delivery (5–14 business days)." },
+    { "type": "text", "id": "step2_title", "label": "Step 2 title", "default": "We prepare it with care" },
+    { "type": "text", "id": "step2_text", "label": "Step 2 text", "default": "Every piece is quality-checked and includes the exclusive keepsake necklace and its certificate." },
+    { "type": "text", "id": "step3_title", "label": "Step 3 title", "default": "On its way to you" },
+    { "type": "text", "id": "step3_text", "label": "Step 3 text", "default": "Dispatch takes 2–3 business days. Europe 1–2 weeks, USA & Australia 1–3 weeks, rest of world 2–4 weeks." },
     { "type": "header", "content": "Delivery strip" },
     { "type": "checkbox", "id": "show_strip", "label": "Show delivery strip", "default": true },
-    { "type": "text", "id": "strip_title", "label": "Strip title", "default": "Christmas delivery cutoff: Dec 18" },
-    { "type": "text", "id": "strip_text", "label": "Strip text", "default": "Order before Dec 18 to arrive by Christmas Day. Code ST50 applied at checkout." },
+    { "type": "text", "id": "strip_title", "label": "Strip title", "default": "Christmas delivery times" },
+    { "type": "text", "id": "strip_text", "label": "Strip text", "default": "Dispatched in 2–3 business days. Europe 1–2 weeks, USA & Australia 1–3 weeks, rest of world 2–4 weeks. Code ST50 applied at checkout." },
     { "type": "text", "id": "strip_cta", "label": "Strip button", "default": "Order Now" },
     { "type": "url", "id": "strip_cta_url", "label": "Strip button link" },
     { "type": "header", "content": "Spacing" },
@@ -270,9 +270,9 @@
             { "value": "gem", "label": "Gem" }
           ]
         },
-        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Under $70" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Under ₱5,000" },
         { "type": "text", "id": "title", "label": "Title", "default": "Stocking Stuffers" },
-        { "type": "textarea", "id": "text", "label": "Text", "default": "Amunet, Acantha & more — small treasures, big glow." },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Nerionyx, Talystria & more — small treasures, big glow." },
         { "type": "text", "id": "link_text", "label": "Link text", "default": "Shop now" },
         { "type": "collection", "id": "collection", "label": "Collection (overrides URL)" },
         { "type": "url", "id": "url", "label": "Or custom link" }
@@ -283,7 +283,7 @@
     {
       "name": "Seraphina Christmas Edit",
       "blocks": [
-        { "type": "gift_card", "settings": { "icon": "snow", "eyebrow": "Under $70", "title": "Stocking Stuffers", "text": "Amunet, Acantha & more — small treasures, big glow." } },
+        { "type": "gift_card", "settings": { "icon": "snow", "eyebrow": "Under ₱5,000", "title": "Stocking Stuffers", "text": "Nerionyx, Talystria & more — small treasures, big glow." } },
         { "type": "gift_card", "settings": { "icon": "heart", "eyebrow": "For Mom", "title": "The Mother's Edit", "text": "Timeless pieces she'll wear every day — and treasure forever." } },
         { "type": "gift_card", "settings": { "icon": "star", "eyebrow": "Best Sellers", "title": "Most Gifted", "text": "Neith, Zephoria & Asterienne — loved, worn, gifted with love." } }
       ]

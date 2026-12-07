@@ -152,23 +152,32 @@
 
     sections.forEach(function (section) {
       var buttons = section.querySelectorAll('[data-sera-filter]');
-      var cards = section.querySelectorAll('[data-sera-tags]');
+      var cards = section.querySelectorAll('[data-sera-price]');
       var emptyMsg = section.querySelector('[data-sera-empty]');
 
       function apply(filter) {
         var visible = 0;
 
         cards.forEach(function (card) {
-          var tags = (card.getAttribute('data-sera-tags') || '').toLowerCase();
+          /* Filter on data the store actually has: price, compare-at price and
+             creation date. No product tags required. */
           var price = parseFloat(card.getAttribute('data-sera-price') || '0');
+          var onSale = card.getAttribute('data-sera-on-sale') === 'true';
+          var isNew = card.getAttribute('data-sera-new') === 'true';
           var show;
 
           if (filter === 'all') {
             show = true;
-          } else if (filter === 'under70') {
-            show = tags.indexOf('under70') !== -1 || tags.indexOf('under-70') !== -1 || (price > 0 && price < 70);
+          } else if (filter === 'budget') {
+            var budgetBtn = section.querySelector('[data-sera-budget]');
+            var budget = budgetBtn ? parseFloat(budgetBtn.getAttribute('data-sera-budget')) : 0;
+            show = budget > 0 ? price > 0 && price < budget : true;
+          } else if (filter === 'sale') {
+            show = onSale;
+          } else if (filter === 'new') {
+            show = isNew;
           } else {
-            show = tags.indexOf(filter) !== -1;
+            show = true;
           }
 
           card.hidden = !show;

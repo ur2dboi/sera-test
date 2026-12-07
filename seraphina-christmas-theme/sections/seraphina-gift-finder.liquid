@@ -2,8 +2,10 @@
   Seraphina — Christmas Gift Finder
   Filterable product grid driven by real products from a collection.
 
-  Filters match product tags (case-insensitive): christmas, under70, gift-ready.
-  "Under $70" also auto-matches by price, so no tagging is required.
+  Filters use data the store already has, so no tagging or extra setup is
+  needed: price (editable "Under ..." threshold), compare-at price (On Sale)
+  and creation date (New Arrivals). Nothing here requires a new collection,
+  discount or product tag.
 
   Add to cart posts to /cart/add.js, then uses the theme's own
   Shopify.actions.updateCart so the Dwell cart drawer, cart bubble and
@@ -299,32 +301,46 @@
         <button type="button" data-sera-filter="all" aria-pressed="true">
           <svg aria-hidden="true"><use href="#i-sparkle"/></svg> All Gifts
         </button>
-        <button type="button" data-sera-filter="under70" aria-pressed="false">
-          <svg aria-hidden="true"><use href="#i-snow"/></svg> Under $70
+        <button
+          type="button"
+          data-sera-filter="budget"
+          data-sera-budget="{{ section.settings.budget_max }}"
+          aria-pressed="false"
+        >
+          <svg aria-hidden="true"><use href="#i-snow"/></svg>
+          Under {{ section.settings.budget_max | times: 100 | money_without_trailing_zeros }}
         </button>
-        <button type="button" data-sera-filter="christmas" aria-pressed="false">
-          <svg aria-hidden="true"><use href="#i-tree"/></svg> Christmas Picks
+        <button type="button" data-sera-filter="sale" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#i-gift"/></svg> On Sale
         </button>
-        <button type="button" data-sera-filter="gift-ready" aria-pressed="false">
-          <svg aria-hidden="true"><use href="#i-gift"/></svg> Gift Ready
+        <button type="button" data-sera-filter="new" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#i-tree"/></svg> New Arrivals
         </button>
       </div>
     {%- endif -%}
 
+    {%- comment -%}
+      "New arrivals" = created in the last 30 days. Computed from real product
+      data so it works on any store with no tagging required.
+    {%- endcomment -%}
+    {%- comment -%}
+      `date: '%s'` yields a STRING, so coerce both sides with `times: 1` before
+      comparing — otherwise it is an int-vs-string comparison and silently false.
+    {%- endcomment -%}
+    {%- assign now_ts = 'now' | date: '%s' | times: 1 -%}
+    {%- assign newest_cutoff = now_ts | minus: 2592000 -%}
+
     <div class="sera-grid" data-sera-grid>
       {%- for product in coll.products limit: section.settings.product_limit -%}
-        {%- liquid
-          assign tags_joined = product.tags | join: ' ' | downcase
-          assign price_dollars = product.price | divided_by: 100.0
-          assign is_christmas = false
-          if tags_joined contains 'christmas'
-            assign is_christmas = true
-          endif
-        -%}
         <article
           class="sera-card"
-          data-sera-tags="{{ tags_joined | escape }}"
-          data-sera-price="{{ price_dollars }}"
+          {%- comment -%}
+            product.price is in minor units, so /100 matches the whole-unit
+            budget_max setting (5000 -> compares against 5,000 of the currency).
+          {%- endcomment -%}
+          data-sera-price="{{ product.price | divided_by: 100.0 }}"
+          data-sera-on-sale="{% if product.compare_at_price > product.price %}true{% else %}false{% endif %}"
+          data-sera-new="{% assign created_ts = product.created_at | date: '%s' | times: 1 %}{% if created_ts >= newest_cutoff %}true{% else %}false{% endif %}"
         >
           <a class="sera-card__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
             {%- if product.featured_image != blank -%}
@@ -338,11 +354,11 @@
                   alt: product.title
               }}
             {%- endif -%}
-            {%- if is_christmas -%}
-              <span class="sera-badge">
-                <svg aria-hidden="true"><use href="#i-tree"/></svg> Christmas Pick
-              </span>
-            {%- elsif product.compare_at_price > product.price -%}
+            {%- comment -%}
+              Badge only reflects real product state (compare-at price), so it
+              never claims something the store does not have.
+            {%- endcomment -%}
+            {%- if product.compare_at_price > product.price -%}
               <span class="sera-badge">
                 <svg aria-hidden="true"><use href="#i-snow"/></svg> On Sale
               </span>
@@ -409,6 +425,13 @@
       "default": "Filter by budget or occasion — all orders include free gift wrapping and the exclusive keepsake necklace."
     },
     { "type": "collection", "id": "collection", "label": "Collection" },
+    {
+      "type": "number",
+      "id": "budget_max",
+      "label": "\"Under\" price threshold",
+      "default": 5000,
+      "info": "Whole units of your store currency, e.g. 5000 shows \"Under \u20b15,000\"."
+    },
     { "type": "range", "id": "product_limit", "label": "Products to show", "min": 4, "max": 24, "step": 4, "default": 8 },
     { "type": "checkbox", "id": "show_filters", "label": "Show filter buttons", "default": true },
     { "type": "text", "id": "cta_text", "label": "Button text", "default": "View All Treasures" },
