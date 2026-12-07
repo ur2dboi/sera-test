@@ -1,29 +1,45 @@
-# Seraphina Treasures — Christmas 2026 (Multi-page, Optimized)
+# Seraphina Treasures — Christmas Template + Shopify Liquid Port
 
-Christmas-themed multi-page sample for Seraphina Treasures. All navigation uses **internal relative links** (no routing to the live store). Product images load from the Shopify CDN.
+Christmas-themed sample template built from seraphinatreasures.com — original content preserved,
+new Christmas sections added, mobile + desktop optimized, all routing internal.
 
-## Pages
+## Static site (Vercel)
+
+Import this repo into Vercel (Framework: Other, no build step). Entry point: `index.html`.
+
 | Page | Purpose |
 |---|---|
-| `index.html` | Home — hero, categories, Christmas Edit, exclusive necklace, Wear What Moves You, Signature Piece, Best Sellers |
-| `shop.html` | Shop All — Gift Finder filter (All / Under $70 / Christmas / Gift Ready) |
-| `product.html` | Product detail — gallery, qty, gift-wrap, accordions, related |
-| `christmas.html` | Christmas Edit dedicated page — countdown, copy-code ST50, gift guide, delivery cutoff |
-| `about.html` | Our Story + Crafted to Perfection + Why Choose |
-| `faq.html` | FAQ accordion — shipping, tracking, returns, ST50 |
-| `contact.html` | Contact form + social |
-| `cart.html` | Cart sample — items, summary, ST50 discount |
+| `index.html` | Home — hero, Christmas Edit, categories, signature products, best sellers |
+| `shop.html` | Shop All + Gift Finder filter |
+| `product.html` | Product detail (gallery, qty, gift wrap, accordions) |
+| `christmas.html` | Dedicated Christmas Edit page |
+| `about.html` | Our Story + craftsmanship |
+| `faq.html` | FAQ accordions |
+| `contact.html` | Contact form |
+| `cart.html` | Cart sample with ST50 summary |
 
-## Optimized for Mobile & Desktop
-- Fluid type with `clamp()`, container `min(1200px, 100% - 48px)`
-- Breakpoints: 1024px (tablet), 900px (mobile nav + drawer + bottom nav), 560px (small mobile)
-- Mobile: slide-in drawer menu, sticky bottom nav (Home/Shop/Christmas/Cart), 44px+ tap targets, horizontal-scroll filter bar, 2-col products on small screens
-- Desktop: sticky header with shadow, hover lifts, 3–4 col grids
-- Performance: lazy images, `decoding=async`, `fetchpriority=high` hero, preconnect, SVG sprite (no icon font), reduced-motion support
-- Accessibility: focus-visible, ARIA labels, semantic landmarks
+`generate_site.py` regenerates all 8 pages (`python3 generate_site.py`).
 
-## Deploy on Vercel
-Import this repo at https://vercel.com/new → Framework: Other → Deploy. Static HTML, no build step.
+## Shopify (seraphinatreasures.com)
 
-## Local preview
-Open `index.html` or run `npx serve .`
+The live store runs Liquid, so the HTML cannot be uploaded directly. Port it as sections + assets.
+
+- **`SHOPIFY-LIQUID-GUIDE.md`** — step-by-step migration guide + pre-publish checklist
+- **`shopify-liquid/sections/seraphina-christmas-edit.liquid`** — ready-to-upload section with full Theme Editor schema
+- **`shopify-liquid/assets/seraphina-christmas.css`** / **`.js`** — extracted styles + scripts (countdown reads `data-target`, Shopify AJAX cart note included)
+- **`shopify-liquid/snippets/seraphina-icons.liquid`** — inline SVG icon sprite
+
+### Quick install
+
+1. Duplicate the live theme (never edit live directly).
+2. **Edit code** → add the 2 assets, 1 snippet, 1 section from `shopify-liquid/`.
+3. In `layout/theme.liquid` `<head>`: `{{ 'seraphina-christmas.css' | asset_url | stylesheet_tag }}`
+4. Before `</body>`: `{% render 'seraphina-icons' %}` and
+   `<script src="{{ 'seraphina-christmas.js' | asset_url }}" defer></script>`
+5. Theme Editor → Home page → **Add section → Seraphina Christmas Edit** → set text, promo code, countdown date.
+6. Create the `ST50` discount in **Discounts** (50% off), preview on desktop + mobile, then publish.
+
+## Notes
+
+- Product imagery still loads from the Shopify CDN for the static demo; on Shopify use `image_url`/`image_tag` filters with theme files.
+- The demo cart (`localStorage`) is for the static sample only — use Shopify's cart drawer / `/cart/add.js` in production.
